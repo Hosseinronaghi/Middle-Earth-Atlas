@@ -1,0 +1,28 @@
+name: Publish Atlas 4.2.0
+on:
+  push:
+    branches: [main]
+    paths: ['dist/v4.2.0/SHA256SUMS']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble and check the signed Android package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat dist/v4.2.0/atlas.part* > Middle-Earth-Atlas-4.2.0.apk
+          echo 'f25842b43392e30cc684acac9a760ed096a9e3662decf2240fe7a43ae463320a  Middle-Earth-Atlas-4.2.0.apk' | sha256sum -c -
+          unzip -tq Middle-Earth-Atlas-4.2.0.apk
+      - name: Publish the verified APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v4.2.0 Middle-Earth-Atlas-4.2.0.apk --target "$GITHUB_SHA" --title "اطلس سرزمین میانه ۴.۲.۰" --notes "دانلود مستقیم نسخهٔ فارسی آفلاین برای اندروید ۸ و بالاتر. این نسخه کنار نسخهٔ ۴.۱ نصب می‌شود. برای انتقال اطلاعات از پشتیبان JSON استفاده کنید."
