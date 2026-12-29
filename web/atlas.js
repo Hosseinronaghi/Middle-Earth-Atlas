@@ -113,7 +113,7 @@ function atlas(sub){
  <div class="viewport" id="viewport"><svg id="terrain" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" aria-label="${chart.title}">${relief(m)}${path}${chart.points.filter(p=>p!==target).map(marker).join('')}${marker(target)}<g class="labels" pointer-events="none">${captions}</g></svg></div>
  <p class="muted">${chart.note||"شمال بالاست. مرزها و مسیرها شماتیک‌اند."} بزرگ‌نمایی با دو انگشت یا Shift و چرخ ماوس.</p></section>
  <aside class="journeyPanel"><small>${trip?trip.time:chart.title}</small><h2>${trip?trip.name:'قلمروها و شهرها'}</h2>
- <div class="focus"><a href="#item/${current}">${trip?num(k+1)+' · ':''}${geoName(current,m)} ‹</a><p>${trip?stops[k][1]:data[current][4]}</p></div>
+ <div class="focus"><a href="#item/${current}">${trip?num(k+1)+' · ':''}${geoName(current,m)} <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a><p>${trip?stops[k][1]:data[current][4]}</p></div>
  ${trip?'<div class="line steps">'+(k?'<a class="pill" href="'+jump(k-1)+'">قبلی</a>':'<span></span>')+num(k+1)+' از '+num(stops.length)+'<a class="pill" href="'+jump((k+1)%stops.length)+'">'+(k===stops.length-1?'از ابتدا':'بعدی')+'</a></div>':''}
  <div class="waypoints">${(trip?stops:chart.points).map(([id],j)=>'<a class="'+((trip?j===k:id===current)?'here':'')+'" href="'+(trip?jump(j):'#atlas/'+m+',-1,0,'+id)+'"><b>'+num(j+1)+'</b>'+geoName(id,m)+'</a>').join('')}</div></aside></div>`
  $('regionPick').onchange=e=>{location.hash='atlas/'+e.target.value+',-1'}
@@ -125,7 +125,7 @@ function atlas(sub){
  }
  const scale=v=>{zoom=v?Math.max(.45,Math.min(4,(zoom||.45)+v)):0;size()}
  actions.zoom=b=>scale(+b.dataset.x*.45)
- mapControls(m,chart,vp,svg,scale);routesUI(m,t,k,trip,jump,svg,chart)
+ mapControls(m,chart,vp,svg,scale);routesUI(m,t,k,trip,jump,svg,chart);map45(m,t,k,trip,current,chart,svg)
  resizeMap=size;size();let row=main.querySelector('.here');row.parentElement.scrollTop=row.offsetTop-62
  let drag
  vp.onpointerdown=e=>{if(e.pointerType==='mouse')drag=[e.clientX,e.clientY,vp.scrollLeft,vp.scrollTop]}

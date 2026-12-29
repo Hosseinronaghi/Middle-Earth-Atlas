@@ -1,0 +1,112 @@
+'use strict'
+// Keep a snapshot on the current browser history entry. It never goes in a shared URL.
+function memo45(){
+ if(!['search','people','archive','places','quotes','world','stories','actors','refs','time','network','tree','saved','home'].includes(page))return
+ let fields={}
+ for(const e of main.querySelectorAll('input[id],select[id]')){
+  if(e.id==='folderName43'||e.type==='file')continue
+  fields[e.id]=e.type==='checkbox'?e.checked:e.value
+ }
+ const snap={fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
+ try{history.replaceState({...history.state,snap},'')}catch{}
+}
+function recover45(s){
+ if(!s||s.pg!==page)return
+ const {fields}=s
+ if($('q')&&page!=='home'){
+  group=s.cat;if(page==="archive")moreGallery45=s.gallery;filters()
+  if(page==='people')refined43={}
+ }
+ for(const [id,v]of Object.entries(fields)){
+  const e=$(id);if(!e||!main.contains(e))continue
+  if(e.type==='checkbox')e.checked=v;else e.value=v
+  if(e.dataset.field&&v)refined43[e.dataset.field]=v
+ }
+ if($('results')){
+  if($('refined43'))$('refined43').textContent=Object.keys(refined43).length?num(Object.keys(refined43).length)+' انتخاب':''
+  show()
+  for(let n=24;n<s.n&&$('loadMore');n+=24)$('loadMore').click()
+ }else{
+  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q'])$(k)?.dispatchEvent(new Event('input'))
+  for(let n=0;n<100&&$('more44')&&!$('more44').hidden&&$('chron').childElementCount<s.nt;n++)$('more44').click()
+ }
+ main.querySelectorAll('details').forEach((d,i)=>{if(i<s.open.length)d.open=!!s.open[i]})
+ if($('filters'))$('filters').scrollLeft=s.fx
+ const hash=location.hash;requestAnimationFrame(()=>{if(location.hash===hash)scrollTo({top:s.y,behavior:'instant'})})
+}
+function init45(){
+ history.scrollRestoration='manual';matchMedia('(min-width:1120px)').addEventListener('change',()=>{closeMenu();navigation45()})
+ document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"],[data-action="random43"]'))memo45()},true)
+ document.addEventListener('submit',memo45,true)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){closeMenu();$('menu').focus()}})
+ document.body.insertAdjacentHTML('beforeend','<nav class="dock45" aria-label="دسترسی سریع"></nav>')
+}
+const divisions45=[
+ ['جست‌وجو و شناخت',['people','actors','world','places','archive']],
+ ['زمان و جغرافیا',['atlas','time','stories']],
+ ['خانواده و روابط',['tree','kinship','network','compare']],
+ ['خواندن و نگهداری',['books','refs','quotes','saved','settings','road']]
+]
+function navigation45(){
+ let active=page==='item'?'explore':page
+ document.querySelector('.dock45').innerHTML=[['home','خانه','home'],['explore','کاوش','search'],['atlas','نقشه','atlas'],['saved','نشان‌ها','saved'],['more','بیشتر','menu']].map(([k,label,icon])=>{
+  const current=active===k?' aria-current="page"':''
+  const txt=ico(glyph[icon]?icon:'search',20)+'<span>'+label+'</span>'
+  return k==='more'?'<button type="button" id="moreNav45" aria-label="بیشتر">'+txt+'</button>':'<a href="#'+k+'"'+current+'>'+txt+'</a>'
+ }).join('')
+ $('moreNav45').onclick=()=>{scrollTo(0,0);$('menu').click()}
+ const nav=$('nav')
+ nav.innerHTML='<a href="#home" '+(page==='home'?'aria-current="page"':'')+'>'+ico('home',18)+' خانه</a>'+divisions45.map(([title,items])=>'<div class="section45"><b>'+title+'</b>'+items.map(t=>'<a href="#'+t+'" '+(page===t?'aria-current="page"':'')+'>'+ico(t,17)+sections[t][0]+'</a>').join('')+'</div>').join('')
+ document.body.classList.toggle('rail45',innerWidth>=1120&&readPref('rail45',true))
+ $('menu').onclick=()=>{
+  if(innerWidth<1120){nav.classList.toggle('open');$('menu').setAttribute('aria-expanded',nav.classList.contains('open'))}
+  else{const opened=document.body.classList.toggle('rail45');savePref('rail45',opened);$('menu').setAttribute('aria-expanded',opened)}
+ }
+ $('menu').setAttribute('aria-expanded',document.body.classList.contains('rail45'))
+}
+features.explore=['کاوش','دسترسی به همهٔ بخش‌ها',features.tree[2],()=>{
+ main.innerHTML='<div class="center"><h1>کاوش در اطلس</h1><a href="#search" class="searchLink45">'+ico('search')+'جست‌وجوی نام، اثر یا مکان</a>'+divisions45.map(([t,items])=>'<section class="exploreGroup45"><h2>'+t+'</h2><div>'+items.map(k=>'<a href="#'+k+'">'+ico(k,24)+'<span><b>'+sections[k][0]+'</b><small>'+(sections[k][1]||'')+'</small></span></a>').join('')+'</div></section>').join('')+'</div>'
+}]
+function front45(){
+ const hero=main.querySelector('.hero'),tr=main.querySelector('.journeys'),resume=$('forget')?.parentElement
+ const open=main.querySelector('.explore44'),today=main.querySelector('.today43'),web=main.querySelector('.web44')
+ const chips=document.createElement('div');chips.className='primary45'
+ chips.innerHTML=[['people','شخصیت‌ها'],['atlas','نقشه و سفرها'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k,24)+t+'</a>').join('')
+ const parts=[hero,chips]
+ if(resume)parts.push(resume,resume.nextElementSibling)
+ const shortcuts=document.createElement('section');shortcuts.className='exploreGroup45'
+ shortcuts.innerHTML='<div class="line"><h2>کاوش در اطلس</h2><a href="#explore" class="link">همهٔ بخش‌ها ←</a></div><div>'+['tree','compare','archive','books'].map(k=>'<a href="#'+k+'">'+ico(k,22)+'<b>'+sections[k][0]+'</b></a>').join('')+'</div>'
+ main.replaceChildren(...[...parts,shortcuts,tr,open,today,web].filter(Boolean))
+ if(open)open.querySelector('small').textContent=num(ids43.length)+' شخصیت  ·  '+num(placeIds44.length)+' مکان'
+ const q=$('q'),prev=q.oninput
+ q.oninput=()=>{prev();const ids=actorMatch45(q.value);if(ids.length)$('instant').insertAdjacentHTML('afterbegin',ids.slice(0,2).map(k=>'<a href="#actors/'+k+'">بازیگر · '+actors43[k][0]+'</a>').join(''))}
+}
+const actorMatch45=q=>{const x=clean(q);return x.length<2?[]:Object.keys(actors43).filter(k=>actors43[k].slice(0,2).some(v=>clean(v).includes(x)))}
+function route(){
+ main.classList.remove('front45','cardpage45')
+ draw45()
+ navigation45()
+ if(main.querySelector('[data-action="unlock"]'))return
+ for(const x of main.querySelectorAll('input[placeholder],textarea[placeholder]'))if(!x.labels?.length&&!x.hasAttribute('aria-label'))x.setAttribute('aria-label',x.placeholder)
+ if(page==='home'&&$('start')){main.classList.add('front45');front45()}
+ if(page==='item'&&main.querySelector('.entryTitle'))profile45(+location.hash.split('/')[1])
+ if(page==='compare')compare45()
+ if(page==='network')network45()
+ if(page==='archive')gallery45()
+ if(page==='people')filter45()
+ if(page==='time')time45()
+ if(page==='saved')notebook45()
+ if(page==='settings')settings45()
+ if(page==='road')about45()
+ if(page==='refs'||page==='books')book45()
+ if(page==='world')world45()
+ if(page==='kinship')kin45()
+ if(page==='actors')actor45()
+ if(page==='places'||page==='item')land45()
+ recover45(history.state?.snap)
+}
+function about45(){
+ const h=main.querySelector('h1');if(!h)return
+ h.textContent='دربارهٔ اطلس'
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۵.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+}

@@ -11,7 +11,7 @@ function offline44(){
   const request=(type,fn)=>{const c=new MessageChannel();c.port1.onmessage=e=>fn(e.data);reg.active.postMessage(type,[c.port2])}
   const refresh=()=>request('sizes',({stats})=>{
     if(!stats)return
-    status.textContent='هستهٔ آفلاین آماده است · '+size(stats[0][0])+' · کل اطلس '+size(stats[2][0])
+    status.textContent=(stats[2][1]?'متن آماده · تصاویر ناقص · '+size(stats[2][1])+' باقی مانده · ':'آفلاین کامل · ')+size(stats[0][0])+' · کل اطلس '+size(stats[2][0])
     ;[small,full].forEach((b,i)=>{
      const pending=stats[i+1][1];b.disabled=!pending;b.textContent=(i?'همهٔ تصاویر':'بندانگشتی‌ها')+' · '+(pending?size(pending):'آماده ✓')
     })

@@ -1,6 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id), main=$('main'),box=$('box'),num=n=>n.toLocaleString('fa-IR'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const glyph={menu:'M3 6h18M3 12h18M3 18h18',
+const glyph={home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',menu:'M3 6h18M3 12h18M3 18h18',
 search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
 sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
 moon:'M20 15A9 9 0 0 1 9 3a9.4 9.4 0 1 0 11 12Z',
@@ -19,7 +19,7 @@ const rel={61:['61l','61r'],62:['62r','62s'],73:['73x','73a'],74:['74x','74a'],8
 const byId=i=>profileImages[i]||extraPhotos[i]||rel[i]||['r','h','l','x'].map(t=>i+t).filter(k=>photos[k]), name=k=>picTitle(k),titleOf=i=>stories[i][0].split(' · ').slice(0,2).join(' · ')
 const focal={'0h':32,'0l':30,'1h':23,'1r':43,'2h':62,'3h':49,'4r':69,'5r':69,'7l':69,'8r':56,'9l':43,'10h':43,'11h':60,'12h':58,'13h':70,'13l':40,'14h':31,'15h':40,'17h':64,'19h':33,'20h':72,'24l':53,'25l':43,'26l':36,'28l':30,'30l':62,'33l':49,'33r':43,'35r':51,'37r':65,'38r':65,'41r':72}
 const img=(k,alt='',eager=false)=>'<img style="--x:'+(focal[k]||50)+'%" '+(eager?'':'loading="lazy"')+' decoding="async" src="'+(eager?'img/':'thumb/')+k+'.webp" alt="'+esc(alt||name(k))+'">'
-const ext=(url,txt)=>'<a class="link" rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+txt+' ‹</a>'
+const ext=(url,txt)=>'<a class="link" rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+txt+' <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>'
 const clean=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064B-\u065f]/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\s‌’'ـ-]/g,'').toLowerCase().replace(/اسپیگل/g,'اسمیگل')
 function theme(n){document.documentElement.dataset.theme=n;let dark=n==='dark';$('mode').innerHTML=ico(dark?'sun':'moon');$('mode').title=dark?'حالت روز':'حالت شب';$('mode').setAttribute('aria-label',$('mode').title)}
 theme(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))
@@ -32,7 +32,7 @@ function home(){
  main.innerHTML='<section class="hero">'+img('48r','نومه‌نور',true)+'<h1>اطلس سرزمین میانه</h1><p>از بیداری الف‌ها تا پایان سفر حلقه</p><form id="start" style="width:min(430px,100%)">'+searchbar+'</form></section><div class="journeys"><a href="#atlas/0,0,0">'+img('51l')+'<span><small>مسیر اول · از شایر تا کوه هلاکت</small><strong>سفر فرودو و سم</strong></span>'+ico('next')+'</a><a href="#atlas/0,1,0">'+img('52h')+'<span><small>مسیر دوم · از شایر تا اره‌بور</small><strong>بیلبو و دورف‌ها</strong></span>'+ico('next')+'</a><a href="#atlas/6,-1">'+ico('atlas',34)+'<span><small>'+num(charts.length)+' نقشه و '+num(trips.length)+' مسیر</small><strong>همهٔ سرزمین‌ها</strong></span>'+ico('next')+'</a></div><div class="line"><h2>کاوش در اطلس</h2></div><div class="grid paths">'+['people','actors','network','compare','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(k=>'<a class="tile" href="#'+k+'"><span>'+ico(k,29)+'</span><div><h3>'+sections[k][0]+'</h3><small>'+sections[k][1]+'</small></div><b>'+ico('next',16)+'</b></a>').join('')+'</div><div class="line"><h2>یک شخصیت، چند چهره</h2><a href="#people/shared" class="link">همهٔ مشترک‌ها ←</a></div><div class="grid">'+[0,1,3].map(i=>'<a class="sample" href="'+anchor(i)+'">'+img(i+'r')+'<span><b>'+data[i][1]+'</b><small dir="ltr">'+data[i][2]+'</small></span>'+img(i+'l')+'</a>').join('')+'</div><div id="instant"></div>'
  document.querySelector('.journeys').insertAdjacentHTML('afterend','<a class="faceIntro" href="#archive/portraits"><div><small>نگارخانهٔ اطلس</small><strong>چهره‌های اطلس</strong><span>' + num(atlasKeys.length) + ' پرترهٔ ساخته‌شده با هوش مصنوعی ←</span></div><div class="medallions">'+[209,134,233].map(i=>img(portraitKey(i))).join('')+'</div></a>')
  document.querySelector('.faceIntro').insertAdjacentHTML('beforebegin','<a class="views42" href="#archive/views">'+img('land'+land42[1])+'<div><small>مناظر اطلس</small><strong>چشم‌اندازهای سرزمین میانه</strong><span>' + num(keys.filter(isView).length) + ' تصویرسازی با هوش مصنوعی ←</span></div></a>')
- document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>تازه در اطلس ۴.۴</small><strong>از کتاب تا فصل سوم</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
+ document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۵</small><strong>از کتاب تا فصل سوم</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
  home44();resumeBox();$('start').onsubmit=e=>{e.preventDefault();location.hash='search/'+encodeURIComponent($('q').value)}
  let suggest=$('instant');$('start').after(suggest)
  $('q').oninput=()=>{let q=clean($('q').value);suggest.replaceChildren();if(!q)return
@@ -47,7 +47,17 @@ function card(i,full=false){
  let [type,n,en,tags,p]=data[i]
  return '<article class="card">'+(byId(i).length?photoButtons(i,full):seal(i))+'<div class="pad">'+saveButton("i"+i)+(full?'<h1 class="entryTitle">'+n+'</h1>':'<h3><a href="'+anchor(i)+'">'+n+'</a></h3>')+'<small dir="ltr">'+en+'</small>'+hidden('<p>'+p+'</p>')+(full?'<div class="tag">'+tags+'</div>':'<a class="link" href="'+anchor(i)+'">پرونده و پیوندها ←</a>')+'</div></article>'
 }
-const matches=q=>quick.map((x,i)=>x.includes(q)?i:-1).filter(i=>i>=0)
+const matches=q=>{
+ if(!q)return quick.map((x,i)=>i)
+ const groups=[[],[],[],[],[]]
+ for(let i=0;i<quick.length;i++){
+  if(!quick[i].includes(q))continue
+  const a=clean(data[i][1]),b=clean(data[i][2])
+  const rank=(a===q||b===q)?0:(a.startsWith(q)||b.startsWith(q))?1:(a.includes(q)||b.includes(q))?2:clean(aliases[i]||'').includes(q)?3:4
+  groups[rank].push(i)
+ }
+ return groups.flat()
+}
 function story(i,opened=false){
  let [t,en,p,a,pics,links]=stories[i]
  return '<details class="story" id="s'+i+'" '+(opened?'open':'')+'><summary>'+img(pics[0])+'<div><small>'+t.split(' · ')[0]+' · '+t.split(' · ').slice(2).join(' · ')+'</small><h3>'+t.split(' · ')[1]+'</h3></div></summary><div class="pad"><small dir="ltr">'+en+'</small><p>'+p+'</p><aside>'+a+'</aside><div class="flow">'+pics.map(k=>'<a class="chip" href="'+anchor(k==='hunt'?13:parseInt(k))+'">'+(k==='hunt'?'اسمیگل':name(k))+'</a>').join('')+'</div><div class="flow">'+links.map(([n,h])=>ext(h,n)).join('')+'</div>'+(i<9?'<a href="#stories/'+(i+1)+'">ادامه · '+titleOf(i+1)+' ←</a>':'')+'</div></details>'
@@ -58,19 +68,19 @@ function quote(j){
 }
 function review(k){
  let p=photos[k]
- return '<article class="archive card '+(isFace(k)?'faceCard':'')+'"><button onclick="openPic(\''+k+'\')">'+img(k)+'</button><div class="pad">'+saveButton("p"+k)+'<h3>'+name(k)+'</h3><small>'+esc(k.startsWith('v')||p[4]==='TMDB'?p[0]:p[3]||name(k))+'</small><br><small>'+((isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':esc(p[4])+' · '+kind(k))+'</small>'+linksFor(k)+'<div>'+((isFace(k)||isView(k))?'':ext(p[2],'منبع عکس'))+'</div></div></article>'
+ return '<article class="archive card '+(isFace(k)?'faceCard':'')+'"><button onclick="openPic(\''+k+'\')">'+img(k)+'</button><div class="pad">'+saveButton("p"+k)+'<h3>'+name(k)+'</h3><small>'+esc(k.startsWith('v')||p[4]==='TMDB'?p[0]:p[3]||name(k))+'</small><br><small>'+((isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':esc(p[4])+' · '+kind(k))+'</small>'+credit45(k)+linksFor(k)+'<div>'+((isFace(k)||isView(k))?'':ext(p[2],'منبع عکس'))+'</div></div></article>'
 }
 function openPic(k,i){
  slides=i===undefined?(page==='archive'?archiveList.slice():[k]):[...new Set([...byId(i),...(featured43[i]||[]),...(photoIndex[i]||[])])];if(!slides.includes(k))slides=[k];at=slides.indexOf(k);light();box.showModal()
 }
 function light(step=0){
  box.scrollTop=0;at=(at+step+slides.length)%slides.length;let k=slides[at],p=photos[k]
- $('inside').innerHTML='<div class="line"><strong>'+name(k)+'</strong><button class="icon" autofocus onclick="box.close()" aria-label="بستن">'+ico('close')+'</button></div>' +img(k,name(k),true)+(credits43[k]?'<div class="caption43">'+credits43[k].map(([i,r])=>linkId(i)+roleLabel43(r)).join('<br>')+'</div>':'')+'<div class="line"><button class="icon" aria-label="قبلی" '+(slides.length===1?'disabled':'')+' onclick="light(-1)">'+ico('prev')+'</button><b>'+(p[3]||name(k))+' · '+num(at+1)+' از '+num(slides.length)+'</b><button class="icon" aria-label="بعدی" '+(slides.length===1?'disabled':'')+' onclick="light(1)">'+ico('next')+'</button></div><div class="pad"><small>'+((isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':esc(p[4])+' · '+kind(k))+'</small>'+linksFor(k)+'<div class="flow">'+((isFace(k)||isView(k))?'':ext(p[2],'منبع عکس'))+'<a class="link" target="_blank" href="img/'+k+'.webp">اندازهٔ ذخیره‌شده ‹</a>' +(isFace(k)?faceReference(k):provenance(k))+(p[5]?ext(p[5],'مرجع مقایسه'):'')+'</div></div>'
+ $('inside').innerHTML='<div class="line"><strong>'+name(k)+'</strong><button class="icon" autofocus onclick="box.close()" aria-label="بستن">'+ico('close')+'</button></div>' +img(k,name(k),true)+(credits43[k]?'<div class="caption43">'+credits43[k].map(([i,r])=>linkId(i)+roleLabel43(r)).join('<br>')+'</div>':'')+'<div class="line"><button class="icon" aria-label="قبلی" '+(slides.length===1?'disabled':'')+' onclick="light(-1)">'+ico('prev')+'</button><b>'+(p[3]||name(k))+' · '+num(at+1)+' از '+num(slides.length)+'</b><button class="icon" aria-label="بعدی" '+(slides.length===1?'disabled':'')+' onclick="light(1)">'+ico('next')+'</button></div><div class="pad"><small>'+((isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':esc(p[4])+' · '+kind(k))+'</small>'+linksFor(k)+'<div class="flow">'+((isFace(k)||isView(k))?'':ext(p[2],'منبع عکس'))+'<a class="link" target="_blank" href="img/'+k+'.webp">اندازهٔ ذخیره‌شده <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>' +(isFace(k)?faceReference(k):provenance(k))+(p[5]?ext(p[5],'مرجع مقایسه'):'')+'</div></div>'
 }
 let firstTouch=null
 box.addEventListener('touchstart',e=>{firstTouch=e.touches.length===1&&e.target.tagName==='IMG'?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true})
 box.addEventListener('touchend',e=>{if(!firstTouch||!e.changedTouches.length)return;let [x,y]=firstTouch;firstTouch=null;let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy))light(dx>0?1:-1)},{passive:true})
-box.onclick=e=>{if(e.target===box)box.close()};box.onkeydown=e=>{if(e.key==='ArrowRight')light(-1);if(e.key==='ArrowLeft')light(1)}
+box.onclick=e=>{if(e.target===box)box.close()};box.onkeydown=e=>{if(!$('inside').querySelector('img')||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')light(-1);if(e.key==='ArrowLeft')light(1)}
 function results(q,pg,work){
  let out=[]
  if(pg==='archive')return (archiveList=(group===atlasMark||group.startsWith('برداشت از')?atlasKeys:keys).filter(k=>chooseCategory(k,group)&&(!$('origin')?.value||photos[k][4]===$('origin').value)&&(!work||photos[k][0]===work)&&mediaTerms[k].includes(q))).map(k=>()=>review(k))
@@ -95,15 +105,16 @@ function show(){
  let list=results(clean($('q').value),page,$('work')?.value)
  $('count').textContent=num(list.length)+' نتیجه'
  $('results').innerHTML=renderRange(list,0)||'<p class="empty">نتیجه‌ای پیدا نشد. <button class="link" onclick="reset()">پاک کردن فیلترها</button></p>'
- decorate();$('loadMore')?.remove()
+ if(page==='search')actorResults45();if(page==='archive')galleryState45();decorate();$('loadMore')?.remove()
  let n=24
  if(list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
 }
 function reset(){clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
 function filters(){
- let options={people:['شخصیت‌ها','مشترک‌ها','روابط'],world:['','حلقه','گوهر','سلاح','اشیا','موجودات','نژاد','حکومت','نبرد','زبان و خط','تاریخ','تفاوت'],stories:['',...works],quotes:['',...works.slice(0,3)],archive:['','تصویرگری',screenTitle43,atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس','نمای چند سوژه','تصویر مرتبط','پوستر','نمای اثر','اقتباس','۶۰۰ تصویر نسخهٔ ۳',]}[page]||[]
+ let options={people:['شخصیت‌ها','مشترک‌ها','روابط'],world:['','حلقه','گوهر','سلاح','اشیا','موجودات','نژاد','حکومت','نبرد','زبان و خط','تاریخ','تفاوت'],stories:['',...works],quotes:['',...works.slice(0,3)],archive:['','تصویرسازی',screenTitle43,'فیلم‌ها','سریال','تصویرگری',atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس','نمای چند سوژه','تصویر مرتبط','پوستر','نمای اثر','اقتباس','۶۰۰ تصویر نسخهٔ ۳',]}[page]||[]
  $('filters').innerHTML=options.map(o=>'<button class="chip '+(o===group?'active':'')+'">'+(o||'همه')+'</button>').join('')
  Array.from($('filters').children).forEach((b,i)=>b.onclick=()=>{group=options[i];if(page==='archive'&&[atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس'].includes(group)){$('work').value='';$('origin').value=''}filters();show()})
+ if(page==='archive')galleryFilters45();if(page==='people')$('filters').children[1].textContent='مشترک بین آثار'
 }
 function detail(i){
  remember43(i);lastRead=[i,...lastRead.filter(n=>n!==i)].slice(0,12);savePref('recent',lastRead)
@@ -114,7 +125,13 @@ function detail(i){
  main.innerHTML='<div class="center"><div class="line" style="margin-top:0"><button class="link" onclick="goBack()">بازگشت</button><small>'+data[i][0]+'</small></div>'+card(i,true)+entry43(i)+'<div class="flow picks">'+(data[i][0]==='شخصیت'?'<a class="pill" href="#compare/'+i+','+(i===1?0:1)+'">مقایسه</a>':'')+familyLinks(i)+mapLinks(i)+readingLinks(i)+'</div>'+dossier(i)+loreView(i)+panelPhotos(i)+(links.size?'<div class="line"><h2>پیوندهای مرتبط</h2></div><div class="flow">'+[...links].map(x=>'<a class="chip" href="'+anchor(x)+'">'+data[x][1]+'</a>').join('')+'</div>':'')+(chapters.length?'<div class="line"><h2>در داستان‌ها</h2></div>'+chapters.map(j=>story(j)).join(''):'')+quotes.map((q,j)=>q[1]===i?quote(j):'').join('')+'</div>'
 }
 function goBack(){if(history.state?.inside)history.back();else location.hash='home'}
-function route(){
+function arrange45(){
+ for(const dd of main.querySelectorAll('.dossier dd')){
+  if(dd.children.length>1&&Array.from(dd.childNodes).every(n=>n.nodeType===3?!n.textContent.trim():n.matches?.('a.chip')))dd.classList.add('lattice45')
+ }
+}
+function draw45(){
+ main.classList.remove('comparing45')
  closeMenu();if(!/^#atlas(?:\/|$)/.test(location.hash))main.classList.remove("fullmap");if(box.open)box.close()
  let [k,sub]=location.hash.slice(1).split('/');let sameMap=page==='atlas'&&k==='atlas',oldY=scrollY;page=titles.includes(k)||['item','search'].includes(k)?k:'home'
  $('nav').innerHTML=['home','people','actors','atlas','compare','network','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(t=>'<a class="'+(page===t?'active':'')+'" href="#'+t+'">'+sections[t][0]+'</a>').join('')
@@ -125,7 +142,7 @@ function route(){
  if(page!=='atlas'){travelling=-1;clearTimeout(playTimer)}if(guardPage())return
  if(page==='home')return home()
  if(features[page]){features[page][3](sub);if(page==='books'&&sub!==undefined&&!protect()){let d=main.querySelectorAll('details')[+sub];if(d){d.open=true;d.scrollIntoView()}}if(page==='settings')readerSettings();if(sameMap)scrollTo(0,Math.min(oldY,$('viewport')?.getBoundingClientRect().top||0));return}
- if(page==='item'){return data[+sub]?detail(+sub):home()}
+ if(page==='item'){return data[+sub]?(detail(+sub),arrange45()):home()}
  group=page==='people'?(sub==='shared'?'مشترک‌ها':'شخصیت‌ها'):page==='archive'&&sub==='portraits'?atlasMark:page==='archive'&&sub==='views'?viewMark:''
  let hint={quotes:'برگردان فارسی ۱۰۰ گزیدهٔ کوتاه از گفت‌وگوها · ترجمهٔ مستقل اطلس',stories:'به ترتیب رویدادها · با باز کردن هر بخش، داستان فاش می‌شود.',archive:'پرتره‌ها و مناظر اطلس با هوش مصنوعی ساخته شده‌اند. برای مشاهدهٔ جزئیات، تصویر را باز کنید. تصاویر معرفی شامل پوستر و ترکیب‌های تبلیغاتی‌اند. برچسب منبع، زمان سکانس یا هویت همهٔ چهره‌ها را تأیید نمی‌کند.',people:'پرتره‌ها تصویرسازی با هوش مصنوعی هستند. برای مشاهدهٔ تصاویر مرتبط و مقایسه، پرونده را باز کنید.'}
  main.innerHTML='<h1>'+(sections[page]?.[0]||'جست‌وجو')+'</h1><p class="muted">'+(hint[page]||'')+'</p>'+(page==='places'?'<a class="pill" href="#atlas">نقشهٔ سرزمین‌ها و مسیر سفرها ←</a> <a class="link" href="#archive/views">مناظر اطلس</a>' :'')+'<div class="actions">'+searchbar+(page==='archive'?'<select id="work" aria-label="گالری فیلم"><option value="">همهٔ تصاویر</option>'+[...new Set(keys.filter(k=>!!stills43[k]||k.startsWith('v')||collection[k]?.[4]==='TMDB').map(k=>photos[k][0]))].map(n=>'<option>'+n+'</option>').join('')+'</select>':['people','places'].includes(page)?'<select id="work" aria-label="اثر"><option value="">همهٔ آثار</option>'+(page==='people'?works.slice(0,3):[...new Set([...works.slice(0,3),...data.filter(x=>x[0]==='مکان'&&!x[3].includes('،')).map(x=>x[3])])]).map(x=>'<option>'+x+'</option>').join('')+'</select>':'')+'</div><div id="filters" class="flow"></div><p class="muted count" id="count" aria-live="polite"></p><div id="results" class="'+(page==='stories'?'center':'grid '+(page==='archive'?'archive':''))+'"></div>'
@@ -140,4 +157,4 @@ function route(){
  if(!protect()&&page==='stories'&&sub&&$('s'+sub)){$('s'+sub).open=true;$('s'+sub).scrollIntoView()}
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(el)actions[el.dataset.action]?.(el)})
-reindex();buildIndexes();boot();window.onhashchange=()=>{history.replaceState({inside:true},'');route()};route()
+reindex();buildIndexes();boot();init45();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()

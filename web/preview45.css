@@ -1,0 +1,33 @@
+/* Atlas 4.5 · family selection, comparison and RTL controls. */
+.families45{margin:14px 0 18px;min-width:0}
+.families45 summary{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);color:var(--accent);font-weight:bold;padding:10px 14px;border-radius:14px;list-style:none}
+.families45 summary::-webkit-details-marker{display:none}
+.families45 summary::after{content:"＋";font-size:19px;line-height:1}
+.families45[open] summary::after{content:"−"}
+.families45 input{width:100%;display:block;background:var(--paper);padding:9px 14px;border:1px solid var(--line);border-radius:12px;margin-block:10px;line-height:1.65}
+.families45 .picks{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0}
+.families45 .picks .chip{display:flex;justify-content:center;align-items:center;flex:1 1 auto;white-space:normal;max-width:100%;text-align:center;font-size:calc(14px * var(--scale,1));line-height:1.65;min-height:44px;padding:8px 13px;min-width:0}
+.families45 .chip.active{font-weight:bold;background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.families45 .empty45{padding-block:8px;color:var(--mid)}
+.dossier dd{min-width:0;line-height:1.85}
+.dossier dd .chip,.dossier dd>span,.caption43 .chip,.sheet p .chip,.fact44 .chip,.mapTools .chip{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;white-space:normal;max-width:100%;line-height:1.65;min-height:38px;margin-block:4px;text-align:center}
+.dossier dd .chip{font-size:calc(14px * var(--scale,1))}
+.dossier dd.lattice45{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.dossier dd.lattice45>.chip{margin:0;min-width:0}
+.dossier dl>div{align-items:baseline}
+#main.comparing45{max-width:940px}
+.comparing45 .picks{margin-block:14px;gap:8px}
+.comparing45 .matrix{margin-top:0}
+.comparing45 .matrix>.duo:first-child{padding:12px;gap:12px;background:var(--paper)}
+.comparing45 .matrix>.duo:first-child select{min-height:44px;line-height:1.6;min-width:0;font-size:calc(14px * var(--scale,1));padding:8px;border-radius:11px;text-overflow:ellipsis}
+.comparing45 .compareScroll{padding-bottom:6px}
+.comparing45 .duo>div{overflow-wrap:anywhere}
+.comparing45 .duo .chip{line-height:1.65;white-space:normal;max-width:100%}
+.moreCols45{font-size:14px;color:var(--mid);margin-block:7px}
+@media(max-width:620px){
+.families45 .picks .chip{padding:7px 10px}
+.comparing45 .matrix>.duo:first-child{gap:8px;padding:8px}
+.comparing45 .matrix>.duo:first-child select{padding:6px 4px}
+.dossier dl>div:has(dd.lattice45){grid-template-columns:minmax(0,1fr);gap:7px}
+}
+.link .go45{width:15px;height:15px;vertical-align:middle;display:inline-block;margin-inline-start:3px;direction:ltr}

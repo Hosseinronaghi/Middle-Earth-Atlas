@@ -41,6 +41,8 @@ function prepareFaces(){
  }
 }
 const chooseCategory=(k,group)=>{
+ if(group==='تصویرسازی')return isFace(k)||isView(k)||kind(k)==='تصویرگری'
+ if(group==='فیلم‌ها'||group==='سریال')return credits43[k]?.some(([,r])=>(+r[1][0]<6)===(group==='فیلم‌ها'))
  if(!group)return true
  if(group===atlasMark)return isFace(k)
  if(group==='۶۰۰ تصویر نسخهٔ ۳')return !stills43[k]&&!isFace(k)&&!isView(k)&&!collection[k]

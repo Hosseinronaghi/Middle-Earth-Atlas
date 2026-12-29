@@ -76,7 +76,7 @@ const milestones=[
 function historyPage(){
  main.innerHTML='<div class="center"><h1>نقشهٔ راه اطلس</h1><p class="muted">روند توسعه از بستهٔ ۲.۰.۰</p><div class="timeline">'+milestones.map(([v,t,d,k])=>'<article><b>'+v+'</b><h3><a href="#'+k+'">'+t+' ←</a></h3><p>'+d+'</p></article>').join('')+'</div><section class="sheet"><h2>منابع و حدود اطلس</h2><p>مبنای روایت کتابی، هابیت، ارباب حلقه‌ها و ضمیمه‌های آن، سیلماریلیون، قصه‌های ناتمام و بخش‌هایی از تاریخ سرزمین میانه است. عنوان‌های فصل‌ها برگردان فارسی اطلس‌اند. ارجاع‌ها محل پیگیری سرگذشت یا زمینهٔ تاریخی را نشان می‌دهند. تاریخ‌های بخش داستان‌ها به اقتباس‌ها مربوط‌اند. شجره‌نامه‌ها گزیده‌اند و نقشه‌ها به مقیاس جغرافیایی رسم نشده‌اند.</p><p>این پروژهٔ هواداری مستقل است. حقوق آثار و عکس‌ها متعلق به صاحبان آن‌هاست. منابع هر عکس یا دیالوگ در پروندهٔ آن آمده است.</p><div class="flow">'+ext('https://lotrproject.com/','نقشه‌ها و تبارنامه‌ها')+ext('https://tolkiengateway.net/wiki/Timeline/Second_Age','گاه‌شماری دوران دوم')+ext('https://www.framecaplib.com/lotrlib.htm','نمایهٔ تصاویر فیلم‌ها')+'</div></section></div>'
 }
-features.road=['نقشهٔ راه','مراحل و منابع اطلس','M6 4v16m6-16h8m-8 8h8m-8 8h8M4 4h4M4 12h4M4 20h4',historyPage]
+features.road=['دربارهٔ اطلس','مراحل و منابع اطلس','M6 4v16m6-16h8m-8 8h8m-8 8h8M4 4h4M4 12h4M4 20h4',historyPage]
 const systemShade=()=>matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'
 function setMode(n){theme(n);try{localStorage.atlasTheme=n}catch{}}
 function boot(){

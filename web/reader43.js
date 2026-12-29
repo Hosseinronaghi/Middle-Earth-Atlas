@@ -36,7 +36,7 @@ function filterPanel43(){
 }
 function clear43(){
  refined43={}
- if($('advanced43')){$('advanced43').querySelectorAll('select').forEach(s=>s.value='');$('refined43').textContent=''}
+ if($('advanced43')){main.querySelectorAll('select[data-field]').forEach(s=>s.value='');$('refined43').textContent=''}
 }
 function accepts43(i){
  const f=refined43,r=roles43(i),b=bios[i],origin=isScreen42(i)
@@ -95,6 +95,7 @@ function deskView43(){
  return '<section class="sheet"><h2>پوشه‌ها</h2><form id="folderForm43" class="flow"><input id="folderName43" aria-label="نام پوشه" placeholder="نام پوشه" maxlength="48" required><button class="pill">ایجاد پوشه</button></form>'+d.folders.map((x,j)=>'<details><summary>'+esc(x.name)+' · '+num(x.ids.length)+'</summary><div class="flow">'+links(x.ids)+'</div><button data-action="delete43" data-j="'+j+'" class="link">حذف پوشه</button></details>').join('')+'<details><summary>یادداشت‌ها · '+num(Object.keys(d.notes).length)+'</summary>'+Object.entries(d.notes).map(([id,s])=>'<p>'+linkId(id)+'</p><p class="memo43">'+esc(s)+'</p>').join('')+'</details><details><summary>تاریخچهٔ مطالعه · '+num(d.history.length)+'</summary><button class="link" data-action="clearHistory43">پاک کردن سابقه</button><div class="flow">'+links(d.history)+'</div></details></section>'
 }
 function bindDesk43(){
+ notebook45()
  $('folderForm43').onsubmit=e=>{e.preventDefault();let n=$('folderName43').value.trim()
  if(!n||desk43.folders.some(f=>f.name===n)||desk43.folders.length>=80){alert('نام تازه‌ای وارد کنید. حداکثر ۸۰ پوشه مجاز است.');return}
  desk43.folders.push({name:n,ids:[]});write43();bookmarks()}

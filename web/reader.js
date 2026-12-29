@@ -13,10 +13,10 @@ function resumeBox(){
  if(!lastRead.length||!Array.isArray(lastRead))return
  const ids=lastRead.filter(n=>Number.isInteger(n)&&data[n]).slice(0,6)
  document.querySelector('.journeys').insertAdjacentHTML('afterend','<div class="line"><h2>ادامهٔ مطالعه</h2><button class="link" id="forget">پاک کردن</button></div><div class="flow">'+ids.map(linkId).join('')+'</div>')
- $('forget').onclick=()=>{forget43();home()}
+ $('forget').onclick=()=>{forget43();route()}
 }
 function archivePrefs(){
- return JSON.stringify({format:'atlas-4',desk43,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
+ return JSON.stringify({format:'atlas-4',reading:readPref('reading45',''),desk43,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
 }
 function restoreAtlas(s){
  try{
@@ -26,17 +26,17 @@ function restoreAtlas(s){
  if(!valid43(extra))throw Error()
  localStorage.setItem('atlas.desk43',JSON.stringify(extra))
  for(const k of ['saved','watched','recent','size','protect','auto'])savePref(k,x[k])
- setMode(x.theme);location.reload()
+ if(typeof x.reading==='string'&&validRead45(x.reading))savePref('reading45',x.reading);setMode(x.theme);location.reload()
  }catch{$('feedback').textContent='پرونده معتبر نیست. تنظیمات فعلی تغییر نکرد.'}
 }
 function readerSettings(){
  $('status').parentElement.insertAdjacentHTML('afterend','<section class="sheet"><h2>پشتیبان شخصی</h2><p>نشان‌ها، پوشه‌ها، یادداشت‌ها، سابقه، تنظیمات خواندن و آثار دیده‌شده ذخیره می‌شوند. بازیابی جای اطلاعات این دستگاه را می‌گیرد.</p><div class="flow"><button class="pill" id="exportData">دریافت JSON</button><button class="pill" id="importData">بازیابی از فایل</button><input type="file" id="backup" accept=".json,application/json" hidden></div><p id="feedback" role="status"></p></section>')
  $('exportData').onclick=()=>{
- let s=archivePrefs();if(window.AtlasFiles)return AtlasFiles.save(s)
+ let s=archivePrefs();if(window.AtlasFiles)return AtlasFiles.save(s);backupDone45()
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='atlas-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
  }
  $('importData').onclick=()=>window.AtlasFiles?AtlasFiles.open():$('backup').click()
- $('backup').onchange=async e=>{const f=e.target.files[0];if(f)restoreAtlas(f.size<=16000000?await f.text():'')}
+ $('backup').onchange=async e=>{const f=e.target.files[0];if(f)askRestore45(f.size<=16000000?await f.text():'')}
  if(localApp||location.protocol==='file:'||!navigator.serviceWorker)return
  offline44()
 }

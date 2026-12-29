@@ -49,11 +49,38 @@ const plainFamily=features.tree[3]
 features.tree[3]=sub=>{
  let [j,i]=String(sub||0).split(',').map(Number);if(!families[j])j=0
  plainFamily(sub)
+ const picks=main.querySelector('.picks'),panel=document.createElement('details')
+ panel.className='families45'
+ panel.open=matchMedia('(min-width: 720px)').matches
+ const nodes=[...picks.querySelectorAll('a')]
+ const needles=families.map(([title,rows])=>clean([title,...[...new Set(rows.flat(2))].flatMap(k=>[data[k][1],data[k][2],aliases[k]||''])].join('|')))
+ panel.innerHTML='<summary><span>انتخاب خاندان · '+num(families.length)+' شجره‌نامه</span></summary><input id="findFamily45" type="search" aria-label="جست‌وجوی خاندان یا عضو" placeholder="نام خاندان یا یکی از اعضا را بنویسید"><p class="empty45" role="status" hidden></p>'
+ picks.before(panel);panel.append(picks)
+ nodes[j].setAttribute('aria-current','page')
+ const status=panel.querySelector('.empty45')
+ panel.querySelector('input').oninput=e=>{
+  const q=clean(e.target.value);let count=0
+  nodes.forEach((a,k)=>{a.hidden=!!q&&!needles[k].includes(q);if(!a.hidden)count++})
+  status.hidden=!q
+  status.textContent=count?num(count)+' شجره‌نامه':'خاندانی با این نام پیدا نشد.'
+ }
+ nodes[j].onclick=()=>{if(!location.hash.includes(','))panel.open=false}
+
  const first=document.querySelector('.branch')
  first.insertAdjacentHTML('beforebegin',kinChart(j,i,families[j][1]))
  const g=$('kin'),outer=g.parentElement
  let z=1
- function apply(k){z=k?Math.max(.5,Math.min(z+k,2.4)):outer.clientWidth/g.viewBox.baseVal.width;g.setAttribute('width',g.viewBox.baseVal.width*z);outer.scrollLeft=(outer.scrollWidth-outer.clientWidth)/2}
+ function apply(k){z=k?Math.max(.5,Math.min(z+k,2.4)):outer.clientWidth/g.viewBox.baseVal.width;g.setAttribute('width',g.viewBox.baseVal.width*z);const focusLink=Array.from(g.querySelectorAll('a')).find(a=>a.getAttribute('href')==='#tree/'+j+','+(Number.isInteger(i)?i:families[j][1][0][0][0]))
+ if(focusLink){const b=focusLink.getBoundingClientRect(),r=outer.getBoundingClientRect();outer.scrollLeft+=b.left+b.width/2-r.left-r.width/2}
+ else outer.scrollLeft=(outer.scrollWidth-outer.clientWidth)/2}
  $('treeIn').onclick=()=>apply(.2);$('treeOut').onclick=()=>apply(-.2);$('fitTree').onclick=()=>apply(0)
+ outer.tabIndex=0;outer.setAttribute('aria-label','نمودار خاندان '+families[j][0])
  apply(.001)
+ const note=document.createElement('p');note.className='muted'
+ note.textContent='برای دیدن شاخه‌های دیگر، نمودار را به چپ و راست بکشید.'
+ outer.before(note)
+ const refresh=()=>note.hidden=outer.scrollWidth<=outer.clientWidth+2
+ refresh()
+ const observer=new ResizeObserver(refresh);observer.observe(outer);observer.observe(g)
+ window.addEventListener('hashchange',()=>observer.disconnect(),{once:true})
 }

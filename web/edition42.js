@@ -88,7 +88,7 @@ function momentsBlock42(i){
  if(!times.length)return ''
  return '<details class="life42"><summary>رویدادهای مرتبط در گاه‌شمار · '+num(times.length)+'</summary>'+times.map(k=>{
    const e=events4[k]
-   return '<div><small>'+ages[e.a][0]+' · '+e.y+'</small><br>'+(i===e.i?e.n:'<a href="#item/'+e.i+'">'+e.n+' ‹</a>')+'</div>'
+   return '<div><small>'+ages[e.a][0]+' · '+e.y+'</small><br>'+(i===e.i?e.n:'<a href="#item/'+e.i+'">'+e.n+' <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>')+'</div>'
  }).join('')+'<a href="#time" class="link">همهٔ دوران‌ها</a></details>'
 }
 function intro42(i){
