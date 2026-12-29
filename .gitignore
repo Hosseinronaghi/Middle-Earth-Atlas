@@ -1,0 +1,11 @@
+*.p12
+*.keystore
+*.jks
+*.apk
+*.idsig
+private/
+node_modules/
+__pycache__/
+local.properties
+.env
+*.log
