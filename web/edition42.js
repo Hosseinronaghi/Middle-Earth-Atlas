@@ -111,7 +111,7 @@ function trail42(start){
  }
  const refresh=()=>{
   let q=clean($('relfind').value)
-  $('relto').innerHTML=choose.filter(n=>clean(data[n][1]+data[n][2]+(aliases[n]||'')).includes(q)).map(n=>'<option value="'+n+'">'+data[n][1]+' · '+data[n][2]+'</option>').join('')
+  $('relto').innerHTML=choose.filter(n=>match47(n,q)||clean(aliases[n]||'').includes(q)).map(n=>'<option value="'+n+'">'+data[n][1]+' · '+data[n][2]+'</option>').join('')
   draw()
  }
  $('relto').onchange=draw;$('relfind').oninput=refresh;refresh()
@@ -122,7 +122,7 @@ function library42(sub){
  main.innerHTML='<div class="center"><div class="line"><button class="link" onclick="goBack()">بازگشت</button><a class="link" href="#books">همراه کتاب‌ها</a></div><h1>'+(c?sources42[c][1]:'نمایهٔ فصل‌ها')+'</h1><p>'+(c?sources42[c][0]+' · '+num(pages42[c].length)+' مدخل مرتبط':'نام فصل یا ضمیمه را پیدا کنید و پرونده‌های مرتبط را کنار هم بخوانید. شمارهٔ دفتر و فصل در ترجمه‌های مختلف از شمارهٔ صفحه پایدارتر است.')+'</p>'+(c?'<a class="pill" href="#refs">فهرست کامل</a>':'<select class="relinput" id="selectBook" aria-label="کتاب"><option value="">همهٔ کتاب‌ها</option>'+books.map(b=>'<option>'+b+'</option>').join('')+'</select>')+'<input class="relinput" type="search" id="findRef" aria-label="جست‌وجو در نمایه" placeholder="'+(c?'جست‌وجوی مدخل':'جست‌وجوی فصل یا کتاب')+'"><div id="refresult" class="refgrid42"></div></div>'
  const run=()=>{
    const q=clean($('findRef').value).replace(/[۰-۹]/g,n=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(n)),book=$('selectBook')?.value
-   const results=c?pages42[c].filter(i=>clean(data[i].slice(0,3).join(' ')).includes(q)).map(i=>'<a class="source42" href="#item/'+i+'"><small>'+data[i][0]+'</small><b>'+data[i][1]+'</b><small dir="ltr">'+data[i][2]+'</small></a>'):Object.keys(sources42).filter(k=>(!book||book===sources42[k][0])&&clean(sourceLabel42(k)).replace(/[۰-۹]/g,n=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).includes(q)).map(k=>'<a href="#refs/'+k+'" class="source42"><small>'+sources42[k][0]+'</small><b>'+sources42[k][1]+'</b><small>'+num(pages42[k].length)+' مدخل</small></a>')
+   const results=c?pages42[c].filter(i=>match47(i,q)||clean(data[i].slice(0,3).join(' ')).includes(q)).map(i=>'<a class="source42" href="#item/'+i+'"><small>'+data[i][0]+'</small><b>'+data[i][1]+'</b><small dir="ltr">'+data[i][2]+'</small></a>'):Object.keys(sources42).filter(k=>(!book||book===sources42[k][0])&&clean(sourceLabel42(k)).replace(/[۰-۹]/g,n=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).includes(q)).map(k=>'<a href="#refs/'+k+'" class="source42"><small>'+sources42[k][0]+'</small><b>'+sources42[k][1]+'</b><small>'+num(pages42[k].length)+' مدخل</small></a>')
    $('refresult').innerHTML=results.join('')||'<p>موردی پیدا نشد.</p>'
  }
  $('findRef').oninput=run;if(!c)$('selectBook').onchange=run;run()

@@ -34,7 +34,8 @@ function actorsPage43(sub){
  main.innerHTML='<h1>بازیگران سرزمین میانه</h1><div class="flow"><input id="actorQuery" type="search" aria-label="جست‌وجوی بازیگر" placeholder="نام بازیگر یا شخصیت"><select id="actorWork" aria-label="اثر"><option value="">همهٔ آثار</option>'+works43.map((w,j)=>'<option value="'+j+'">'+work43(''+j)+'</option>').join('')+'</select></div><p id="actorCount" class="muted"></p><div class="actors43" id="actorResults"></div>'
  const render=()=>{
   const q=clean($('actorQuery').value),w=$('actorWork').value
-  const ids=Object.keys(actors43).filter(id=>index43[id].some(([i,r])=>r[1].includes(w)&&clean(actors43[id].slice(0,3).join(' ')+data[i][1]+data[i][2]+(r[3]||'')).includes(q))).sort((a,b)=>actors43[a][0].localeCompare(actors43[b][0],'fa'))
+  const ids=Object.keys(actors43).filter(id=>index43[id].some(([i,r])=>r[1].includes(w)&&clean(actors43[id].slice(0,3).join(' ')+data[i][1]+data[i][2]+(r[3]||'')+(names46[i]||[]).join(' ')).includes(q))).sort((a,b)=>actors43[a][0].localeCompare(actors43[b][0],'fa'))
+  alphabet47(ids)
   $('actorCount').textContent=num(ids.length)+' بازیگر'
   $('actorResults').innerHTML=ids.map(id=>'<a href="#actors/'+id+'">'+face43(id)+'<div><b>'+actors43[id][0]+'</b><small dir="ltr">'+actors43[id][1]+'</small><small>'+[...new Set(index43[id].map(([i])=>data[i][1]))].join('، ')+'</small></div></a>').join('')
  }

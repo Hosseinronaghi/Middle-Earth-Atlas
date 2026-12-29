@@ -217,8 +217,8 @@ function history46(i,life){
   if(i===234)block.insertAdjacentHTML('beforeend',ext(tg44('Durin_II'),'دلیل بازهٔ احتمالی'))
   if(ref)block.insertAdjacentHTML('beforeend','<small><a class="link" href="#refs/'+ref+'">'+esc(sourceLabel42(ref))+'</a></small>')
  }
- const reign=reigns44.find(r=>r[3]===i&&r[0]===3)
- if(reign)block.insertAdjacentHTML('beforeend','<p>فرمانروایی یا کارگزاری در '+linkId(reign[4])+' از سال '+num(reign[1])+' تا '+num(reign[2])+' دوران سوم</p>')
+ for(const reign of reigns44.filter(r=>r[3]===i))
+ if(reign)block.insertAdjacentHTML('beforeend','<p>فرمانروایی یا کارگزاری در '+(reign[4]==null?'کوهستان خاکستری':linkId(reign[4]))+' از سال '+num(reign[1])+' تا '+num(reign[2])+' '+timeNames44[reign[0]]+'</p>')
  if(!b[4]&&!b[5]&&!isScreen42(i)&&i!==234){
   const dates=(forItem44.get(i)||[]).map(k=>times44[k]).filter(e=>e.a<5&&e.year>0&&e.source).sort((a,b)=>a.a-b.a||a.year-b.year)
   if(dates.length)block.insertAdjacentHTML('beforeend','<small>نخستین رخداد تاریخ‌دار مرتبط در اطلس · '+timeNames44[dates[0].a]+'، سال '+num(dates[0].year)+' · این تاریخ مربوط به رویداد است.</small>')

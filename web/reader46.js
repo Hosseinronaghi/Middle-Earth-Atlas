@@ -80,7 +80,7 @@ function finish46(){
  if(page==='time'&&$('chron'))$('chron').setAttribute('aria-label','رویدادها به ترتیب زمان')
  if($('count'))$('count').setAttribute('role','status')
  if(page==='stories'&&!protect()){
-  main.querySelector('h1')?.insertAdjacentHTML('afterend','<details class="sheet season46"><summary>حلقه‌های قدرت · ۸ قسمت فصل سوم</summary><p>عنوان‌های فارسی ترجمهٔ اطلس‌اند. این بخش داستان سریال را دنبال می‌کند.</p>'+shows46.map((_,i)=>episode46(i+1)).join('')+'</details>')
+  main.querySelector('h1')?.insertAdjacentHTML('afterend',seasons47())
  }
  if(page==='network'&&$('groups43')){
   const sync=()=>{
@@ -120,7 +120,7 @@ function finish46(){
  }
  if(page==='atlas'){
   const steps=main.querySelector('.steps'),vp=$('viewport')
-  if(steps&&vp&&innerWidth<800){
+  if(steps&&vp&&(innerWidth<940||innerHeight<480)){
    const panel=document.createElement('div');panel.className='trip46'
    const heading=main.querySelector('.tour45');if(heading)panel.append(heading)
    panel.append(steps);vp.after(panel)
@@ -134,13 +134,14 @@ function finish46(){
 }
 milestones.push(['۴.۶.۰','ردّ نام‌ها و روایت‌ها','نمای دو ستونه، جست‌وجوی لقب، راهنمای قسمت‌ها، تاریخ و پیوندهای تازه','people'])
 function detailPortrait46(k){
- if(!/^face[0-3]$/.test(k))return ''
+ if(!/^face(?:[0-3]|311|314|924|903)$/.test(k))return ''
  return '<button class="chip" data-action="portrait46" data-face="'+k+'" aria-pressed="false">بازآفرینی پرجزئیات با هوش مصنوعی · ۶۲۳ پیکسل</button>'
 }
 actions.portrait46=b=>{
  const pic=$('inside').querySelector('img'),mode=b.getAttribute('aria-pressed')!=='true',k=b.dataset.face
- if(!pic||!/^face[0-3]$/.test(k))return
+ if(!pic||!/^face(?:[0-3]|311|314|924|903)$/.test(k))return
  pic.src='img/'+(mode?'portrait46_'+k.slice(4):k)+'.webp'
+ download47(mode?'portrait46_'+k.slice(4):k)
  pic.alt=name(k)+(mode?' · بازآفرینی پرجزئیات با هوش مصنوعی':'')
  b.setAttribute('aria-pressed',String(mode));b.textContent=mode?'نمایش پرترهٔ اصلی':'بازآفرینی پرجزئیات با هوش مصنوعی · ۶۲۳ پیکسل'
 }

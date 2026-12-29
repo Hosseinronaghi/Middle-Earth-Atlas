@@ -42,10 +42,10 @@ function prepareFaces(){
 }
 const chooseCategory=(k,group)=>{
  const roles=credits43[k]||[]
- if(group==='بازآفرینی پرجزئیات')return /^face[0-3]$/.test(k)
+ if(group==='بازآفرینی پرجزئیات')return /^face(?:[0-3]|311|314|924|903)$/.test(k)
  if(group==='کیفیت بالا')return hires46.has(k)
  if(group==='نمای چند سوژه'&&new Set(roles.map(r=>r[0])).size>1)return true
- if(group==='قاب قسمت‌ها')return roles.some(([,r])=>/قسمت/.test(r[3]))
+ if(group==='قاب قسمت‌ها')return roles.some(([,r])=>/^[678]/.test(r[1])&&/^قسمت [۰-۹0-9]/.test(r[3]))
  if(group==='تبلیغاتی')return /تبلیغاتی/.test((scenes44[k]?.[1]||'')+roles.map(r=>r[1][3]).join())
  if(group==='منشأ نامطمئن')return roles.some(([,r])=>r[1].length>1&&exact43[k]===undefined)
 

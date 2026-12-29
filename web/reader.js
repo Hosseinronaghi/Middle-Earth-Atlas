@@ -4,6 +4,7 @@ function buildIndexes(){indexNames46()
  quick=data.map((d,i)=>clean([...d,accounts46[i]||'',aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||''].join(' ')))
  mediaTerms=Object.fromEntries(keys.map(k=>[k,clean([name(k),...(catalogInfo[k]||[]).map(n=>data[n][2]),photos[k][0],photos[k][3],photos[k][4],...(credits43[k]||[]).map(([i,r])=>[actors43[r[0]]?.[0],actors43[r[0]]?.[1],work43(r[1]),r[3]||''].join(' ')),k,artist[k]||''].join(' '))]))
  prepareFaces()
+ for(const k of keys)mediaTerms[k]+=' '+[...(catalogInfo[k]||[]),...(credits43[k]||[]).map(r=>r[0])].map(i=>(names46[i]||[]).join(' ')).join(' ')
  for(let [i,arr] of Object.entries(photoIndex)){
   const single=arr.find(k=>catalogInfo[k].length===1&&verified[k]!=='نمای چند سوژه')
   if(!byId(i).length&&single&&['شخصیت','مکان'].includes(data[i][0]))profileImages[i]=[single]

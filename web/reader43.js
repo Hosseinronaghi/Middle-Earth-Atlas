@@ -71,7 +71,7 @@ function tools43(i){
 actions.note43=b=>{
  let i=+b.dataset.i
  $('inside').innerHTML='<form id="editor43" class="editor43"><div class="line"><h2>'+data[i][1]+'</h2><button class="icon" type="button" onclick="box.close()" aria-label="بستن">'+ico('close')+'</button></div><label>یادداشت شخصی<textarea rows="5" maxlength="1500" id="memo43">'+esc(desk43.notes[i]||'')+'</textarea></label><h3>پوشه‌های من</h3><div class="flow">'+folders43(i)+'</div><input id="new43" maxlength="48" placeholder="نام پوشهٔ جدید" aria-label="پوشهٔ جدید"><small>با ذخیره، مدخل به پوشه‌های انتخاب‌شده و پوشهٔ جدید اضافه می‌شود.</small><button class="pill" type="submit">ذخیره</button> <button class="link" type="button" id="erase43">پاک کردن متن</button></form>'
- $('erase43').onclick=()=>{$('memo43').value='';$('memo43').focus()}
+ draft47(i)
  $('editor43').onsubmit=e=>{
   e.preventDefault()
   const newName=$('new43').value.trim(),note=$('memo43').value.trim()
@@ -85,6 +85,7 @@ actions.note43=b=>{
   })
   if(newName&&!desk43.folders.some(f=>f.name===newName)){desk43.folders.push({name:newName,ids:[i]});added=true}
   if(!write43())return
+  forget47(i)
   if(added){saved.add('i'+i);savePref('saved',[...saved]);const button=document.querySelector('.save[data-key="i'+i+'"]');if(button){button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','حذف از نشان‌ها')}}
   b.textContent=note?'یادداشت من':'یادداشت و پوشه';box.close()
  }
