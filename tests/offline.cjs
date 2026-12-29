@@ -20,7 +20,7 @@ const root=path.resolve(__dirname,'../web')
   for(let n=0;n<files.length;n+=10)await Promise.all(files.slice(n,n+10).map(async r=>{if(!r.url.endsWith('.webp'))return;try{let img=await createImageBitmap(await (await cache.match(r)).blob());img.close()}catch(e){invalid.push(r.url)}}))
   return [files.length,files.filter(r=>r.url.endsWith('.webp')).length,invalid]
  })
- console.log('Cached files and decoded images',stats); assert.equal(stats[1],2*fs.readdirSync(root+'/img').length);assert.equal(stats[2].length,0)
+ console.log('Cached files and decoded images',stats); assert.equal(stats[1],2*fs.readdirSync(root+'/img').length+fs.readdirSync(root+'/actors').length);assert.equal(stats[2].length,0)
  await page.goto(site);await page.context().setOffline(true)
  await page.reload()
  await page.locator('.journeys a').first().tap()
