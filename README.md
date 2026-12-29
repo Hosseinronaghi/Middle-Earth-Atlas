@@ -1,22 +1,22 @@
 <div dir="rtl">
 
-# اطلس سرزمین میانه ۴.۷.۰
+# اطلس سرزمین میانه ۴.۸.۰
 
 دانشنامهٔ فارسی دنیای تالکین برای اندروید ۸ به بالا و مرورگرهای رایانه و موبایل
 
-**[دانلود مستقیم APK](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.7.0/Middle-Earth-Atlas-4.7.0.apk)** · **[نسخهٔ وب نصب‌شونده برای هاست](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.7.0/Middle-Earth-Atlas-Web-4.7.0.zip)**
+**[دانلود مستقیم APK](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.8.0/Middle-Earth-Atlas-4.8.0.apk)** · **[نسخهٔ وب نصب‌شونده برای هاست](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.8.0/Middle-Earth-Atlas-Web-4.8.0.zip)**
 
-[تغییرات ۴.۷](RELEASE-4.7.md) · [نسخهٔ قبلی](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/tag/v4.6.0) · [راهنمای هاست](web/README.txt)
+[تغییرات ۴.۸](RELEASE-4.8.md) · [نسخهٔ قبلی](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/tag/v4.7.0) · [راهنمای هاست](web/README.txt)
 
 ## نصب و استفاده
 
-- روی اندروید، فایل APK را روی نسخهٔ ۴.۳، ۴.۴، ۴.۵ یا ۴.۶ همین مخزن نصب کنید. شناسه و گواهی امضا حفظ شده‌اند. برای انتقال از ۴.۲ ابتدا در نسخهٔ قبلی از اطلاعات شخصی پشتیبان بگیرید.
+- روی اندروید، فایل APK را روی نسخهٔ ۴.۳، ۴.۴، ۴.۵، ۴.۶ یا ۴.۷ همین مخزن نصب کنید. شناسه و گواهی امضا حفظ شده‌اند. برای انتقال از ۴.۲ ابتدا در نسخهٔ قبلی از اطلاعات شخصی پشتیبان بگیرید.
 - برای وب، بستهٔ وب را در پوشه‌ای مانند public_html/atlas/ استخراج کنید. index.html در ریشهٔ آن قرار دارد. نشانی پوشه را با HTTPS باز کنید. در تنظیمات برنامه راهنمای نصب و بسته‌های آفلاین در دسترس‌اند.
 - برای انتقال یادداشت‌ها، پوشه‌ها و نشان‌ها بین نسخه‌ها از پشتیبان JSON استفاده کنید. اطلاعات شخصی به‌طور خودکار بین دستگاه‌ها همگام نمی‌شود.
 
 ## محتوای اطلس
 
-۱٬۰۲۶ مدخل، ۶۰۸ شخصیت با پرتره، ۲۷۳ مکان، ۱٬۵۳۲ رویداد و روایت، ۵۱ شجره‌نامه، ۱۲ نقشه، ۴۰ مسیر و ۲٬۶۰۱ تصویر گالری. با جست‌وجوی نام فارسی یا انگلیسی پرونده را باز کنید. برای مرور یک نمونه از مسیرهای تاریخی، در گاه‌شمار سال ۳۰۱۹ دوران سوم را انتخاب کنید.
+۱٬۰۲۹ مدخل، ۶۱۱ شخصیت با پرتره، ۲۷۳ مکان، ۱٬۶۲۹ رویداد و روایت، ۵۱ شجره‌نامه، ۱۲ نقشه، ۴۰ مسیر و ۲٬۶۳۲ تصویر گالری. با جست‌وجوی نام فارسی یا انگلیسی پرونده را باز کنید. برای مرور یک نمونه از مسیرهای تاریخی، در گاه‌شمار سال ۳۰۱۹ دوران سوم را انتخاب کنید.
 
 در شناسنامه‌ها تصویرسازی با هوش مصنوعی، تصویر بازیگر و قاب اقتباس از هم تفکیک شده‌اند. بعضی تصاویر گروهی یا تبلیغاتی‌اند. هر جا عکس، تاریخ، شمارهٔ قسمت یا مرجع کافی در دسترس نبوده، محدودیت اطلاعات نشان داده شده است. این پروژهٔ هواداری مستقل است و حقوق آثار و تصاویر متعلق به صاحبان آن‌هاست.
 
@@ -41,13 +41,13 @@ export TOOLS="$ANDROID_HOME/build-tools/35.0.0"
 export KEYSTORE="/absolute/path/to/your-keystore.p12"
 read -rs -p 'Signing password: ' KEYPASS
 export KEYPASS
-export OUT="$PWD/Middle-Earth-Atlas-4.7.0.apk"
+export OUT="$PWD/Middle-Earth-Atlas-4.8.0.apk"
 python3 src/offline.py
 bash android/build.sh
 python3 tests/package.py "$OUT"
 ```
 
-Set `ECJ` to an Eclipse compiler JAR path to use it instead of javac. The shipped build uses ECJ and Android build-tools 35.0.0. To recover the already signed 4.7.0 binary without a keystore, use `python3 release-tools/patch47.py /tmp/Middle-Earth-Atlas-4.7.0.apk`. This verifies both SHA-256 digests.
+Set `ECJ` to an Eclipse compiler JAR path to use it instead of javac. The shipped build uses ECJ and Android build-tools 35.0.0. To recover the already signed 4.8.0 binary without a keystore, use `python3 release-tools/patch48.py /tmp/Middle-Earth-Atlas-4.8.0.apk`. This verifies both SHA-256 digests.
 
 ## Browser checks
 
@@ -57,10 +57,11 @@ Use a modern Node.js release, Playwright and Chromium. For local browsing use `p
 npm install --no-save playwright
 npx playwright install chromium
 export CHROME="$(node -p "require('playwright').chromium.executablePath()")"
-node tests/validate47.cjs
-node tests/atlas47.cjs
+node tests/validate48.cjs
+node tests/atlas48.cjs
+SW=1 node tests/offline48.cjs
 ```
 
-Android package `ir.raha.middleearthatlas.v43`, version code `40700`. SHA-256 is listed in [SHA256SUMS](dist/v4.7.0/SHA256SUMS).
+Android package `ir.raha.middleearthatlas.v43`, version code `40800`. SHA-256 is listed in [SHA256SUMS](dist/v4.8.0/SHA256SUMS).
 
-To create the host-ready Web ZIP after generating the offline index, run `python3 release-tools/web44.py /tmp/Middle-Earth-Atlas-Web-4.7.0.zip`. The 4.7 test starts and stops a loopback server automatically.
+To create the host-ready Web ZIP after generating the offline index, run `python3 release-tools/web44.py /tmp/Middle-Earth-Atlas-Web-4.8.0.zip`. The 4.8 test starts and stops a loopback server automatically.
