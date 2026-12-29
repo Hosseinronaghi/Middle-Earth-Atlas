@@ -5,8 +5,8 @@ const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||['img/48r.webp','thumb/48r.webp','thumb/51l.webp','thumb/52h.webp','thumb/face0.webp','thumb/face1.webp','thumb/face2.webp','thumb/face10.webp','thumb/0r.webp','thumb/1r.webp','thumb/3r.webp','actors/0.12.webp','actors/6.0.webp'].includes(f))
 const standard=FILES.filter(f=>!f.startsWith('img/')||essential.includes(f))
 // Originals of the dossier portraits and the referenced screen stills can be kept without downloading the map archive.
-const portraits47=FILES.filter(f=>essential.includes(f)||/^(?:actors\/|(?:thumb|img)\/(?:face\d+|portrait46_|poster48_|scene4[78]_|cinema4[78]_|zb\d+_|fatty45|gaffer45|orophin45|art45|film\d+|ep46_|\d+[lrh]\.webp))/.test(f))
-const large48=FILES.filter(f=>/^img\/(portrait46_|poster48_|scene4[78]_|cinema4[78]_|face(131|169|36|230)\.)/.test(f))
+const portraits47=FILES.filter(f=>essential.includes(f)||/^(?:actors\/|(?:thumb|img)\/(?:face\d+|card49_|portrait46_|poster48_|scene4[78]_|cinema4[78]_|zb\d+_|fatty45|gaffer45|orophin45|art45|film\d+|ep46_|\d+[lrh]\.webp))/.test(f))
+const large48=FILES.filter(f=>/^img\/(portrait46_|poster48_|scene4[78]_|cinema4[78]_|card49_|fatty45|face(128|130|139|152|131|169|36|230|209|210|1029|759|260|886|287|288|321|959)\.)/.test(f))
 const locate=s=>new URL(s,base).href, pathOf=u=>u.slice(base.length).split('?')[0]
 const marker=locate('.atlas-inventory')
 const bytes=l=>l.reduce((s,f)=>s+inventory.get(f)[1],0)

@@ -134,7 +134,7 @@ function askRestore45(s){
  try{
  const x=JSON.parse(s)
  if(!restoreAtlas(s,true))return
- $('inside').innerHTML='<h2>بازیابی پشتیبان</h2><p>'+num(x.saved.length)+' نشان · '+num(Object.keys(x.desk43?.notes||{}).length)+' یادداشت · '+num(x.desk43?.folders.length||0)+' پوشه</p><p>اطلاعات شخصی این دستگاه جایگزین می‌شود.</p><div class="flow"><button class="pill" id="accept45">تأیید بازیابی</button><button class="chip" id="cancel45">انصراف</button></div>'
+ $('inside').innerHTML='<h2>بازیابی پشتیبان</h2><p>'+num(x.saved.length)+' نشان · '+num(Object.keys(x.desk43?.notes||{}).length)+' یادداشت · '+num(Object.values(x.desk43?.copies48||{}).flat().length)+' نسخهٔ نگه‌داشته‌شده · '+num(x.desk43?.folders.length||0)+' پوشه</p><p>اطلاعات شخصی این دستگاه جایگزین می‌شود.</p><div class="flow"><button class="pill" id="accept45">تأیید بازیابی</button><button class="chip" id="cancel45">انصراف</button></div>'
  $('accept45').onclick=()=>{box.close();restoreAtlas(s)};$('cancel45').onclick=()=>box.close();box.showModal()
  }catch{$('feedback').textContent='پرونده معتبر نیست.'}
 }

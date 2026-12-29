@@ -88,7 +88,7 @@ actions.note43=b=>{
   if(!write43())return
   forget47(i)
   if(added){saved.add('i'+i);savePref('saved',[...saved]);const button=document.querySelector('.save[data-key="i'+i+'"]');if(button){button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','حذف از نشان‌ها')}}
-  b.textContent=note?'یادداشت من':'یادداشت و پوشه';box.close()
+  if(!b.closest('#noteCopies49'))b.textContent=note?'یادداشت من':'یادداشت و پوشه';box.close();if(page==='saved')route()
  }
  box.showModal()
 }

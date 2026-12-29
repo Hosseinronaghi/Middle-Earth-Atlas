@@ -5,7 +5,7 @@ const titles43=['ارباب حلقه‌ها','هابیت','حلقه‌های ق�
 const medium43=n=>n<3?0:n<6?1:2
 const work43=s=>titles43[medium43(+s[0])]+' · '+Array.from(s,x=>works43[+x]).join('، ')
 const group43=s=>2-medium43(+s[0])
-const roles43=i=>cast43[i]||[]
+const roles43=i=>(cast43[i]||[]).filter(r=>!duplicate49.has(r[2]))
 const credits43={},index43={},featured43={},ids43=Object.keys(bios).map(Number)
 const screenTitle43='چهره در فیلم و سریال'
 for(const [k,[url,src]] of Object.entries(stills43)){
@@ -17,7 +17,7 @@ for(const [key,ls] of Object.entries(cast43)){
  cast[i]=['','','',cast[i]?.[3]||'']
  for(const r of ls){
   let [id,s,k,kind]=r,a=actors43[id],j=group43(s)
-  if(id)(index43[id]??=[]).push([i,r])
+  if(id&&!duplicate49.has(k))(index43[id]??=[]).push([i,r])
   const label=(a?a[0]:'')+(kind?(a?' · ':'')+kind:'')
   if(!cast[i][j].includes(label))cast[i][j]+=(cast[i][j]?' / ':'')+label
   aliases[i]=(aliases[i]||'')+' '+[a?.[0],a?.[1],work43(s),kind].join(' ')
@@ -25,7 +25,7 @@ for(const [key,ls] of Object.entries(cast43)){
    (credits43[k]??=[]).push([i,r])
    if(stills43[k]){topics[k].push(i);photos[k][0]=work43(s)}
    verified[k]=screenTitle43
-   ;(featured43[i]??=[]).push(k)
+   ;if(!duplicate49.has(k))(featured43[i]??=[]).push(k)
   }
  }
 }

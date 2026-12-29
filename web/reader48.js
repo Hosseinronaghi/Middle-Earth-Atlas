@@ -11,7 +11,7 @@ function reading48(i,roles,src,tabs,gallery){
  if(entry){
   const [ref,note]=entry
   const fact=main.querySelector('.part45 .fact44')||main.querySelector('.part45')
-  fact.insertAdjacentHTML('afterend','<section class="context48"><b>آنچه از زمان زندگی می‌دانیم</b><p>'+esc(note)+'</p><a class="link" href="#refs/'+ref+'">'+esc(sourceLabel42(ref))+'</a></section>')
+  fact.insertAdjacentHTML('afterend','<section class="context48"><b>آنچه از زمان زندگی می‌دانیم</b><p>'+esc(note)+'</p>'+(timeContext49[i]?'<p>'+esc(timeContext49[i])+'</p>':'')+'<a class="link" href="#refs/'+ref+'">'+esc(sourceLabel42(ref))+'</a></section>')
  }
  const count=new Set(roles43(i).map(r=>r[2]).filter(Boolean)).size
  if(count){
@@ -59,7 +59,7 @@ function compare48(){
   const b=document.createElement('button');b.className='chip';b.value=i;b.textContent=list[i]
   b.onclick=()=>pick(i);row.append(b)
  }
- pick(Math.min(history.state?.pair48||1,list.length-1))
+ pick(Math.min(consumePair49()||history.state?.pair48||1,list.length-1))
 }
 function tree48(){
  const svg=$('kin');if(!svg)return
@@ -110,7 +110,7 @@ function conflict48(editor,draft,original,restore,keep,discard){
     const copies=desk43.copies48??={}
     ;(copies[id]??=[]).push(local)
     if(!write43())return
-    renderCopies48(id,editor)
+    renderCopies48(id,editor);refreshNotes49()
    }
    for(const x of controls)x.disabled=false
    p.remove();restore(n===1?draft:original)
@@ -123,7 +123,7 @@ function renderCopies48(i,editor){
  const texts=desk43.copies48?.[i]
  if(!texts?.length)return
  const panel=document.createElement('details');panel.id='copies48';panel.className='context48'
- panel.innerHTML='<summary>نسخه‌های نگه‌داشته‌شده · '+num(texts.length)+'</summary>'+texts.map(t=>'<pre>'+esc(t)+'</pre>').join('')
+ panel.innerHTML='<summary>نسخه‌های نگه‌داشته‌شده · '+num(texts.length)+'</summary>';copyButtons49(panel,editor,i,texts)
  editor.append(panel)
 }
 function validCopies48(x){
@@ -136,6 +136,7 @@ function imageState48(a,k){
  if(location.protocol==='file:')return
  const show=({original,preview})=>{
   if(!hint.isConnected)return
+  retry.hidden=original
   hint.textContent=original?'اصل تصویر روی دستگاه ذخیره شده':preview?'فقط پیش‌نمایش روی دستگاه است':'برای دریافت اصل تصویر به اینترنت نیاز دارید'
   a.hidden=!original&&!navigator.onLine
  }
@@ -145,10 +146,27 @@ function imageState48(a,k){
   const channel=new MessageChannel();channel.port1.onmessage=e=>{show(e.data);channel.port1.close()}
   worker.postMessage({image48:'img/'+k+'.webp'},[channel.port2])
  }
+ const retry=document.createElement('button');retry.type='button';retry.className='chip';retry.hidden=true
+ retry.textContent='تلاش دوباره';retry.id='retry49';hint.after(retry)
+ const refresh=async()=>{
+  if(!hint.isConnected||!img||retry.disabled)return
+  if(!navigator.onLine){query();return}
+  retry.disabled=true
+  try{
+   const url=new URL(a.href);url.searchParams.set('refresh',Date.now())
+   const response=await fetch(url,{cache:'reload'})
+   if(!response.ok||response.headers.has('X-Atlas-Image'))throw Error()
+   if(!hint.isConnected)return
+   img.src=url.href;img.addEventListener('load',query,{once:true})
+  }catch{hint.textContent='تصویر دریافت نشد. دوباره تلاش کنید.';retry.hidden=false}
+  finally{retry.disabled=false}
+ }
+ retry.onclick=refresh
  query();img?.addEventListener('load',query,{once:true})
  const controller=new AbortController(),clean=()=>controller.abort()
  box.addEventListener('close',clean,{once:true})
- for(const name of ['online','offline'])window.addEventListener(name,query,{signal:controller.signal})
+ window.addEventListener('online',()=>{if(!hint.isConnected)return;query();if(!retry.hidden)refresh()},{signal:controller.signal})
+ window.addEventListener('offline',query,{signal:controller.signal})
  if(img)img.addEventListener('error',()=>{if(hint.isConnected)hint.textContent='تصویر بارگیری نشد. دسترسی به اینترنت را بررسی کنید.'},{once:true})
  a.onclick=async e=>{
   e.preventDefault()
@@ -170,7 +188,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۸ ←</a></div><div class="short48">'+[[1026,'استرید'],[1027,'میردانیا'],[1028,'والاندیل'],[162,'دائرون']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۹ ←</a></div><div class="short48">'+[[1029,'مابلونگِ ایتیلین'],[759,'آئِرین'],[260,'ایبون'],[886,'فرام']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]

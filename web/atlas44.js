@@ -2,7 +2,7 @@
 // All new content is keyed by the existing numeric IDs. Records in the original time
 // table retain object identity so event citations survive additions and sorting.
 const eraKeys44=['yt','fa','sa','ta','foa']
-const tg44=s=>'https://tolkiengateway.net/wiki/'+encodeURIComponent(s)
+const tg44=s=>'https://tolkiengateway.net/wiki/'+s.split('/').map(encodeURIComponent).join('/')
 const s3source44='https://www.aboutamazon.com/news/entertainment/lord-of-the-rings-rings-of-power-season-3-prime-video'
 const evidence44={1:'First_Age_532',202:'First_Age_532',14:'Glóin_(son_of_Gróin)',28:'Fourth_Age_82',166:'Glorfindel',11:'Misconceptions',2:'Gandalf',39:'Ar-Pharazôn',116:'Beren',117:'Lúthien',1017:'Khamûl',1012:'Lurtz',1013:'Madril'}
 bios[1][4]='۵۳۲ دوران اول'
@@ -212,7 +212,7 @@ function datePanel44(i){
  if(i===166)notes.push('تاریخ ۵۱۰ مربوط به مرگ در گوندولین است. او در دوران سوم در ریوندل حضور دارد.')
  if(i===36)notes.push('نسبت پدر و پسری با دورین سوم در سریال روایت می‌شود. اطلاعات تاریخی کتاب جدا نمایش داده شده است.')
  if(b[4]?.includes('درختان'))notes.push('تبدیل سال‌های درختان به سال خورشیدی در روایت‌های مختلف یکسان نیست.')
- const url=evidence44[i]?tg44(evidence44[i]):i===1025?tg44('Barahir_(Steward_of_Gondor)'):i>=1021?roles43(i)[0][4]:i>=1017||roles43(i).some(r=>r[1].includes('8'))?s3source44:''
+ const url=evidence44[i]?tg44(evidence44[i]):i===1025?tg44('Barahir_(Steward_of_Gondor)'):i>=1021&&i<=1028?roles43(i)[0]?.[4]:(i>=1017&&i<=1020)||roles43(i).some(r=>r[1].includes('8'))?s3source44:''
  return '<div class="fact44"><small>'+yearType+'</small><div class="dates44"><div><b>زادروز</b>'+dateHint44(i,true)+'</div><div><b>'+endLabel44(i)+'</b>'+dateHint44(i,false)+'</div></div>'+notes.map(n=>'<p>'+n+'</p>').join('')+(url?ext(url,'مرجع تکمیلی'):'')+'</div>'
 }
 const reigns44=[
@@ -253,7 +253,7 @@ function timeline44(sub=''){
   const exact=/^[0-9]+$/.test(asDigits(q))
   if(exact)max=Math.max(max,24)
   const found=times44.map((e,k)=>k).filter(k=>{
-   const e=times44[k];return !(k in merged47)&&pass48(e)&&(focus<0||k===focus)&&(a<0||e.a===a)&&(who<0||e.ids.includes(who))&&(!t||e.cat===t||t==='سفر'&&e.trip!=null)&&(!q||(exact?(matchesYear48(e,y,t)):clean(e.y+e.n).includes(q)||e.ids.some(i=>match47(i,q))))
+   const e=times44[k];return !(k in merged47)&&pass48(e)&&(focus<0||k===focus)&&(a<0||e.a===a)&&(who<0||e.ids.includes(who))&&(!t||e.cat===t||t==='سفر'&&e.trip!=null)&&(!q||(exact?(matchesYear48(e,y,t)):clean([e.y,e.n,e.title49||'',...(e.works48||[]).map(w=>work43(w))].join(' ')).includes(q)||e.ids.some(i=>match47(i,q))))
   }).sort((l,r)=>{
     const weight=e=>e.cat==='رویدادهای برگزیده'?0:e.cat==='نبرد'?1:e.trip!=null?2:3
     if(exact&&y===3019)return orderTimes44(l,r)
@@ -278,7 +278,7 @@ function timeline44(sub=''){
   $('more44').hidden=found.length<=max
  }
  $('eventKind').onchange=$('when').oninput=()=>{max=6;render()}
- if(/^[1-4]$/.test(period)&&/^[0-9]{1,4}$/.test(year46)){
+ if(/^[0-4]$/.test(period)&&/^[0-9]{1,4}$/.test(year46)){
   $('when').value=asFa(year46)
   if($('eventKind').options[+category46])$('eventKind').selectedIndex=+category46
  }
@@ -383,7 +383,7 @@ function landExtra44(i){
  return '<section class="sheet">'+(z?'<h3>تغییرات منطقهٔ '+z.title+'</h3><p class="muted">این رویدادها تاریخ پهنهٔ پیرامون‌اند. مرزهای نقشه شماتیک هستند.</p><ol class="era43"><li>'+z.a+'</li><li>'+z.b+'</li></ol><div class="flow">'+z.ids.map(linkId).join(' ')+'</div>'+(i!==z.home?'<p class="muted">پهنهٔ مرتبط &nbsp; '+linkId(z.home)+'</p>':''):'')+life44(i)+(steps.length?'<h3>در مسیر سفر</h3>'+steps.map(([j,k,n])=>'<p><a class="link" href="#atlas/'+trips[j].map+','+j+','+k+'">'+trips[j].name+' · ایستگاه '+num(k+1)+'</a> &nbsp; '+esc(n)+'</p>').join(''):'')+'</section>'+gallery
 }
 function home44(){
- const html='<section class="explore44"><div><small>اطلس ۴.۸ &nbsp; · &nbsp; '+num(ids43.length)+' شخصیت &nbsp; · &nbsp; '+num(placeIds44.length)+' مکان</small><h2>در گذر دوران‌ها</h2><p>یک سال را انتخاب کن و ببین چه کسانی در داستان حضور داشتند.</p><div class="flow">'+[['1,532','تولد الروند'],['2,3319','سقوط نومه‌نور'],['3,3019','جنگ حلقه']].map(([s,t])=>'<a href="#time/'+s.split(',')[0]+'" class="eraLink44" data-year="'+s+'">'+t+'</a>').join('')+'</div></div><a href="#time" aria-label="کاوش در گاه‌شمار">'+img('view44_451')+'</a></section>'
+ const html='<section class="explore44"><div><small>اطلس ۴.۹ &nbsp; · &nbsp; '+num(ids43.length)+' شخصیت &nbsp; · &nbsp; '+num(placeIds44.length)+' مکان</small><h2>در گذر دوران‌ها</h2><p>یک سال را انتخاب کن و ببین چه کسانی در داستان حضور داشتند.</p><div class="flow">'+[['1,532','تولد الروند'],['2,3319','سقوط نومه‌نور'],['3,3019','جنگ حلقه']].map(([s,t])=>'<a href="#time/'+s.split(',')[0]+'" class="eraLink44" data-year="'+s+'">'+t+'</a>').join('')+'</div></div><a href="#time" aria-label="کاوش در گاه‌شمار">'+img('view44_451')+'</a></section>'
  const wrap=document.createElement('div');wrap.className='editions44'
  const where=document.querySelector('.journeys')
  where.after(wrap);wrap.innerHTML=html

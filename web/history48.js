@@ -205,12 +205,12 @@ for(const [id,[src]]of Object.entries(scholarship48)){
 const kinds48={exact:'سال مشخص',range:'بازهٔ زمانی',unknown:'بدون سال',approx:'تقریبی',screen:'اقتباس'}
 function matchesYear48(e,y,t){
  if(e.a>=5||!e.year||!y)return false
- return e.year===y||e.year<=y&&(e.end48>=y||t==='فرمانروایی'&&e.until>=y)
+ return e.year===y||e.year<=y&&(e.end48>=y||e.until>=y)
 }
 function citation48(e){
- if(e.works48)return e.works48.map(w=>source48(w)).join(' ')
+ if(e.works48)return (e.ep49!==undefined?episode47(episodes47[e.ep49]):e.works48.map(w=>source48(w)).join(' '))
  const src=sources42[e.source]?'<a class="link" href="#refs/'+e.source+'">'+sourceLabel42(e.source)+'</a>':''
- const same=e.a>0&&e.a<5&&e.kind48==='exact'?'<a class="chip" href="#time/'+e.a+','+e.year+'">همان سال · '+asFa(e.year)+'</a>':''
+ const same=e.a>=0&&e.a<5&&e.kind48==='exact'?'<a class="chip" href="#time/'+e.a+','+e.year+'">همان سال · '+asFa(e.year)+'</a>':''
  return same+src+(e.ref48?ext(e.ref48,'مأخذ تاریخ'):'')+(e.note48?'<small>'+esc(e.note48)+'</small>':'')
 }
 function calendarTools48(a){

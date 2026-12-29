@@ -41,6 +41,6 @@ function compareFour(sub){
  const resize=new ResizeObserver(update);resize.observe(scroller)
  window.addEventListener('hashchange',()=>resize.disconnect(),{once:true})
  if($('addperson'))$('addperson').onclick=()=>location.hash='compare/'+[...ids,data.findIndex((d,i)=>d[0]==='شخصیت'&&!ids.includes(i))]
- ids.forEach((i,j)=>$('c'+(j+1)).onchange=e=>{const k=+e.target.value,at=ids.indexOf(k);if(at!==-1)ids[at]=i;ids[j]=k;location.hash='compare/'+ids})
+ ids.forEach((i,j)=>$('c'+(j+1)).onchange=e=>{const k=+e.target.value,at=ids.indexOf(k);if(at!==-1)ids[at]=i;ids[j]=k;compareGo49(ids,j||history.state?.pair48||1)})
 }
 features.compare[3]=compareFour

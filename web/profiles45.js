@@ -91,7 +91,7 @@ function chooser45(el,title){
 function compare45(){
  const matrix=main.querySelector('.matrix'),selects=[...matrix.querySelectorAll('select')],ids=selects.map(s=>+s.value)
  const add=$('addperson')
- if(add)add.onclick=()=>choose45('افزودن شخصیت',ids43.filter(i=>!ids.includes(i)).map(i=>[i,data[i][1]+' · '+data[i][2]]),v=>location.hash='compare/'+[...ids,v])
+ if(add)add.onclick=()=>choose45('افزودن شخصیت',ids43.filter(i=>!ids.includes(i)).map(i=>[i,data[i][1]+' · '+data[i][2]]),v=>compareGo49([...ids,v],ids.length))
  const picks=main.querySelector('.picks')
  picks.insertAdjacentHTML('beforeend','<label class="diff45"><input type="checkbox" id="different45"> فقط تفاوت‌ها</label>')
  const bar=document.createElement('div');bar.className='sticky45';bar.style.setProperty('--n',ids.length);bar.innerHTML=ids.map(j=>'<b>'+esc(data[j][1])+'</b>').join('')
