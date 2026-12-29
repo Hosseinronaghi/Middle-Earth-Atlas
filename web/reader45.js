@@ -1,13 +1,13 @@
 'use strict'
 // Keep a snapshot on the current browser history entry. It never goes in a shared URL.
 function memo45(){
- if(!['search','people','archive','places','quotes','world','stories','actors','refs','time','network','tree','saved','home'].includes(page))return
+ if(!['item','compare','atlas','kinship','search','people','archive','places','quotes','world','stories','actors','refs','time','network','tree','saved','home'].includes(page))return
  let fields={}
  for(const e of main.querySelectorAll('input[id],select[id]')){
   if(e.id==='folderName43'||e.type==='file')continue
   fields[e.id]=e.type==='checkbox'?e.checked:e.value
  }
- const snap={fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
+ const snap={cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
  try{history.replaceState({...history.state,snap},'')}catch{}
 }
 function recover45(s){
@@ -30,6 +30,16 @@ function recover45(s){
   for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q'])$(k)?.dispatchEvent(new Event('input'))
   for(let n=0;n<100&&$('more44')&&!$('more44').hidden&&$('chron').childElementCount<s.nt;n++)$('more44').click()
  }
+ if(page==='network'&&s.branch){
+  main.querySelector('#groups43 [data-g="'+s.branch+'"]')?.click()
+  if(s.expanded)$('expand46')?.click()
+ }
+ if(page==='compare'){
+  if(s.cmp)Array.from(main.querySelectorAll('.compare46 button')).find(b=>b.value===s.cmp)?.click()
+  if(main.querySelector('.matrix'))main.querySelector('.matrix').parentNode.scrollLeft=s.pan||0
+  $('different45')?.dispatchEvent(new Event('change'))
+ }
+ if(page==='kinship')$('relto')?.dispatchEvent(new Event('change'))
  main.querySelectorAll('details').forEach((d,i)=>{if(i<s.open.length)d.open=!!s.open[i]})
  if($('filters'))$('filters').scrollLeft=s.fx
  const hash=location.hash;requestAnimationFrame(()=>{if(location.hash===hash)scrollTo({top:s.y,behavior:'instant'})})
@@ -38,6 +48,9 @@ function init45(){
  history.scrollRestoration='manual';matchMedia('(min-width:1120px)').addEventListener('change',()=>{closeMenu();navigation45()})
  document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"],[data-action="random43"]'))memo45()},true)
  document.addEventListener('submit',memo45,true)
+ document.addEventListener('click',e=>{
+  if(e.target.closest('.matrix select,#groups43,.compare46,#different45,.tabs45'))requestAnimationFrame(memo45)
+ },true)
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){closeMenu();$('menu').focus()}})
  document.body.insertAdjacentHTML('beforeend','<nav class="dock45" aria-label="دسترسی سریع"></nav>')
 }
@@ -103,10 +116,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- recover45(history.state?.snap)
+ main.dataset.page=page;finish46();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۵.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۶.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

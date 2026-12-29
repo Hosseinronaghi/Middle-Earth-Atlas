@@ -9,8 +9,15 @@ function offline44(){
  const size=b=>(b/1e6).toLocaleString('fa-IR',{maximumFractionDigits:1})+' مگابایت'
  navigator.serviceWorker.ready.then(reg=>{
   const request=(type,fn)=>{const c=new MessageChannel();c.port1.onmessage=e=>fn(e.data);reg.active.postMessage(type,[c.port2])}
+  const purge=document.createElement('button');purge.className='chip';purge.textContent='آزاد کردن فضای تصاویر';full.after(purge)
+  purge.onclick=()=>{
+   if(!confirm('تصاویر دانلودشده پاک شوند؟ متن و تصاویر اصلی صفحهٔ نخست، یادداشت‌ها و نشان‌ها می‌مانند. برای دریافت دوبارهٔ عکس‌ها اینترنت لازم است.'))return
+   purge.disabled=true
+   request('purge46',r=>{purge.disabled=false;result.textContent=r.done?'تصاویر اضافی پاک شدند.':r.busy?'ابتدا دریافت تصاویر را متوقف کنید.':'پاک‌سازی انجام نشد.';refresh()})
+  }
   const refresh=()=>request('sizes',({stats})=>{
     if(!stats)return
+    purge.disabled=stats[2][0]-stats[2][1]<=stats[0][0]
     status.textContent=(stats[2][1]?'متن آماده · تصاویر ناقص · '+size(stats[2][1])+' باقی مانده · ':'آفلاین کامل · ')+size(stats[0][0])+' · کل اطلس '+size(stats[2][0])
     ;[small,full].forEach((b,i)=>{
      const pending=stats[i+1][1];b.disabled=!pending;b.textContent=(i?'همهٔ تصاویر':'بندانگشتی‌ها')+' · '+(pending?size(pending):'آماده ✓')

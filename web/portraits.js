@@ -41,11 +41,19 @@ function prepareFaces(){
  }
 }
 const chooseCategory=(k,group)=>{
+ const roles=credits43[k]||[]
+ if(group==='بازآفرینی پرجزئیات')return /^face[0-3]$/.test(k)
+ if(group==='کیفیت بالا')return hires46.has(k)
+ if(group==='نمای چند سوژه'&&new Set(roles.map(r=>r[0])).size>1)return true
+ if(group==='قاب قسمت‌ها')return roles.some(([,r])=>/قسمت/.test(r[3]))
+ if(group==='تبلیغاتی')return /تبلیغاتی/.test((scenes44[k]?.[1]||'')+roles.map(r=>r[1][3]).join())
+ if(group==='منشأ نامطمئن')return roles.some(([,r])=>r[1].length>1&&exact43[k]===undefined)
+
  if(group==='تصویرسازی')return isFace(k)||isView(k)||kind(k)==='تصویرگری'
  if(group==='فیلم‌ها'||group==='سریال')return credits43[k]?.some(([,r])=>(+r[1][0]<6)===(group==='فیلم‌ها'))
  if(!group)return true
  if(group===atlasMark)return isFace(k)
- if(group==='۶۰۰ تصویر نسخهٔ ۳')return !stills43[k]&&!isFace(k)&&!isView(k)&&!collection[k]
+ if(group==='آرشیو قدیمی')return !stills43[k]&&!isFace(k)&&!isView(k)&&!collection[k]
  if(group==='برداشت از کتاب'||group==='برداشت از اقتباس')return isFace(k)&&photos[k][3]===group
  if(group==='تصویرگری')return kind(k)===group
  return kind(k)===group||photos[k][4]===group

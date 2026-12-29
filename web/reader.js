@@ -1,8 +1,8 @@
 let quick,mediaTerms,lastRead=readPref('recent',[])
 const validKey=k=>typeof k==='string'&&(/^[iq]\d+$/.test(k)?!!(k[0]==='q'?quotes:data)[k.slice(1)]:/^p[\w-]+$/.test(k)&&Object.hasOwn(photos,k.slice(1)))
-function buildIndexes(){
- quick=data.map((d,i)=>clean([...d,aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||''].join(' ')))
- mediaTerms=Object.fromEntries(keys.map(k=>[k,clean([name(k),...(catalogInfo[k]||[]).map(n=>data[n][2]),photos[k][0],photos[k][3],photos[k][4],...(credits43[k]||[]).map(([i,r])=>[actors43[r[0]]?.[0],actors43[r[0]]?.[1],work43(r[1])].join(' ')),k,artist[k]||''].join(' '))]))
+function buildIndexes(){indexNames46()
+ quick=data.map((d,i)=>clean([...d,accounts46[i]||'',aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||''].join(' ')))
+ mediaTerms=Object.fromEntries(keys.map(k=>[k,clean([name(k),...(catalogInfo[k]||[]).map(n=>data[n][2]),photos[k][0],photos[k][3],photos[k][4],...(credits43[k]||[]).map(([i,r])=>[actors43[r[0]]?.[0],actors43[r[0]]?.[1],work43(r[1]),r[3]||''].join(' ')),k,artist[k]||''].join(' '))]))
  prepareFaces()
  for(let [i,arr] of Object.entries(photoIndex)){
   const single=arr.find(k=>catalogInfo[k].length===1&&verified[k]!=='نمای چند سوژه')
@@ -18,15 +18,22 @@ function resumeBox(){
 function archivePrefs(){
  return JSON.stringify({format:'atlas-4',reading:readPref('reading45',''),desk43,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
 }
-function restoreAtlas(s){
+function restoreAtlas(s,checkOnly=false){
  try{
  const x=JSON.parse(s)
  if(x.format!=='atlas-4'||![x.saved,x.watched,x.recent].every(Array.isArray)||typeof x.auto!=='boolean'||typeof x.protect!=='boolean'||x.recent.length>12||x.watched.length>stories.length||x.saved.length>5000||!x.saved.every(validKey)||!x.recent.every(i=>Number.isInteger(i)&&data[i])||!x.watched.every(i=>Number.isInteger(i)&&stories[i])||![.9,1,1.16,1.32].includes(x.size)||!['light','dark'].includes(x.theme))throw Error()
  const extra=x.desk43===undefined?{...desk43,history:[...new Set([...x.recent,...desk43.history])].slice(0,300)}:x.desk43
  if(!valid43(extra))throw Error()
- localStorage.setItem('atlas.desk43',JSON.stringify(extra))
- for(const k of ['saved','watched','recent','size','protect','auto'])savePref(k,x[k])
- if(typeof x.reading==='string'&&validRead45(x.reading))savePref('reading45',x.reading);setMode(x.theme);location.reload()
+ if(x.reading!==undefined&&x.reading!==''&&(typeof x.reading!=='string'||!validRead45(x.reading)))throw Error()
+ if(checkOnly)return true
+ const writes={'atlas.desk43':JSON.stringify(extra),'atlas.reading45':JSON.stringify(x.reading||''),atlasTheme:x.theme}
+ for(const k of ['saved','watched','recent','size','protect','auto'])writes['atlas.'+k]=JSON.stringify(x[k])
+ const before=Object.keys(writes).map(k=>[k,localStorage.getItem(k)])
+ let count=0
+ try{for(const [k,v] of Object.entries(writes)){localStorage.setItem(k,v);count++}}
+ catch{for(const [k,v] of before.slice(0,count).reverse())v===null?localStorage.removeItem(k):localStorage.setItem(k,v)
+ $('feedback').textContent='ذخیره انجام نشد. فضای مرورگر را بررسی کنید.';return false}
+ location.reload()
  }catch{$('feedback').textContent='پرونده معتبر نیست. تنظیمات فعلی تغییر نکرد.'}
 }
 function readerSettings(){

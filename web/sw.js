@@ -64,6 +64,17 @@ self.addEventListener('message',e=>{
   const c=await caches.open(CACHE),saved=new Set((await c.keys()).map(r=>pathOf(r.url)))
   port?.postMessage({stats:[essential,standard,FILES].map(a=>[bytes(a),bytes(a.filter(f=>!saved.has(f)))])})
  })())
+ if(e.data==='purge46'){
+  if(job){port?.postMessage({busy:true});return}
+  job={port}
+  e.waitUntil((async()=>{
+   const cache=await caches.open(CACHE),keep=new Set(essential)
+   const files=(await cache.keys()).filter(r=>inventory.has(pathOf(r.url))&&!keep.has(pathOf(r.url)))
+   for(let n=0;n<files.length;n+=32)await Promise.all(files.slice(n,n+32).map(r=>cache.delete(r)))
+   port?.postMessage({done:true})
+  })().catch(()=>port?.postMessage({error:true})).finally(()=>job=null))
+  return
+ }
  if(!['full','base'].includes(e.data))return
  if(job){port?.postMessage({busy:true});return}
  job={port}

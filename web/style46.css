@@ -1,0 +1,79 @@
+/* Compact lists, full-width reading surfaces */
+.hint46{color:var(--accent);font-size:.86em;line-height:1.75;font-weight:bold;margin-block:5px}
+#groups43:not(.all46)>button:nth-child(n+5):not(.active),#applied46:empty{display:none}
+#applied46,.compare46{margin-block:10px;gap:8px}
+.compare46 .chip[aria-pressed=true],.tabs45 button[aria-current=location]{background:var(--accent);color:var(--paper)}
+#main [hidden]{display:none!important}
+#main .ep46{padding:12px;margin-block:10px;overflow-wrap:anywhere}
+.ep46 img{display:block;width:100%;max-width:510px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-block:14px}
+.ep46 .flow{margin-block:14px}
+.season46{max-width:820px;margin-inline:auto}
+#main .season46>summary,#advanced43 summary{cursor:pointer;color:var(--accent);font-weight:700;line-height:1.8}
+#main #advanced43{padding:11px 15px;margin-block:10px}
+#main #advanced43[open] summary{margin-block-end:12px}
+#filter-status:disabled{opacity:.65}
+#main .trip46{padding-block:6px;background:var(--bg)}
+#main .trip46 .tour45{margin-block:4px}
+#main .trip46 .steps{margin-block:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#main .trip46 .steps>*{flex:1;text-align:center;min-width:0}
+#main :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#main .note46{padding:14px;background:var(--soft);border-radius:14px;line-height:1.95;margin-block:12px}
+#main .note46 p{margin-block:4px}
+#main .note46 small{display:block}
+#main .note46 .flow{gap:8px;margin-top:10px}
+#main .credit45{overflow-wrap:anywhere}
+#main .tabs45{scroll-margin-top:70px}
+@media(max-width:800px){
+ #main .grid:not(.paths),#main #actorResults,#main .branch43>div,#main .frames43,#main .journeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+ #main .grid>:is(.empty,.quote,.story,h2,p,.line,.sheet:not(.actorResult45)),#main[data-page=quotes] .grid>*{grid-column:1/-1}
+ #main .grid>:is(.card,.actorResult45),#main .branch43>div>*,#main #actorResults>a,#main .frames43>figure{min-width:0;max-width:100%;width:100%;overflow-wrap:anywhere;margin:0;border-radius:16px}
+ #main .grid>.card{display:flex;flex-direction:column;position:relative}
+ #main .grid>.card>.pad{padding:10px;display:flex;flex:1;flex-direction:column;gap:3px;text-align:right;min-width:0;overflow-wrap:anywhere}
+ #main .grid>.card>.pad>p,#main .grid>.card>.pad>.hidden{display:none}
+ #main .grid>.card>.pad>h3{font-size:1em;line-height:1.65;margin:0;overflow-wrap:anywhere}
+ #main .grid>.card>.pad>small{font-size:.79em;line-height:1.5;text-align:start}
+ #main .grid>.card>.pad>small[dir=ltr]{text-align:right}
+ #main .grid .hint46{font-size:.76em;line-height:1.6;margin:0}
+ #main .grid>.card>.pad>.link{display:flex;align-items:center;min-height:36px;margin-top:auto;font-size:.84em}
+ #main .grid>.card>.pad>.save{position:absolute;top:6px;left:6px;right:auto;padding:0;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);width:38px;height:38px;min-width:0;min-height:0;border-radius:50%;float:none;margin:0;z-index:2}
+ #main .grid>.card>.pics,#main .grid>.card.archive>button:first-child{height:auto;aspect-ratio:1/1;width:100%;display:block;position:relative;overflow:hidden}
+ #main .grid>.card>.pics button:not(:first-child){display:none}
+ #main .grid>.card>.pics button:first-child,#main .grid>.card>.pics img,#main .grid>.card.archive>button:first-child img{display:block;object-fit:cover;object-position:50% 25%;width:100%;height:100%;min-height:0}
+ #main .grid>.card>.pics span{font-size:11px;white-space:normal;line-height:1.6;max-width:100%;padding:3px 6px}
+ #main .grid>.card.archive:not(.faceCard)>button:first-child img{object-fit:contain;background:#11241e}
+ #main .grid>.card .caption43{padding:4px;min-width:0}
+ #main .actors43>a,#main .grid>.actorResult45,#main .branch43 .node43{flex-direction:column;display:flex;padding:10px;gap:6px;align-items:center;text-align:center}
+ #main .actors43>a div,#main .actors43>a small,#main .branch43 .node43 b{max-width:100%;text-align:center;line-height:1.65}
+ #main .actors43>a .head43,#main .grid>.actorResult45 .head43,#main .branch43 .node43 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:12px}
+ #main .frames43 .zoom43 img{height:auto;aspect-ratio:1;object-fit:contain}
+ #main .frames43 figcaption{padding:8px}
+ #main[data-page=people] h1{margin-block:6px}
+ #main[data-page=people] h1+.muted{margin-block:4px;font-size:.89em}
+ #main[data-page=people] .count{margin-block:6px}
+ #main #filters{margin-block:8px}
+ #main .actors43>a .initials44{display:grid;place-items:center}
+ #main .grid>.card>.medallions{min-width:0;overflow:hidden}
+ #main .tabs45 button{padding-inline:0;font-size:.79em}
+ #main .grid>.card:not(:has(>.pics)):not(.archive) .pad h3{padding-inline-end:30px}
+}
+@media(max-width:370px){
+ #main .grid:not(.paths),#main #actorResults,#main .branch43>div,#main .frames43{gap:8px}
+ #main .grid>.card>.pad{padding:8px}
+ #main .grid>.card>.pad h3{font-size:.94em}
+}
+.filterOptions46 select{width:100%;max-width:100%}
+#main .grid>.card.archive:not(.faceCard)>button:first-child img{object-position:center}
+@media(max-width:800px){
+ #main[data-page=people] .actions{margin-block:6px}
+ #main[data-page=network] .choose45{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #main[data-page=network] .filterSearch45{padding-inline:10px}
+ #main .root43 .node43{flex-direction:row;width:100%;justify-content:center;align-items:center;gap:10px;margin:6px 0;padding:5px}
+ #main .root43 .node43 img{width:48px;height:48px}
+ #main .root43+p{margin-block:0;font-size:.8em}
+ #main #groups43{gap:6px;margin-block:4px}
+ #main #groups43:not(.all46)>button:nth-child(n+4):not(.active){display:none}
+ #main #expand46{padding-block:0;min-height:36px}
+ #main .branch43{margin-top:12px}
+ #main[data-page=network] h1{margin:0}
+}
+.return46{outline:2px solid var(--accent);outline-offset:3px}.ep46 summary,.season46 summary{cursor:pointer}#inside>button[data-face]{margin:10px auto;display:block;white-space:normal}

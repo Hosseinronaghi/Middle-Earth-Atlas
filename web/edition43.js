@@ -5,7 +5,7 @@ const actorLink43=id=>id?'<a class="link" href="#actors/'+id+'">'+actors43[id][0
 const roleLabel43=([id,s,k,type,src])=>{
  const single=k&&exact43[k]!==undefined?String(exact43[k]):s.length===1?s:''
  const extra=k==='film44_1020_a0_3'?'نمای تبلیغاتی فصل سوم، هویت اورکِ داخل این قاب قطعی نیست':scenes44[k]?.[1]
- return '<b>'+(single?work43(single):titles43[medium43(+s[0])])+'</b>'+actorLink43(id)+(extra?'<small>'+esc(extra)+'</small>':'')+(type?'<small>'+esc(type)+'</small>':'')+(s.length>1?'<small>حضور در '+work43(s)+'</small>':'')+(k&&!single?'<small>منشأ دقیق این قاب تأیید نشده</small>':'')+(!k?'<small>'+(type?.includes('آواز')||type?.includes('صدا')?'اجرای صوتی':'اطلاعات نقش، بدون قاب تأییدشده')+'</small>':'')+(src?ext(src,'مرجع نقش'):'')
+ return (k?'<small>'+(hires46.has(k)?'عرض ۱۰۰۰ پیکسل یا بیشتر · ':'')+(k==='art45'||k==='film46_287'?'تابلوی داخل اثر':(/تبلیغاتی/.test((extra||'')+(type||''))?'نمای تبلیغاتی':/کارت|دسیفر/.test((extra||'')+(type||''))&&k!=='film46_903'?'تصویر کارت':/یادمان|مجسمه/.test(type||'')?'یادمان':type?.includes('صدا')?'تصویر نقش صوتی':'تصویر نقش'))+'</small>':'')+'<b>'+(single?work43(single):titles43[medium43(+s[0])])+'</b>'+actorLink43(id)+(extra?'<small>'+esc(extra)+'</small>':'')+(type?'<small>'+esc(type)+'</small>':'')+(s.length>1?'<small>حضور در '+work43(s)+'</small>':'')+(k&&!single?'<small>منشأ دقیق این قاب تأیید نشده</small>':'')+(!k?'<small>'+(type?.includes('آواز')||type?.includes('صدا')?'اجرای صوتی':'اطلاعات نقش، بدون قاب تأییدشده')+'</small>':'')+(src?ext(src,'مرجع نقش'):'')
 }
 const frame43=(i,k,text)=>'<figure>'+(k?'<button type="button" class="zoom43" data-action="zoom43" data-i="'+i+'" data-pic="'+k+'" aria-label="مشاهدهٔ تصویر '+esc(data[i][1])+'">'+img(k)+'</button>':'')+'<figcaption>'+text+'</figcaption></figure>'
 actions.zoom43=b=>openPic(b.dataset.pic,+b.dataset.i)
@@ -26,9 +26,9 @@ const face43=(id)=>missingFace44.has(id)?'<span class="head43 initials44">'+esc(
 function actorsPage43(sub){
  if(Object.hasOwn(actors43,sub)){
   const [fa,en,nat,url]=actors43[sub],roles=index43[sub]
-  const profile=actorNotes43[sub]||fa+' در '+[...new Set(roles.map(([,r])=>work43(r[1])))].join(' و ')+' نقش '+[...new Set(roles.map(([i])=>data[i][1]))].join(' و ')+' را بر عهده داشت.'
+  const profile=profile46(sub,roles)
   document.title=fa+' | بازیگران اطلس'
-  main.innerHTML='<div class="center"><a href="#actors" class="link">همهٔ بازیگران ←</a><section class="sheet actor43"><div>'+face43(sub)+'<small>'+(missingFace44.has(sub)?'عکس شخصی تأیید نشده':['1.27','moody'].includes(sub)?'تصویر بازیگر در نقش':'تصویر نمایهٔ بازیگر')+'</small></div><div><h1>'+fa+'</h1><bdi>'+esc(en)+'</bdi><p>'+nat+'</p>'+ext(url,'منبع نمایه')+'</div></section><p>'+profile+'</p><h2>نقش‌ها در سرزمین میانه</h2><div class="frames43">'+roles.map(([i,r])=>frame43(i,r[2],linkId(i)+'<b>'+work43(r[1])+'</b>'+(r[3]?'<small>'+r[3]+'</small>':'')+(r[4]?ext(r[4],'فهرست بازیگران'):''))).join('')+'</div></div>'
+  main.innerHTML='<div class="center"><a href="#actors" class="link">همهٔ بازیگران ←</a><section class="sheet actor43"><div>'+face43(sub)+'<small>'+(missingFace44.has(sub)?'عکس شخصی تأیید نشده':['1.27','moody'].includes(sub)?'تصویر بازیگر در نقش':'تصویر نمایهٔ بازیگر')+'</small></div><div><h1>'+fa+'</h1><bdi>'+esc(en)+'</bdi><p>'+nat+'</p>'+ext(url,'منبع نمایه')+'</div></section>'+profile+'<h2>نقش‌ها در سرزمین میانه</h2><div class="frames43">'+roles.map(([i,r])=>frame43(i,r[2],linkId(i)+roleLabel43(['',...r.slice(1)]))).join('')+'</div></div>'
   return
  }
  main.innerHTML='<h1>بازیگران سرزمین میانه</h1><div class="flow"><input id="actorQuery" type="search" aria-label="جست‌وجوی بازیگر" placeholder="نام بازیگر یا شخصیت"><select id="actorWork" aria-label="اثر"><option value="">همهٔ آثار</option>'+works43.map((w,j)=>'<option value="'+j+'">'+work43(''+j)+'</option>').join('')+'</select></div><p id="actorCount" class="muted"></p><div class="actors43" id="actorResults"></div>'

@@ -23,9 +23,9 @@ function filterPanel43(){
  ['realm','قلمرو',Object.keys(realms43).map(i=>[i,data[i][1]]).sort((a,b)=>a[1].localeCompare(b[1],'fa'))],
  ['origin','خاستگاه',[['books','کتابی، بدون نقش ثبت‌شده'],['screen','ویژهٔ اقتباس'],['both','کتاب و اقتباس'],['multi','چند مجموعه']]],
  ['gender','جنسیت',textOptions(['زن','مرد'])]]
- $('filters').insertAdjacentHTML('afterend','<details id="advanced43" class="sheet"><summary>فیلتر پیشرفته <span id="refined43"></span></summary><div class="selectors43">'+fields.map(([id,t,choices])=>'<label>'+t+'<select data-field="'+id+'" id="filter-'+id+'"><option value="">همه</option>'+choices.map(([v,txt])=>'<option value="'+esc(v)+'">'+esc(txt)+'</option>').join('')+'</select></label>').join('')+'</div><small>وضعیت به پایان دوران انتخابی مربوط است. بدون انتخاب دوران، فقط مرگ‌های ثبت‌شده مشخص‌اند. دامنهٔ اقتباس‌ها شش فیلم جکسون و سه فصل نخست حلقه‌های قدرت است.</small><button class="link" id="clear43">پاک کردن فیلترها</button></details>')
+ $('filters').insertAdjacentHTML('afterend','<details id="advanced43" class="sheet"><summary>دوران، تبار و فیلترهای بیشتر <span id="refined43"></span></summary><div class="selectors43">'+fields.map(([id,t,choices])=>'<label>'+t+'<select data-field="'+id+'" id="filter-'+id+'"><option value="">همه</option>'+choices.map(([v,txt])=>'<option value="'+esc(v)+'">'+esc(txt)+'</option>').join('')+'</select></label>').join('')+'</div><small>وضعیت به پایان دوران انتخابی مربوط است. برای فعال شدن وضعیت، ابتدا دوران را انتخاب کنید. دامنهٔ اقتباس‌ها شش فیلم جکسون و سه فصل نخست حلقه‌های قدرت است.</small><button class="link" id="clear43">پاک کردن فیلترها</button></details>')
  $('advanced43').onchange=e=>{
-  let s=e.target
+  let s=e.target;if(!s.dataset.field)return
   if(s.value)refined43[s.dataset.field]=s.value
   else delete refined43[s.dataset.field]
   $('refined43').textContent=Object.keys(refined43).length?num(Object.keys(refined43).length)+' انتخاب':''

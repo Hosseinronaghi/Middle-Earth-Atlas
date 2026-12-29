@@ -13,10 +13,16 @@ function actorResults45(){
 function filter45(){
  if(!$('advanced43'))return
  const quick=document.createElement('div');quick.className='selectors43 fast45'
- $('advanced43').before(quick)
+ const box=$('advanced43')
+ box.querySelector('summary').after(quick)
+ box.querySelector('summary').innerHTML='فیلترها و انتخاب اثر <span id="refined43"></span>'
+ const options=document.createElement('div');options.className='filterOptions46'
+ if($('work'))options.append($('work'))
+ options.append($('filters'));quick.before(options)
+ 
  for(const key of ['era','race','family'])quick.append($('filter-'+key).parentElement)
- quick.onchange=$('advanced43').onchange
- const b=document.createElement('button');b.className='chip';b.textContent='پاک کردن فیلترها';b.onclick=reset;quick.append(b)
+ $('advanced43').after(Object.assign(document.createElement('div'),{id:'applied46',className:'flow'}));sync46()
+
 }
 function credit45(k){
  const set=credits43[k]||[]
@@ -27,6 +33,8 @@ let moreGallery45=false
 function galleryFilters45(){
  const list=$('filters');list.classList.add('gallery45')
  for(const [n,b]of [...list.children].entries()){
+  if(b.textContent==='کیفیت بالا')b.textContent+=' · عرض ۱۰۰۰ پیکسل و بیشتر'
+  if(b.textContent==='آرشیو قدیمی')b.textContent+=' · '+num(keys.filter(k=>chooseCategory(k,'آرشیو قدیمی')).length)
   if(n===2)b.textContent='فیلم و سریال'
   if(n>2&&!moreGallery45&&!b.classList.contains('active'))b.hidden=true
   b.setAttribute('aria-pressed',b.classList.contains('active'))
@@ -59,7 +67,7 @@ function actor45(){
 function eventMap45(id,event){
  const m=charts.findIndex(c=>c.points.some(p=>p[0]===id))
  if(m<0||!event)return ''
- return '<a class="pill" href="#atlas/'+m+',-1,0,'+id+(event.year&&event.a>=1&&event.a<=4?','+event.a+','+event.year:'')+'">روی نقشه · '+esc(data[id][1])+'</a>'
+ return '<a class="pill" href="#atlas/'+m+',-1,0,'+id+(event.year&&event.a>=1&&event.a<=4?','+event.a+','+event.year+','+($('eventKind')?.selectedIndex||0)+','+times44.indexOf(event):'')+'">روی نقشه · '+esc(data[id][1])+'</a>'
 }
 function time45(){
  const t=$('eventKind');if(!t||t.parentElement.hidden)return
@@ -89,11 +97,11 @@ function map45(m,t,k,trip,current,chart,svg){
  }
  const [, , , ,era,year]=location.hash.split('/')[1]?.split(',').map(Number)||[]
  if(!(era>=1&&era<=4&&Number.isInteger(year)&&year>=0&&year<10000))return
- const ext=','+era+','+year
+ const category=Number(location.hash.split(',')[6])||0,eventId=Number(location.hash.split(',')[7]),ext=','+era+','+year+','+category+(Number.isInteger(eventId)?','+eventId:'')
  for(const a of main.querySelectorAll('.waypoints a,.mark')){const f=a.getAttribute('href');if(f&&f.split(',').length===4)a.setAttribute('href',f+ext)}
  const events=times44.filter(e=>e.year===year&&e.a===era&&e.ids.includes(current))
  const rulers=reigns44.filter(([a,b,d,i,p])=>a===era&&b<=year&&year<=d&&p===current)
- aside.insertAdjacentHTML('afterbegin','<section class="note45"><a class="link" href="#time/'+era+','+year+'">'+timeNames44[era]+' · '+asFa(String(year))+' در گاه‌شمار ←</a>'+(rulers.length?'<p>فرمانروایی و کارگزاری · '+rulers.map(x=>Number.isInteger(x[3])?linkId(x[3]):esc(x[3])).join('، ')+'</p>':'')+events.slice(0,3).map(e=>'<p>'+esc(e.n)+'</p>').join('')+'</section>')
+ aside.insertAdjacentHTML('afterbegin','<section class="note45"><a class="link" href="#time/'+ext.slice(1)+'">'+timeNames44[era]+' · '+asFa(String(year))+' در گاه‌شمار ←</a>'+(rulers.length?'<p>فرمانروایی و کارگزاری · '+rulers.map(x=>Number.isInteger(x[3])?linkId(x[3]):esc(x[3])).join('، ')+'</p>':'')+events.slice(0,3).map(e=>'<p>'+esc(e.n)+'</p>').join('')+'</section>')
 }
 function land45(){
  const i=+location.hash.split('/')[1]
@@ -115,7 +123,7 @@ function backupDone45(){
 }
 function backupLabel45(){
  const date=readPref('backupDate45',0)
- if($('backup45'))$('backup45').textContent=date?(localApp?'آخرین پشتیبان ذخیره‌شده · ':'آخرین دانلود پشتیبان · ')+new Date(date).toLocaleString('fa-IR'):'هنوز درخواست ذخیرهٔ پشتیبان در این نسخه ثبت نشده است.'
+ if($('backup45'))$('backup45').textContent=date?(localApp?'آخرین پشتیبان ذخیره‌شده · ':'آخرین درخواست دانلود · ')+new Date(date).toLocaleString('fa-IR'):'هنوز درخواست ذخیرهٔ پشتیبان در این نسخه ثبت نشده است.'
 }
 function settings45(){
  $('exportData').parentElement.insertAdjacentHTML('beforebegin','<p id="backup45" class="muted"></p>')
@@ -125,7 +133,7 @@ function settings45(){
 function askRestore45(s){
  try{
  const x=JSON.parse(s)
- if(x.format!=='atlas-4'||!Array.isArray(x.saved)||!Array.isArray(x.recent)||x.desk43&&!valid43(x.desk43))throw Error()
+ if(!restoreAtlas(s,true))return
  $('inside').innerHTML='<h2>بازیابی پشتیبان</h2><p>'+num(x.saved.length)+' نشان · '+num(Object.keys(x.desk43?.notes||{}).length)+' یادداشت · '+num(x.desk43?.folders.length||0)+' پوشه</p><p>اطلاعات شخصی این دستگاه جایگزین می‌شود.</p><div class="flow"><button class="pill" id="accept45">تأیید بازیابی</button><button class="chip" id="cancel45">انصراف</button></div>'
  $('accept45').onclick=()=>{box.close();restoreAtlas(s)};$('cancel45').onclick=()=>box.close();box.showModal()
  }catch{$('feedback').textContent='پرونده معتبر نیست.'}

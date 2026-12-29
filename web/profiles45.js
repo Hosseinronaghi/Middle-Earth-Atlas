@@ -63,8 +63,9 @@ function profile45(i){
  if(more.length){const r=document.createElement('div');r.innerHTML='<dt>دیگر پیوندها</dt><dd class="lattice45"></dd>';r.lastChild.append(...more);dl.append(r)}
  if(!dl.children.length)dl.parentElement.remove()
  if(!roles43(i).length)roles.firstChild.insertAdjacentHTML('afterend','<p class="muted">برای این شخصیت اجرای سینمایی یا تلویزیونی در اطلس ثبت نشده است.</p>')
- if(!src.querySelector('.source42')&&refs42[i]?.length)src.firstChild.insertAdjacentHTML('afterend',refBlock42(i))
+ if(!src.querySelector('.refblock42')&&refs42[i]?.length)src.firstChild.insertAdjacentHTML('afterend',refBlock42(i))
  for(const a of root.querySelectorAll('a[href^="#tree/"]'))a.classList.add('familyGo45')
+ enrich46(i,life,roles,tabs)
  arrange45()
 }
 function choose45(label,items,onpick){
