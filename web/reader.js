@@ -38,17 +38,7 @@ function readerSettings(){
  $('importData').onclick=()=>window.AtlasFiles?AtlasFiles.open():$('backup').click()
  $('backup').onchange=async e=>{const f=e.target.files[0];if(f)restoreAtlas(f.size<=16000000?await f.text():'')}
  if(localApp||location.protocol==='file:'||!navigator.serviceWorker)return
- $('status').insertAdjacentHTML('afterend','<button id="download" class="pill">دانلود کامل تصاویر برای آفلاین</button><p id="offlineResult" role="status"></p>')
- $('download').onclick=async()=>{
-  const btn=$('download'),report=$('offlineResult')
-  btn.disabled=true
-  try{
-   let reg=await navigator.serviceWorker.ready
-   const channel=new MessageChannel()
-   channel.port1.onmessage=e=>{let {loaded,total,error}=e.data;report.textContent=error?'دانلود متوقف شد. برای ادامه دوباره بزن.':loaded===total?'نسخهٔ کامل آماده است.':num(loaded)+' از '+num(total);if(error||loaded===total)btn.disabled=false}
-   reg.active.postMessage('full',[channel.port2])
-  }catch{btn.disabled=false;report.textContent='ذخیره انجام نشد.'}
- }
+ offline44()
 }
 function pageMeta(){
  const [s,t]=location.hash.slice(1).split('/'),[i,j,k]=String(t??'').split(',').map(Number)

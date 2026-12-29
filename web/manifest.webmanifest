@@ -1,1 +1,43 @@
-{"name":"اطلس سرزمین میانه","short_name":"سرزمین میانه","lang":"fa","dir":"rtl","start_url":"./index.html","scope":"./","display":"standalone","theme_color":"#103e35","background_color":"#103e35","icons":[{"src":"icon-192.png","type":"image/png","sizes":"192x192"},{"src":"icon-512.png","type":"image/png","sizes":"512x512"}]}
+{
+  "name": "اطلس سرزمین میانه",
+  "short_name": "سرزمین میانه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#103e35",
+  "background_color": "#103e35",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "id": "./index.html",
+  "description": "دانشنامهٔ فارسی جهان تالکین، گاه‌شمار، نقشه‌ها و شجره‌نامه‌ها",
+  "shortcuts": [
+    {
+      "name": "شخصیت‌ها",
+      "url": "./index.html#people"
+    },
+    {
+      "name": "گاه‌شمار",
+      "url": "./index.html#time"
+    },
+    {
+      "name": "نقشه‌ها",
+      "url": "./index.html#atlas"
+    },
+    {
+      "name": "نشان‌ها",
+      "url": "./index.html#saved"
+    }
+  ]
+}

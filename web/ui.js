@@ -36,7 +36,7 @@ function bookmarks(){
 }
 features.saved=['نشان‌ها','انتخاب‌های من',favIcon,bookmarks]
 let installPrompt
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(page==='settings')settings()})
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(typeof page!=='undefined'&&page==='settings'){settings();readerSettings()}})
 function settings(){
  main.innerHTML=`<div class="center"><h1>تنظیمات خواندن</h1><section class="sheet">
  <div class="line"><label for="textScale">اندازهٔ متن</label><select id="textScale">${[.9,1,1.16,1.32].map((n,j)=>'<option '+(n===fontScale?'selected':'')+' value="'+n+'">'+['کوچک','عادی','بزرگ','خیلی بزرگ'][j]+'</option>').join('')}</select></div>
@@ -51,8 +51,7 @@ function settings(){
  $('shade').value=readPref('auto',false)?'auto':document.documentElement.dataset.theme
  $('shade').onchange=e=>{let auto=e.target.value==='auto';savePref('auto',auto);setMode(auto?systemShade():e.target.value)}
  $('status').textContent=localApp?'همهٔ تصاویر، نقشه‌ها و متن‌ها داخل برنامه‌اند. منابع بیرونی در مرورگر باز می‌شوند.':location.protocol==='file:'?'نسخهٔ محلی از همین پوشه خوانده می‌شود. برای نصب وب‌اپ، پوشهٔ وب را روی HTTPS باز کن.':'ذخیرهٔ فایل‌های آفلاین در اولین بازدید انجام می‌شود. برای نصب از منوی مرورگر استفاده کن.'
- if(!localApp&&location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>{if($('status'))$('status').textContent='متن، نقشه‌ها و بندانگشتی‌ها آفلاین‌اند. عکس‌های بزرگ هنگام مشاهده ذخیره می‌شوند.'})
- if($('install'))$('install').onclick=async()=>{await installPrompt.prompt();installPrompt=null;settings()}
+ if($('install'))$('install').onclick=async()=>{await installPrompt.prompt();installPrompt=null;settings();readerSettings()}
 }
 features.settings=['تنظیمات','اندازهٔ متن و افشای داستان','M3 6h4m4 0h10M3 18h10m4 0h4M9 3v6m6 6v6M3 12h18',settings]
 const milestones=[

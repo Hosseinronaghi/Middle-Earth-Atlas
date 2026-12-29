@@ -1,18 +1,12 @@
 'use strict'
 // Character evidence. Episodes follow release order, 0–2 Rings, 3–5 Hobbit, 6–7 TV.
-const staff43=data.length
-data.push(['اشیا','عصای گندالف','Staff of Gandalf','هابیت،ارباب حلقه‌ها','عصا همراه جادوگر در سفر است. در گذرگاه موریا، گندالف برای روشن کردن مسیر و در رویارویی با بالروگ از آن بهره می‌گیرد.'])
-gear[2].push(staff43)
-relics[staff43]=['گندالف','عصای گندالف خاکستری بر پل خازاددوم می‌شکند. گندالف سفید نیز هنگام ورود به مدوسلد، هاما را متقاعد می‌کند عصایش را همراه ببرد.',[2,8,44,473,346,482]]
-refs42[staff43]=(refs42[2]||[]).filter(k=>/موریا|خازاد|تالار طلایی|مدوسلد/.test(sources42[k].join(' ')))
-for(const [i,race] of Object.entries({40:'الف دگرگون‌شده در اقتباس',43:'نامعلوم',689:'آفریننده',745:'الف',746:'الف',747:'الف',758:'ناشناخته',899:'دختر رود، تبار نامشخص',951:'در کتاب نامشخص، در فیلم اورک'}))bios[i][0]=race
-const works43=['یاران حلقه','دو برج','بازگشت پادشاه','سفری غیرمنتظره','برهوت اسماگ','نبرد پنج سپاه','فصل اول','فصل دوم']
+const works43=['یاران حلقه','دو برج','بازگشت پادشاه','سفری غیرمنتظره','برهوت اسماگ','نبرد پنج سپاه','فصل اول','فصل دوم','فصل سوم']
 const titles43=['ارباب حلقه‌ها','هابیت','حلقه‌های قدرت']
 const medium43=n=>n<3?0:n<6?1:2
 const work43=s=>titles43[medium43(+s[0])]+' · '+Array.from(s,x=>works43[+x]).join('، ')
 const group43=s=>2-medium43(+s[0])
 const roles43=i=>cast43[i]||[]
-const credits43={},index43={},featured43={},ids43=Object.keys(bios).map(Number).concat(96)
+const credits43={},index43={},featured43={},ids43=Object.keys(bios).map(Number)
 const screenTitle43='چهره در فیلم و سریال'
 for(const [k,[url,src]] of Object.entries(stills43)){
  photos[k]=['تصاویر اقتباس‌ها',url,src,'نمای اثر','عکس و نمای اقتباس']

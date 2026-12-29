@@ -2,13 +2,17 @@
 const row43=(title,value)=>value?'<div><dt>'+title+'</dt><dd>'+value+'</dd></div>':''
 const exact43={'0l':0,'0h':5,'1h':3,'1l':0,'2r':6,'3l':0,'3h':4,'4r':6,'5l':0,'6l':0,'7l':2,'9l':0,'10h':3,'10l':0,'11l':0,'12h':3,'13h':3,'13l':1,'v3-2':3,'v5-14':5,'27l':0,'33l':0,'zb54_1':1,'film43K4j_0':0,'film439b_0':3,'film43s13_0':3,'film43g21_0':0,'film43g18_0':4,'film43K313j_0':0,'film43K940j_0':1,'film43K16j_0':3,'film43K343j_0':1}
 const actorLink43=id=>id?'<a class="link" href="#actors/'+id+'">'+actors43[id][0]+'</a>':''
-const roleLabel43=([id,s,k,type])=>'<b>'+work43(exact43[k]!==undefined?String(exact43[k]):s)+'</b>'+actorLink43(id)+(type?'<small>'+type+'</small>':'')
+const roleLabel43=([id,s,k,type,src])=>{
+ const single=k&&exact43[k]!==undefined?String(exact43[k]):s.length===1?s:''
+ const extra=k==='film44_1020_a0_3'?'نمای تبلیغاتی فصل سوم، هویت اورکِ داخل این قاب قطعی نیست':scenes44[k]?.[1]
+ return '<b>'+(single?work43(single):titles43[medium43(+s[0])])+'</b>'+actorLink43(id)+(extra?'<small>'+esc(extra)+'</small>':'')+(type?'<small>'+esc(type)+'</small>':'')+(s.length>1?'<small>حضور در '+work43(s)+'</small>':'')+(k&&!single?'<small>منشأ دقیق این قاب تأیید نشده</small>':'')+(!k?'<small>'+(type?.includes('آواز')||type?.includes('صدا')?'اجرای صوتی':'اطلاعات نقش، بدون قاب تأییدشده')+'</small>':'')+(src?ext(src,'مرجع نقش'):'')
+}
 const frame43=(i,k,text)=>'<figure>'+(k?'<button type="button" class="zoom43" data-action="zoom43" data-i="'+i+'" data-pic="'+k+'" aria-label="مشاهدهٔ تصویر '+esc(data[i][1])+'">'+img(k)+'</button>':'')+'<figcaption>'+text+'</figcaption></figure>'
 actions.zoom43=b=>openPic(b.dataset.pic,+b.dataset.i)
 function roleBlock43(i){
  let rows=roles43(i)
  if(!rows.length)return ''
- return '<section class="sheet portrayals43"><div class="line"><h2>در فیلم و سریال</h2><a href="#actors" class="link">بازیگران</a></div><div class="frames43">'+rows.map(r=>frame43(i,r[2],roleLabel43(r))).join('')+'</div>'+(rows.some(r=>r[2])&&photos['face'+i]?'<button class="pill" data-action="duet43" data-i="'+i+'">مقایسه با تصویرسازی اطلس</button>':'')+'</section>'
+ return '<section class="sheet portrayals43"><div class="line"><h2>در فیلم و سریال</h2><a href="#actors" class="link">بازیگران</a></div><div class="frames43">'+rows.map(r=>frame43(i,r[2],roleLabel43(r))).join('')+(art44['weta44_'+i]?frame43(i,'weta44_'+i,'مدل وتا · '+data[i][1]):'')+'</div>'+(rows.some(r=>r[2])&&photos['face'+i]?'<button class="pill" data-action="duet43" data-i="'+i+'">مقایسه با تصویرسازی اطلس</button>':'')+'</section>'
 }
 actions.duet43=b=>{
  const i=+b.dataset.i,rs=roles43(i).filter(r=>r[2])
@@ -18,13 +22,13 @@ actions.duet43=b=>{
  }
  update(0);box.showModal()
 }
-const face43=(id)=>'<img class="head43" loading="lazy" decoding="async" src="actors/'+id+'.webp" alt="'+actors43[id][0]+'">'
+const face43=(id)=>missingFace44.has(id)?'<span class="head43 initials44">'+esc(actors43[id][0].split(' ').map(t=>t[0]).slice(0,2).join(' '))+'</span>':'<img class="head43" loading="lazy" decoding="async" src="actors/'+id+'.webp" alt="'+actors43[id][0]+'">'
 function actorsPage43(sub){
  if(Object.hasOwn(actors43,sub)){
   const [fa,en,nat,url]=actors43[sub],roles=index43[sub]
   const profile=actorNotes43[sub]||fa+' در '+[...new Set(roles.map(([,r])=>work43(r[1])))].join(' و ')+' نقش '+[...new Set(roles.map(([i])=>data[i][1]))].join(' و ')+' را بر عهده داشت.'
   document.title=fa+' | بازیگران اطلس'
-  main.innerHTML='<div class="center"><a href="#actors" class="link">همهٔ بازیگران ←</a><section class="sheet actor43"><div>'+face43(sub)+'<small>'+(['1.27','moody'].includes(sub)?'تصویر بازیگر در نقش':'تصویر نمایهٔ بازیگر')+'</small></div><div><h1>'+fa+'</h1><bdi>'+esc(en)+'</bdi><p>'+nat+'</p>'+ext(url,'منبع نمایه')+'</div></section><p>'+profile+'</p><h2>نقش‌ها در سرزمین میانه</h2><div class="frames43">'+roles.map(([i,r])=>frame43(i,r[2],linkId(i)+'<b>'+work43(r[1])+'</b>'+(r[3]?'<small>'+r[3]+'</small>':'')+(r[4]?ext(r[4],'فهرست بازیگران'):''))).join('')+'</div></div>'
+  main.innerHTML='<div class="center"><a href="#actors" class="link">همهٔ بازیگران ←</a><section class="sheet actor43"><div>'+face43(sub)+'<small>'+(missingFace44.has(sub)?'عکس شخصی تأیید نشده':['1.27','moody'].includes(sub)?'تصویر بازیگر در نقش':'تصویر نمایهٔ بازیگر')+'</small></div><div><h1>'+fa+'</h1><bdi>'+esc(en)+'</bdi><p>'+nat+'</p>'+ext(url,'منبع نمایه')+'</div></section><p>'+profile+'</p><h2>نقش‌ها در سرزمین میانه</h2><div class="frames43">'+roles.map(([i,r])=>frame43(i,r[2],linkId(i)+'<b>'+work43(r[1])+'</b>'+(r[3]?'<small>'+r[3]+'</small>':'')+(r[4]?ext(r[4],'فهرست بازیگران'):''))).join('')+'</div></div>'
   return
  }
  main.innerHTML='<h1>بازیگران سرزمین میانه</h1><div class="flow"><input id="actorQuery" type="search" aria-label="جست‌وجوی بازیگر" placeholder="نام بازیگر یا شخصیت"><select id="actorWork" aria-label="اثر"><option value="">همهٔ آثار</option>'+works43.map((w,j)=>'<option value="'+j+'">'+work43(''+j)+'</option>').join('')+'</select></div><p id="actorCount" class="muted"></p><div class="actors43" id="actorResults"></div>'
@@ -40,6 +44,8 @@ features.actors=['بازیگران','چهرهٔ بازیگر و نقش‌ها','
 const digits43=t=>String(t).replace(/[۰-۹]/g,x=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(x))
 function duration43(i){
  const [,,,,b,d]=bios[i]||[]
+ if(specific44[i])return specific44[i]
+ if(b?.includes('درختان')&&d)return 'تقویم درختان، بدون تبدیل قطعی به سال خورشیدی'
  const read=x=>digits43(x).match(/^(\d+) (دوران (?:اول|دوم|سوم|چهارم))$/)
  const p=read(b),q=read(d)
  let n=facts43[i]?.[1]
@@ -52,7 +58,7 @@ function supplement43(i){
  const [gender,,rank,full]=facts43[i]||[],[birth,end]=fate43[i]||[]
  const labels=[...new Set(roles43(i).flatMap(r=>Array.from(r[1],Number)))].sort((a,b)=>a-b)
  const range=labels.length?[labels[0],labels.at(-1)].filter((x,j,a)=>a.indexOf(x)===j).map(x=>work43(''+x)).join(' ← '):''
- return row43('نام اصلی',esc(full||data[i][2]))+row43('ریشه و لقب',roots43[i])+row43('جنسیت',gender)+row43('جایگاه',rank)+row43('زادگاه',birth)+row43('سن هنگام مرگ',duration43(i))+row43('رویدادها و سرانجام',end)+row43('خاندان‌ها',families43(i).join('، '))+row43('حضور در متن داستان',bounds43[i])+row43('نخستین و آخرین اقتباس ثبت‌شده',range)
+ return row43('نام اصلی',esc(full||data[i][2]))+row43('ریشه و لقب',roots43[i]||bios[i][1].map(esc).join('، '))+row43('جنسیت',gender)+row43('جایگاه',rank)+row43('زادگاه',birth||'ثبت نشده')+row43('سن یا وضعیت نهایی',duration43(i)||'در اطلس سن قطعی ثبت نشده')+row43('رویدادها و سرانجام',end)+row43('خاندان‌ها',families43(i).join('، '))+row43('حضور در متن داستان',bounds43[i])+row43('نخستین و آخرین اقتباس ثبت‌شده',range)
 }
 const groups43=[
  ['یاران حلقه',[2,10,11,21,23,24,25,26,27]],['همراهان تورین',[2,9,14,15,16,263,264,265,266,267,268,269,270,271,272]],

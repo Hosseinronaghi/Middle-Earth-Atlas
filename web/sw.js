@@ -1,33 +1,88 @@
+'use strict'
 importScripts('./assets.js')
-const extras=FILES.filter(f=>f.startsWith('img/')),core=FILES.filter(f=>!f.startsWith('img/'))
-async function fill(list,port){
- const c=await caches.open(CACHE)
- for(let i=0;i<list.length;i+=8){
-  const batch=list.slice(i,i+8)
-  await Promise.all(batch.map(async f=>{if(!await c.match(f))await c.add(new Request(new URL(f,self.registration.scope),{cache:'reload'}))}))
-  port?.postMessage({loaded:i+batch.length,total:list.length})
- }
+const base=self.registration.scope,prefix='middle-earth-'+base+'-'
+const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
+const essential=FILES.filter(f=>!f.includes('/')||['img/48r.webp','thumb/48r.webp','thumb/51l.webp','thumb/52h.webp','thumb/face0.webp','thumb/face1.webp','thumb/face2.webp','thumb/face10.webp','thumb/0r.webp','thumb/1r.webp','thumb/3r.webp','actors/0.12.webp','actors/6.0.webp'].includes(f))
+const standard=FILES.filter(f=>!f.startsWith('img/')||essential.includes(f))
+const locate=s=>new URL(s,base).href, pathOf=u=>u.slice(base.length).split('?')[0]
+const marker=locate('.atlas-inventory')
+const bytes=l=>l.reduce((s,f)=>s+inventory.get(f)[1],0)
+let job=null
+async function put(c,f){
+ const url=locate(f),res=await fetch(url,{cache:'no-cache',credentials:'same-origin'})
+ if(!res.ok||res.redirected||res.status!==200)throw Error(f)
+ const b=await res.clone().arrayBuffer()
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)
+ if(sha!==inventory.get(f)[0])throw Error(f)
+ await c.put(url,res)
 }
-self.addEventListener('install',e=>e.waitUntil(fill(core).then(()=>self.skipWaiting())))
-self.addEventListener('message',e=>{if(e.data==='full')e.waitUntil(fill(extras,e.ports[0]).catch(()=>e.ports[0].postMessage({error:true})))})
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(let k of await caches.keys())if(k.startsWith('middle-earth-'+self.registration.scope+'-')&&k!==CACHE)await caches.delete(k)
+async function fill(list,run={}){
+ const c=await caches.open(CACHE),saved=new Set((await c.keys()).map(r=>pathOf(r.url)))
+ const pending=list.filter(f=>!saved.has(f))
+ let loaded=list.length-pending.length,total=list.length,progress=bytes(list)-bytes(pending),size=bytes(list)
+ const send=more=>run.port?.postMessage({loaded,total,progress,size,...more})
+ send({})
+ for(let n=0;n<pending.length;n+=6){
+  if(run.stop){send({stopped:true});return}
+  const batch=pending.slice(n,n+6)
+  const result=await Promise.allSettled(batch.map(f=>put(c,f)))
+  for(let i=0;i<batch.length;i++)if(result[i].status==='fulfilled'){loaded++;progress+=inventory.get(batch[i])[1]}
+  if(result.some(x=>x.status==='rejected'))throw Error('offline')
+  send({})
+ }
+ send({done:true})
+}
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(CACHE)
+ await fill(essential)
+ await c.put(marker,new Response(JSON.stringify(Object.fromEntries(inventory))))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const c=await caches.open(CACHE)
+ for(const k of await caches.keys()){
+  if(!k.startsWith(prefix)||k===CACHE)continue
+  const old=await caches.open(k)
+  const meta=await old.match(marker),previous=meta?await meta.json():{}
+  // Reuse only matching downloaded images. Avoid copying every file on initial installation.
+  const urls=(await old.keys()).map(x=>pathOf(x.url)).filter(f=>inventory.has(f)&&!essential.includes(f)&&f.includes('/'))
+  for(let n=0;n<urls.length;n+=10)await Promise.all(urls.slice(n,n+10).map(async f=>{
+    const url=locate(f),r=await old.match(url)
+    if(!r)return
+    let hash=previous[f]?.[0]
+    if(!hash)hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)
+    if(hash===inventory.get(f)[0])await c.put(url,r)
+  }))
+  await caches.delete(k)
+ }
  await self.clients.claim()
 })()))
+self.addEventListener('message',e=>{
+ const port=e.ports[0]
+ if(e.data==='pause'){if(job)job.stop=true;return}
+ if(e.data==='sizes')return e.waitUntil((async()=>{
+  const c=await caches.open(CACHE),saved=new Set((await c.keys()).map(r=>pathOf(r.url)))
+  port?.postMessage({stats:[essential,standard,FILES].map(a=>[bytes(a),bytes(a.filter(f=>!saved.has(f)))])})
+ })())
+ if(!['full','base'].includes(e.data))return
+ if(job){port?.postMessage({busy:true});return}
+ job={port}
+ e.waitUntil(fill(e.data==='base'?standard:FILES,job).catch(()=>port?.postMessage({error:true})).finally(()=>job=null))
+})
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
+ const r=e.request
+ if(r.method!=='GET'||!r.url.startsWith(base))return
+ const f=r.mode==='navigate'&&new URL(r.url).pathname.endsWith('/')?'index.html':pathOf(r.url)
+ if(!inventory.has(f))return
  e.respondWith((async()=>{
- const cache=await caches.open(CACHE),url=new URL(e.request.url)
- let key=e.request.mode==='navigate'&&url.pathname.endsWith('/')?'./index.html':e.request
- const found=await cache.match(key,{ignoreSearch:true})
- if(found)return found
- try{
- let res=await fetch(e.request)
- if(res.ok&&url.pathname.includes('/img/'))await cache.put(key,res.clone()).catch(()=>{})
- return res
- }catch(err){
- if(url.pathname.includes('/img/'))return await cache.match(url.href.replace('/img/','/thumb/'))||Response.error()
- throw err
- }
+  const c=await caches.open(CACHE),key=locate(f)
+  let res=await c.match(key)
+  if(res)return res
+  try{await put(c,f);res=await c.match(key);if(res)return res}catch{}
+  if(f.endsWith('.webp')){
+   const other=f.startsWith('img/')?f.replace(/^img\//,'thumb/'):f.replace(/^thumb\//,'img/')
+   return (await c.match(locate(other)))||await c.match(locate('icon.svg'))||Response.error()
+  }
+  return fetch(r)
  })())
 })

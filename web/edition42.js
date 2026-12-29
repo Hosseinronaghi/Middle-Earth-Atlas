@@ -1,5 +1,5 @@
 'use strict'
-const viewMark='مناظر اطلس',isView=k=>/^land\d+$/.test(k)
+const viewMark='مناظر اطلس',isView=k=>/^(?:land|view44_)\d+$/.test(k)
 for(const id of land42){
  const k='land'+id
  photos[k]=[data[id][1],'img/'+k+'.webp','index.html#item/'+id,'چشم‌انداز خیال‌پردازانه','اطلس ۴.۲ · هوش مصنوعی']
@@ -63,7 +63,7 @@ for(let [id,ls] of Object.entries(refs42))for(let code of ls)(pages42[code]??=[]
 const sourceLabel42=c=>sources42[c].join(' · ')
 const isScreen42=i=>i===96||standaloneAdaptations.has(+i)
 const format42=i=>(refs42[i]||[]).map(sourceLabel42).join('، ')
-const screenText42=(i,j)=>screens42[i]?.[j]||(typeof cast43!=='undefined'&&roles43(i).filter(r=>(+r[1][0]>=6)===!!j).map(([id,s])=>work43(s)+(id?' · '+actors43[id][0]:'')).join('، '))||(!bios[i]&&i!==96?'برای این مدخل تطبیق مستقلی ثبت نشده است.':'')||(j===0?'در شش فیلم جکسون نقش مستقلی برای این شخصیت ثبت نشده است.':'تا پایان فصل دوم حضور مستقلی ثبت نشده است.')
+const screenText42=(i,j)=>screens42[i]?.[j]||(typeof cast43!=='undefined'&&roles43(i).filter(r=>(+r[1][0]>=6)===!!j).map(([id,s])=>work43(s)+(id?' · '+actors43[id][0]:'')).join('، '))||(!bios[i]&&i!==96?'برای این مدخل تطبیق مستقلی ثبت نشده است.':'')||(j===0?'در شش فیلم جکسون نقش مستقلی برای این شخصیت ثبت نشده است.':'تا پایان فصل سوم حضور مستقلی ثبت نشده است.')
 const refButtons42=i=>(refs42[i]||[]).map(c=>'<a class="source42" href="#refs/'+c+'"><small>'+sources42[c][0]+'</small><b>'+sources42[c][1]+'</b></a>').join('')
 function refBlock42(i){
  if(!refs42[i])return ''
@@ -81,7 +81,7 @@ function relative42(i){
  return s.filter(x=>x[1]).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')
 }
 function media42(i){
- return '<section class="sheet media42"><h2>کتاب و اقتباس‌ها</h2><div class="panel42"><h3>کتاب</h3><p>'+(isScreen42(i)?'همتای نام‌داری در متن اصلی ندارد.':([...new Set(refs42[i].map(c=>sources42[c][0]))].join('، ')+(bios[i]?' · زندگی‌نامه بر پایهٔ روایت‌های مکتوب':'')))+'</p></div>'+[0,1].map((j)=>'<div class="panel42"><h3>'+(j?'سریال حلقه‌های قدرت':'فیلم‌های هابیت و ارباب حلقه‌ها')+'</h3><p class="'+(screens42[i]?.[j]?'':'muted')+'">'+screenText42(i,j)+'</p></div>').join('')+'<small>دامنهٔ بررسی شامل شش فیلم پیتر جکسون و نسخه‌های بلند آن‌ها و دو فصل اول سریال است. ثبت نشدن نقش، حضور گذرا یا اشاره به نام را رد نمی‌کند.</small>'+refBlock42(i)+'</section>'
+ return '<section class="sheet media42"><h2>کتاب و اقتباس‌ها</h2><div class="panel42"><h3>کتاب</h3><p>'+(isScreen42(i)?'همتای نام‌داری در متن اصلی ندارد.':([...new Set(refs42[i].map(c=>sources42[c][0]))].join('، ')+(bios[i]?' · زندگی‌نامه بر پایهٔ روایت‌های مکتوب':'')))+'</p></div>'+[0,1].map((j)=>'<div class="panel42"><h3>'+(j?'سریال حلقه‌های قدرت':'فیلم‌های هابیت و ارباب حلقه‌ها')+'</h3><p class="'+(screens42[i]?.[j]?'':'muted')+'">'+screenText42(i,j)+'</p></div>').join('')+'<small>دامنهٔ بررسی شامل شش فیلم پیتر جکسون و نسخه‌های بلند آن‌ها و سه فصل نخست سریال است. ثبت نشدن نقش، حضور گذرا یا اشاره به نام را رد نمی‌کند.</small>'+refBlock42(i)+'</section>'
 }
 function momentsBlock42(i){
  const times=moments42[i]||[]
@@ -93,7 +93,7 @@ function momentsBlock42(i){
 }
 function intro42(i){
  let txt=notes42[i],ext=essays[i]
- return '<h3>'+(isScreen42(i)?'سرگذشت در اقتباس':'زندگی‌نامه')+'</h3><p>'+txt+'</p>'+(ext?'<details><summary>یادداشت تکمیلی اطلس</summary><p>'+ext+'</p></details>':'')+momentsBlock42(i)+(Object.keys(kin42[i]||{}).length?'<a class="pill" href="#kinship/'+i+'">یافتن مسیر خویشاوندی</a>':'')
+ return '<h3>'+(isScreen42(i)?'سرگذشت در اقتباس':'زندگی‌نامه')+'</h3><p>'+txt+'</p>'+(ext?'<details><summary>یادداشت تکمیلی اطلس</summary><p>'+ext+'</p></details>':'')+life44(i)+(Object.keys(kin42[i]||{}).length?'<a class="pill" href="#kinship/'+i+'">یافتن مسیر خویشاوندی</a>':'')
 }
 function trail42(start){
  let a=Number(start)

@@ -1,0 +1,63 @@
+/* Common web, desktop and Android layout. Native system bars are padded by AtlasActivity. */
+header{padding-top:env(safe-area-inset-top,0px)}
+footer{padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
+html{scroll-padding-top:12px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:where(input,select,button){min-width:0;max-width:100%}
+.dates44,.editions44{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.editions44{margin:16px 0}
+.editions44>*{margin:0!important;min-width:0}
+.explore44{display:grid;grid-template-columns:1fr 29%;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.explore44>div{padding:20px 20px 20px 0}
+.explore44>a{position:relative}
+.explore44 img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.explore44 small{color:var(--gold);font-weight:bold}
+.explore44 p{font-size:.94em;color:var(--mid);margin:3px 0 11px}
+.explore44 .flow{gap:5px}
+.eraLink44{border-radius:20px;background:var(--soft);color:var(--accent);padding:3px 9px;font-size:.8em}
+.web44,.web44>span{display:flex;align-items:center;gap:7px}
+.web44{border:1px dashed var(--line);color:var(--accent);justify-content:space-between;flex-wrap:wrap;padding:10px 16px;border-radius:14px;background:var(--paper);font-size:.93em}
+.fact44{padding:16px;border-radius:15px;background:var(--soft);margin:16px 0}
+.dates44{margin:6px 0 5px}
+.dates44>div{background:var(--paper);border-radius:11px;padding:10px 14px}
+.dates44 b{display:block;color:var(--accent);font-size:.9em}
+.fact44 p,.fact44 .link{font-size:.9em;margin:4px 0}
+.initials44{display:inline-grid;place-items:center;background:var(--soft);color:var(--accent);border-radius:16px;font-weight:bold;min-height:54px}
+.offline44{margin:14px 0}
+.offline44 progress{width:100%;accent-color:var(--accent)}
+.offline44 summary{font-weight:bold;color:var(--accent)}
+#updateBanner44{position:fixed;inset:auto 10% 28px;z-index:20;box-shadow:0 5px 22px #10231f52}
+#chron article{overflow-wrap:anywhere}
+#chron .flow{margin-block:5px}
+#chron .link{font-size:.9em}
+.portrayals43 figure:not(:has(img)){display:flex;align-items:center;background:var(--soft)}
+.frames43 figcaption .link{display:block}
+.frames43 figcaption .link:last-child{font-size:.8em}
+#main img[src*="view44_"]{object-fit:cover}
+@media(min-width:990px){
+ .release43>div+div img{height:86px;width:86px}
+ .release43,.faceIntro,.views42{min-height:150px}
+ .hero>h1{font-size:clamp(36px,3.4vw,50px)}
+ .center:has(.portrayals43),.center:has(.dossier){max-width:920px}
+ .frames43:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tile:hover,.journeys a:hover,.explore44:hover,.eraLink44:hover,.web44:hover{border-color:var(--accent);box-shadow:0 4px 14px #18453710}
+}
+@media(max-width:930px){
+ .editions44{grid-template-columns:100%;gap:12px}
+ .explore44>div{padding:13px 13px 13px 0}
+ .explore44 h2{font-size:1.23em}
+ .explore44 a.eraLink44{font-size:.77em}
+}
+@media(max-width:500px){
+ .dates44{grid-template-columns:100%;gap:6px}
+ .explore44{grid-template-columns:1fr 24%}
+ .explore44 p{font-size:.84em}
+ .web44{font-size:.8em}
+ .frames43>figure{min-width:0}
+ .mapTools.second{flex-wrap:wrap}
+ .offline44 .pill{font-size:.89em}
+ .selectors43 select{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.dates44 small{display:block;margin-top:4px;opacity:.85} #watch44 .chip{margin-block:3px}
