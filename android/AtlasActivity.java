@@ -65,6 +65,7 @@ public final class AtlasActivity extends Activity {
         s.setDisplayZoomControls(false);
         s.setUserAgentString(s.getUserAgentString()+" AtlasLocal/4");
         reader.addJavascriptInterface(new Transfer(),"AtlasFiles");
+        reader.setWebChromeClient(new WebChromeClient());
         reader.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){
                 Uri uri=request.getUrl();
@@ -88,7 +89,7 @@ public final class AtlasActivity extends Activity {
         });
         if(state==null||reader.restoreState(state)==null) reader.loadUrl("https://"+HOST+"/index.html");
     }
-    private String backup;
+    private String backup, pictureKey;
     public final class Transfer {
         @JavascriptInterface public void share(String encoded) {
             if(encoded==null || encoded.length()>6000000 || !encoded.startsWith("iVBORw0KGgo"))return;
@@ -109,6 +110,15 @@ public final class AtlasActivity extends Activity {
                     try{startActivity(Intent.createChooser(send,"اشتراک تصویر"));}catch(ActivityNotFoundException e){notice("برنامه‌ای برای ارسال تصویر پیدا نشد");}
                 });
             }catch(Exception e){runOnUiThread(()->notice("ذخیرهٔ تصویر انجام نشد"));}
+        }
+        @JavascriptInterface public void picture(final String key) {
+            if(key==null || !key.matches("[a-zA-Z0-9_.-]{1,150}") || key.contains(".."))return;
+            runOnUiThread(()->{
+                pictureKey=key;
+                Intent pick=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("image/webp").putExtra(Intent.EXTRA_TITLE,key+".webp");
+                try{startActivityForResult(pick,43);}catch(ActivityNotFoundException e){notice("مدیریت فایل در دسترس نیست");}
+            });
         }
         @JavascriptInterface public void save(final String text) {
             if(text==null || text.length()>16000000) return;
@@ -133,7 +143,14 @@ public final class AtlasActivity extends Activity {
         Uri uri=data.getData();
         if(!"content".equals(uri.getScheme()))return;
         try{
-            if(code==41 && backup!=null){
+            if(code==43 && pictureKey!=null){
+                try(InputStream in=getAssets().open("img/"+pictureKey+".webp");
+                    OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
+                    byte[] bytes=new byte[16384];int n;
+                    while((n=in.read(bytes))!=-1)out.write(bytes,0,n);
+                }
+                pictureKey=null;notice("تصویر ذخیره شد");
+            }else if(code==41 && backup!=null){
                 try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
                     out.write(backup.getBytes("UTF-8"));
                 }
