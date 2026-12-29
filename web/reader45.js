@@ -7,11 +7,12 @@ function memo45(link){
   if(e.id==='folderName43'||e.type==='file')continue
   fields[e.id]=e.type==='checkbox'?e.checked:e.value
  }
- const snap={focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
+ const snap={folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
  try{history.replaceState({...history.state,snap},'')}catch{}
 }
 function recover45(s){
  if(!s||s.pg!==page)return
+ if(s.folds)main.querySelectorAll('.body47').forEach((o,j)=>{if(s.folds[j]!==undefined&&o.hidden!==s.folds[j])o.previousElementSibling.querySelector('.fold47')?.click()})
  const {fields}=s
  if($('q')&&page!=='home'){
   group=s.cat;if(page==="archive")moreGallery45=s.gallery;filters()
@@ -117,10 +118,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۹.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۰.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

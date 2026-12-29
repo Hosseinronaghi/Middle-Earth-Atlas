@@ -32,7 +32,7 @@ function home(){
  main.innerHTML='<section class="hero">'+img('48r','نومه‌نور',true)+'<h1>اطلس سرزمین میانه</h1><p>از بیداری الف‌ها تا پایان سفر حلقه</p><form id="start" style="width:min(430px,100%)">'+searchbar+'</form></section><div class="journeys"><a href="#atlas/0,0,0">'+img('51l')+'<span><small>مسیر اول · از شایر تا کوه هلاکت</small><strong>سفر فرودو و سم</strong></span>'+ico('next')+'</a><a href="#atlas/0,1,0">'+img('52h')+'<span><small>مسیر دوم · از شایر تا اره‌بور</small><strong>بیلبو و دورف‌ها</strong></span>'+ico('next')+'</a><a href="#atlas/6,-1">'+ico('atlas',34)+'<span><small>'+num(charts.length)+' نقشه و '+num(trips.length)+' مسیر</small><strong>همهٔ سرزمین‌ها</strong></span>'+ico('next')+'</a></div><div class="line"><h2>کاوش در اطلس</h2></div><div class="grid paths">'+['people','actors','network','compare','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(k=>'<a class="tile" href="#'+k+'"><span>'+ico(k,29)+'</span><div><h3>'+sections[k][0]+'</h3><small>'+sections[k][1]+'</small></div><b>'+ico('next',16)+'</b></a>').join('')+'</div><div class="line"><h2>یک شخصیت، چند چهره</h2><a href="#people/shared" class="link">همهٔ مشترک‌ها ←</a></div><div class="grid">'+[0,1,3].map(i=>'<a class="sample" href="'+anchor(i)+'">'+img(i+'r')+'<span><b>'+data[i][1]+'</b><small dir="ltr">'+data[i][2]+'</small></span>'+img(i+'l')+'</a>').join('')+'</div><div id="instant"></div>'
  document.querySelector('.journeys').insertAdjacentHTML('afterend','<a class="faceIntro" href="#archive/portraits"><div><small>نگارخانهٔ اطلس</small><strong>چهره‌های اطلس</strong><span>' + num(atlasKeys.length) + ' پرترهٔ ساخته‌شده با هوش مصنوعی ←</span></div><div class="medallions">'+[209,134,233].map(i=>img(portraitKey(i))).join('')+'</div></a>')
  document.querySelector('.faceIntro').insertAdjacentHTML('beforebegin','<a class="views42" href="#archive/views">'+img('land'+land42[1])+'<div><small>مناظر اطلس</small><strong>چشم‌اندازهای سرزمین میانه</strong><span>' + num(keys.filter(isView).length) + ' تصویرسازی با هوش مصنوعی ←</span></div></a>')
- document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۹</small><strong>چهره‌ها و نقش‌ها</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
+ document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۱۰</small><strong>چهره‌ها و نقش‌ها</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
  home44();resumeBox();$('start').onsubmit=e=>{e.preventDefault();location.hash='search/'+encodeURIComponent($('q').value)}
  let suggest=$('instant');$('start').after(suggest)
  $('q').oninput=()=>{let q=clean($('q').value);suggest.replaceChildren();if(!q)return
@@ -83,7 +83,7 @@ box.addEventListener('touchstart',e=>{firstTouch=e.touches.length===1&&e.target.
 box.addEventListener('touchend',e=>{if(!firstTouch||!e.changedTouches.length)return;let [x,y]=firstTouch;firstTouch=null;let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy))light(dx>0?1:-1)},{passive:true})
 box.onclick=e=>{if(e.target===box)box.close()};box.onkeydown=e=>{if(!$('inside').querySelector('img')||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')light(-1);if(e.key==='ArrowLeft')light(1)}
 function results(q,pg,work){
- let out=[]
+ let out=[],leading410=0
  if(pg==='archive')return (archiveList=(group===atlasMark||group.startsWith('برداشت از')?atlasKeys:keys).filter(k=>chooseCategory(k,group)&&(!$('origin')?.value||photos[k][4]===$('origin').value)&&(!work||photos[k][0]===work)&&mediaTerms[k].includes(q))).map(k=>()=>review(k))
  if(!['stories','quotes'].includes(pg))for(let i of matches(q)){
   let [t,n,en,w]=data[i]
@@ -95,11 +95,19 @@ function results(q,pg,work){
   if(pg==='people'&&group==='روابط'&&t!=='روابط')continue
   if(pg==='world'&&(['شخصیت','روابط','مکان'].includes(t)||group&&group!==t))continue
   if(pg==='places'&&t!=='مکان')continue
+  if(pg==='search'&&q&&(clean(n)===q||clean(en)===q||names46[i]?.includes(q)))leading410++
   out.push(()=>card(i))
  }
  if(pg==='stories'||pg==='search'&&q)stories.forEach((s,i)=>{if(clean(s.slice(0,4).join(' ')).includes(q)&&(!group||(i===6?group==='شکار گالوم':s[0].startsWith(group))))out.push(story(i))})
  if(pg==='quotes'||pg==='search'&&q)quotes.forEach((r,j)=>{if(clean([r[2],r[3],data[r[1]]?.[1]||'فینرود',titleOf(r[0])].join(' ')).includes(q)&&(!group||titleOf(r[0]).startsWith(group)))out.push(quote(j))})
- return [...episodeResults47(q,pg),...out]
+ const eps=episodeResults47(q,pg)
+ if(!eps.length)return out
+ if(episodeCode410(q))return eps
+ if(pg==='stories')return [...eps,...out]
+ const count=eps.length
+ const panel='<details class="sheet group410"><summary>قسمت‌های مرتبط · '+num(count)+'</summary>'+eps.join('')+'</details>'
+ const first=Math.max(1,leading410)
+ return out.length?[...out.slice(0,first),panel,...out.slice(first)]:eps
 }
 const renderRange=(a,start)=>a.slice(start,start+24).map(x=>typeof x==='function'?x():x).join('')
 function show(){

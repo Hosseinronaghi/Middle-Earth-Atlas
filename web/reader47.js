@@ -112,6 +112,8 @@ function profile47(i,roles,src,tabs){
   while(h.nextSibling)wrapper.append(h.nextSibling)
   h.append(b);el.append(wrapper)
   b.onclick=()=>{wrapper.hidden=!wrapper.hidden;b.textContent=wrapper.hidden?'باز کردن':'جمع کردن';b.setAttribute('aria-expanded',String(!wrapper.hidden))}
+  b.setAttribute('aria-controls','body410-'+j);wrapper.id='body410-'+j
+  if(j&&innerWidth<=740&&!(j===2&&history.state?.gallery48))b.click()
   tabs.children[j]?.addEventListener('click',()=>{if(wrapper.hidden)b.click()},true)
  }
 }

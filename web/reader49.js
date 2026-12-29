@@ -88,6 +88,8 @@ function finish49(){
    const gallery=main.querySelector('.gallery47'),name=work===0?'سریال':'فیلم‌ها'
    const pick=[...gallery?.querySelectorAll('.flow button.chip')||[]].find(x=>x.textContent===name)
    if(pick&&roles43(i).some(r=>group43(r[1])===work&&r[2])){
+    const fold=gallery.closest('.part45')?.querySelector('.fold47')
+    if(fold?.getAttribute('aria-expanded')==='false')fold.click()
     gallery.open=true;pick.click()
     const row=roles43(i).find(r=>group43(r[1])===work&&r[2])
     const photo=gallery.querySelector('[data-pic="'+row[2]+'"]')

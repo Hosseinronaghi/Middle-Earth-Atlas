@@ -1,0 +1,17 @@
+.body47[hidden],.ep46 p:empty,.en410{display:none!important}
+.matrix .duo small{display:block;margin-block-start:5px;line-height:1.75}
+.group410{grid-column:1/-1;margin:0;min-width:0}
+.group410>summary,.ep46 summary{cursor:pointer;font-weight:bold;color:var(--accent)}
+.group410 .ep46{margin:8px 0;padding:10px}
+.group410 .frames43{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.part45 h2 .num410{font-size:12px;font-weight:400;margin-inline:7px;color:var(--muted)}
+.part45 h2{flex-wrap:wrap;row-gap:6px}
+.part45 .fold47{min-height:40px;margin-inline-start:auto}
+#chron .ep46{width:100%;min-width:0}
+@media(max-width:740px){
+.matrix .en410{display:block!important;white-space:normal;font-size:12px;text-align:center;overflow-wrap:anywhere;margin:3px 0;line-height:1.45}
+.matrix select{font:inherit;min-height:44px;max-width:100%}
+.part45:has(>.body47[hidden]){margin:8px 0;padding:8px 12px}
+.part45:has(>.body47[hidden])>h2{margin:0}
+.group410{padding:12px}
+}

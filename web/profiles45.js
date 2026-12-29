@@ -105,7 +105,7 @@ function compare45(){
  $('different45').onchange=e=>{
   for(const title of compareAll){
    const cells=title.nextElementSibling
-   const equal=new Set([...cells.children].map(x=>clean(x.innerText||x.textContent)+'|'+[...x.querySelectorAll('img')].map(m=>m.src))).size===1
+   const equal=new Set([...cells.children].filter(x=>innerWidth>740||!x.classList.contains('skip48')).map(x=>clean(x.textContent)+'|'+[...x.querySelectorAll('img')].map(m=>m.src))).size===1
    title.hidden=cells.hidden=e.target.checked&&equal
   }update()
  }

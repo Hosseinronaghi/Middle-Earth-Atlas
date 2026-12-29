@@ -11,7 +11,7 @@ function reading48(i,roles,src,tabs,gallery){
  if(entry){
   const [ref,note]=entry
   const fact=main.querySelector('.part45 .fact44')||main.querySelector('.part45')
-  fact.insertAdjacentHTML('afterend','<section class="context48"><b>آنچه از زمان زندگی می‌دانیم</b><p>'+esc(note)+'</p>'+(timeContext49[i]?'<p>'+esc(timeContext49[i])+'</p>':'')+'<a class="link" href="#refs/'+ref+'">'+esc(sourceLabel42(ref))+'</a></section>')
+  fact.insertAdjacentHTML('afterend','<section class="context48"><b>آنچه از زمان زندگی می‌دانیم</b><p>'+esc(note)+'</p>'+(timeContext49[i]?'<p>'+esc(timeContext49[i])+'</p>':'')+'<a class="link" href="#refs/'+ref+'">'+esc(sourceLabel42(ref))+'</a> '+(historicalLinks410[i]?ext(historicalLinks410[i],'شواهد تاریخی و منابع بیشتر'):'')+'</section>')
  }
  const count=new Set(roles43(i).map(r=>r[2]).filter(Boolean)).size
  if(count){
@@ -53,7 +53,7 @@ function compare48(){
    for(const [n,x]of [...group.children].entries())x.classList.toggle('skip48',n!==j&&n>0)
   }
   for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed',+b.value===j)
-  history.replaceState({...history.state,pair48:j},'')
+  history.replaceState({...history.state,pair48:j},'');$('different45')?.dispatchEvent(new Event('change'))
  }
  for(let i=1;i<list.length;i++){
   const b=document.createElement('button');b.className='chip';b.value=i;b.textContent=list[i]
@@ -188,7 +188,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۹ ←</a></div><div class="short48">'+[[1029,'مابلونگِ ایتیلین'],[759,'آئِرین'],[260,'ایبون'],[886,'فرام']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۱۰ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]

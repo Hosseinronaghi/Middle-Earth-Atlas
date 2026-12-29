@@ -1,0 +1,156 @@
+'use strict'
+const portraits410=[10,24,21,11,9,5,4,6,20,100,145,167,8,13,12,7]
+for(const i of portraits410)photos['face'+i][4]='اطلس ۴.۱۰ · هوش مصنوعی'
+const frames410=[
+ [
+  40,
+  "6",
+  6,
+  "scene410_40_1_6",
+  "6.45",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s01e06-02928.46.jpg",
+  "https://www.theonering.com/rings-of-power-changes/adar/"
+ ],
+ [
+  4,
+  "6",
+  6,
+  "scene410_4_1_6",
+  "6.14",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s01e06-00030.11.jpg",
+  "https://www.theonering.com/rings-of-power-changes/isildur/"
+ ],
+ [
+  5,
+  "6",
+  6,
+  "scene410_5_1_6",
+  "6.10",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s01e06-00722.38.jpg",
+  "https://www.theonering.com/rings-of-power-changes/elendil/"
+ ],
+ [
+  38,
+  "6",
+  7,
+  "scene410_38_1_7",
+  "6.11",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s01e07-03351.82.jpg",
+  "https://www.theonering.com/rings-of-power-changes/miriel/"
+ ],
+ [
+  3,
+  "6",
+  7,
+  "scene410_3_1_7",
+  "6.4",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s01e07-03764.27.jpg",
+  "https://www.theonering.com/rings-of-power-changes/halbrand/"
+ ],
+ [
+  1026,
+  "7",
+  3,
+  "scene410_1026_2_3",
+  "c480",
+  "https://editors.dexerto.com/wp-content/uploads/2024/08/28/estrid-rings-of-power.jpg",
+  "https://www.dexerto.com/tv-movies/rings-of-power-season-2-episode-3-recap-2880681/"
+ ],
+ [
+  1,
+  "8",
+  5,
+  "scene410_1_3_5",
+  "6.1",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s03e05-01419.52.jpg",
+  "https://www.theonering.com/rings-of-power-changes/elrond/"
+ ],
+ [
+  6,
+  "8",
+  5,
+  "scene410_6_3_5",
+  "6.7",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s03e05-01363.72.jpg",
+  "https://www.theonering.com/rings-of-power-changes/gil-galad/"
+ ],
+ [
+  6,
+  "8",
+  8,
+  "scene410_6_3_8",
+  "6.7",
+  "https://www.theonering.com/wp-content/uploads/2026/12/s03e08-00615.47.jpg",
+  "https://www.theonering.com/rings-of-power-changes/gil-galad/"
+ ],
+ [
+  39,
+  "8",
+  8,
+  "scene410_39_3_8",
+  "6.12",
+  "https://www.theonering.com/wp-content/uploads/2026/11/s03e08-01950.76.jpg",
+  "https://www.theonering.com/rings-of-power-changes/pharazon/"
+ ]
+]
+for(const [i,w,n,k,id,url,ref] of frames410){
+ stills43[k]=[url,ref]
+ if(i!==1026)hires46.add(k)
+ cast43[i].unshift([id,w,k,'قسمت '+asFa(n),ref])
+ frames47.push([i,w,n,k,url,ref])
+}
+const cinema410=[
+ [
+  287,
+  "0",
+  "cinema410_287",
+  "",
+  "قاب سمت راست روی طاقچهٔ بگ‌اند · تابلوی بانگو، بدون بازیگر",
+  "https://imgs.screencaps.us/200/1-lotr-fellowship/full/lotr1-movie-screencaps.com-2894.jpg"
+ ],
+ [
+  288,
+  "0",
+  "cinema410_287",
+  "",
+  "قاب سمت چپ روی طاقچهٔ بگ‌اند · تابلوی بلادونا، بدون بازیگر",
+  "https://imgs.screencaps.us/200/1-lotr-fellowship/full/lotr1-movie-screencaps.com-2894.jpg"
+ ],
+ [
+  321,
+  "0",
+  "cinema410_321",
+  "sergent",
+  "گفت‌وگو در اژدهای سبز · نسخهٔ بلند",
+  "https://imgs.screencaps.us/200/1-lotr-fellowship/full/lotr1-movie-screencaps.com-4004.jpg"
+ ],
+ [
+  314,
+  "0",
+  "cinema410_314",
+  "norman",
+  "هامفست در اژدهای سبز · نسخهٔ بلند",
+  "https://imgs.screencaps.us/200/1-lotr-fellowship/full/lotr1-movie-screencaps.com-3990.jpg"
+ ],
+ [
+  903,
+  "2",
+  "cinema410_903",
+  "2.57",
+  "جشن عروسی سم و رزی · شناسایی دیاموند کنار پیپین بر پایهٔ کارت دسیفر",
+  "https://imgs.screencaps.us/200/3-lotr-return/full/lotr3-movie-screencaps.com-27492.jpg"
+ ],
+ [
+  959,
+  "4",
+  "cinema410_959",
+  "4.32",
+  "انبار شراب تالار تراندویل · نمای دید بیلبو با حلقه",
+  "https://imgs.screencaps.us/201/3-hobbit-smaug/full/hobbit-smaug-movie-screencaps.com-6860.jpg"
+ ]
+]
+for(const [i,w,k,id,caption,url]of cinema410){
+ stills43[k]=[url,url]
+ hires46.add(k)
+ cast43[i].unshift([id,w,k,caption,url])
+}

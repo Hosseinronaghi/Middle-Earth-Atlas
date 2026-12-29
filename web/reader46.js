@@ -66,7 +66,7 @@ function enrich46(i,life,roles,tabs){
   jump.onclick=()=>tabs.lastElementChild.click();roles.append(jump)
  }
  const eps=episodes47.filter(e=>e.s===2&&e.ids.includes(i))
- if(eps.length)roles.insertAdjacentHTML('beforeend','<h3>قسمت‌های مرتبط از فصل سوم</h3>'+eps.map(episode47).join(''))
+ if(eps.length)roles.insertAdjacentHTML('beforeend','<details class="sheet"><summary>قسمت‌های مرتبط از فصل سوم · '+num(eps.length)+'</summary>'+eps.map(x=>episode47(x)).join('')+'</details>')
  const select=()=>{
   if(!tabs.isConnected)return
   const sections=[...main.querySelectorAll('.part45')]
