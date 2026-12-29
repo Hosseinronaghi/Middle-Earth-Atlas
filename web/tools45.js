@@ -73,14 +73,14 @@ function time45(){
  const t=$('eventKind');if(!t||t.parentElement.hidden)return
  const actions=document.createElement('div');actions.className='flow quickTime45'
  t.parentElement.after(actions)
- for(const kind of ['','نبرد','سفر','زندگی']){
+ for(const kind of ($('work48')?['','اقتباس','قسمت','صحنهٔ فیلم']:['','نبرد','سفر','زندگی'])){
   const b=document.createElement('button');b.className='chip';b.textContent=kind||'همه'
   b.onclick=()=>{t.value=kind;t.dispatchEvent(new Event('change'))}
   actions.append(b)
  }
  const sync=()=>[...actions.children].forEach((b,i)=>{const on=(i?b.textContent:'')===t.value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})
  t.addEventListener('change',sync);$('when').addEventListener('input',sync);sync()
- $('when').setAttribute('aria-label','سال، مکان یا شخصیت')
+ $('when').setAttribute('aria-label',$('when').placeholder)
 }
 function map45(m,t,k,trip,current,chart,svg){
  const opts=document.createElement('details');opts.className='mapOpts45'

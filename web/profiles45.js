@@ -72,7 +72,7 @@ function choose45(label,items,onpick){
  $('inside').innerHTML='<div class="line"><h2>'+label+'</h2><button class="icon" id="close45" aria-label="بستن">'+ico('close')+'</button></div><input class="field45" id="pickSearch45" type="search" autocomplete="off" placeholder="نام فارسی یا انگلیسی" aria-label="جست‌وجو"><p id="pickCount45" role="status"></p><div id="options45"></div><button class="chip" id="extend45">نمایش بیشتر</button>'
  let limit=30
  function render(){
-  const q=clean($('pickSearch45').value),rank=r=>Math.max(...r[1].split(' · ').map(clean).map(t=>t===q?2:t.startsWith(q)?1:0)),ls=items.filter(([v,t])=>(clean(t).includes(q)||(/شخصیت|شبکه|نسبت/.test(label)&&match47(+v,q)))).sort((a,b)=>rank(b)-rank(a))
+  const q=clean($('pickSearch45').value),rank=r=>Math.max(names46[+r[0]]?.includes(q)?2:0,...r[1].split(' · ').map(clean).map(t=>t===q?2:t.startsWith(q)?1:0)),ls=items.filter(([v,t])=>(clean(t).includes(q)||(/شخصیت|شبکه|نسبت/.test(label)&&match47(+v,q)))).sort((a,b)=>rank(b)-rank(a))
   $('options45').replaceChildren()
   for(const [v,t]of ls.slice(0,limit)){
    const btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>{box.close();onpick(v)};$('options45').append(btn)

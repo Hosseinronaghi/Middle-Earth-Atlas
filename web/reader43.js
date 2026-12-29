@@ -53,7 +53,7 @@ const blank43=()=>({notes:{},folders:[],history:[]})
 let desk43=readPref('desk43',blank43())
 function valid43(d){
  const id=i=>Number.isInteger(i)&&i>=0&&i<data.length
- return d&&Array.isArray(d.history)&&d.history.length<=300&&d.history.every(id)&&d.notes&&typeof d.notes==='object'&&!Array.isArray(d.notes)&&Object.entries(d.notes).every(([k,s])=>String(+k)===k&&id(+k)&&typeof s==='string'&&s.length<=1500)&&Array.isArray(d.folders)&&d.folders.length<=80&&d.folders.every(x=>x&&typeof x.name==='string'&&x.name.length<=48&&x.name.trim()&&Array.isArray(x.ids)&&x.ids.length<=data.length&&x.ids.every(id))
+ return d&&validCopies48(d.copies48)&&Array.isArray(d.history)&&d.history.length<=300&&d.history.every(id)&&d.notes&&typeof d.notes==='object'&&!Array.isArray(d.notes)&&Object.entries(d.notes).every(([k,s])=>String(+k)===k&&id(+k)&&typeof s==='string'&&s.length<=1500)&&Array.isArray(d.folders)&&d.folders.length<=80&&d.folders.every(x=>x&&typeof x.name==='string'&&x.name.length<=48&&x.name.trim()&&Array.isArray(x.ids)&&x.ids.length<=data.length&&x.ids.every(id))
 }
 function write43(){
  try{localStorage.setItem('atlas.desk43',JSON.stringify(desk43));return true}
@@ -71,9 +71,10 @@ function tools43(i){
 actions.note43=b=>{
  let i=+b.dataset.i
  $('inside').innerHTML='<form id="editor43" class="editor43"><div class="line"><h2>'+data[i][1]+'</h2><button class="icon" type="button" onclick="box.close()" aria-label="بستن">'+ico('close')+'</button></div><label>یادداشت شخصی<textarea rows="5" maxlength="1500" id="memo43">'+esc(desk43.notes[i]||'')+'</textarea></label><h3>پوشه‌های من</h3><div class="flow">'+folders43(i)+'</div><input id="new43" maxlength="48" placeholder="نام پوشهٔ جدید" aria-label="پوشهٔ جدید"><small>با ذخیره، مدخل به پوشه‌های انتخاب‌شده و پوشهٔ جدید اضافه می‌شود.</small><button class="pill" type="submit">ذخیره</button> <button class="link" type="button" id="erase43">پاک کردن متن</button></form>'
- draft47(i)
+ $("editor43").dataset.id=i;draft47(i);renderCopies48(i,$("editor43"))
  $('editor43').onsubmit=e=>{
   e.preventDefault()
+  if($('conflict48'))return
   const newName=$('new43').value.trim(),note=$('memo43').value.trim()
   if(newName&&desk43.folders.length>=80){alert('حداکثر ۸۰ پوشه');return}
   if(note)desk43.notes[i]=note;else delete desk43.notes[i]

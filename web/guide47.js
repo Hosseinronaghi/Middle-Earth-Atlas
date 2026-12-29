@@ -27,8 +27,8 @@ const episodes47=guide47.flatMap((g,s)=>g.map(([title,en,desc,ids],j)=>{
  return {s,j,title,en,desc,ids:[...new Set([...ids,...frames.map(r=>r[0])])],frames}
 }))
 function episode47({s,j,title,en,desc,ids,frames}){
- if(s===2)return episode46(j+1)
- return '<details class="ep46 sheet"><summary>'+works43[s+6]+' · قسمت '+num(j+1)+' · '+title+'</summary><small>'+asFa(years47[s])+' · <bdi dir="ltr">'+en+'</bdi></small><p>'+desc+'</p><div class="flow">'+ids.map(linkId).join(' ')+'</div><div class="frames43">'+frames.map(([i,w,n,k])=>frame43(i,k,linkId(i)+' · '+actorLink43(cast43[i].find(r=>r[2]===k)[0]))).join('')+'</div>'+ext(urls47[s],'راهنمای قسمت‌ها')+'</details>'
+
+ return '<details class="ep46 sheet"><summary>'+works43[s+6]+' · قسمت '+num(j+1)+' · '+title+'</summary>'+(s===2?'<img loading="lazy" src="img/ep46_'+(j+1)+'.webp" alt="تصویر معرفی قسمت '+num(j+1)+'">':'')+'<small>'+asFa(years47[s])+' · <bdi dir="ltr">'+en+'</bdi></small><p>'+desc+'</p><div class="flow">'+ids.map(linkId).join(' ')+'</div><div class="frames43">'+frames.map(([i,w,n,k])=>frame43(i,k,linkId(i)+' · '+actorLink43(cast43[i].find(r=>r[2]===k)[0]))).join('')+'</div>'+ext(urls47[s],'راهنمای قسمت‌ها')+'</details>'
 }
 function episodeResults47(q,pg){
  if(protect()||!q||!['stories','search'].includes(pg)||pg==='stories'&&group&&group!=='حلقه‌های قدرت')return []

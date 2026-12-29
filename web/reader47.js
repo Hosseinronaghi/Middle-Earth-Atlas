@@ -21,9 +21,14 @@ function draft47(i){
  memo.parentElement.after(info,undo)
  try{
   const saved=unsent47.get(i)||localStorage.getItem(key)
-  if(saved){restore(saved);info.textContent='پیش‌نویس این دستگاه بازیابی شد.';undo.hidden=false}
+  if(saved){
+   if(JSON.parse(original)[0]&&JSON.parse(saved)[0]!==JSON.parse(original)[0])
+     conflict48(editor,saved,original,restore,()=>{save();undo.hidden=false},()=>{forget47(i);undo.hidden=true})
+   else {restore(saved);info.textContent='پیش‌نویس این دستگاه بازیابی شد.';undo.hidden=false}
+  }
  }catch{}
  const save=()=>{
+  if($('conflict48'))return
   const s=snapshot()
   if(s===original){forget47(i);info.textContent='';undo.hidden=true;return}
   unsent47.set(i,s);undo.hidden=false
@@ -37,15 +42,18 @@ function draft47(i){
 function download47(k){
  const a=$('file47')
  if(!a)return
+ $('imageStatus48')?.remove()
  a.href='img/'+k+'.webp';a.download=k+'.webp'
  a.onclick=e=>{
   if(window.AtlasFiles?.picture){e.preventDefault();window.AtlasFiles.picture(k)}
  }
+ imageState48(a,k)
  const img=$('inside').querySelector('img')
  if(img){
   img.classList.add('zoom47')
   img.onclick=()=>img.classList.toggle('full47')
-  if(/^https:\/\//.test(photos[k]?.[1]||''))a.insertAdjacentHTML('afterend',ext(photos[k][1],'فایل منبع در وب'))
+  a.parentElement.querySelector('[data-source48]')?.remove()
+ if(/^https:\/\//.test(photos[k]?.[1]||'')){a.insertAdjacentHTML('afterend',ext(photos[k][1],'فایل منبع در وب'));a.nextElementSibling?.setAttribute('data-source48','')}
  }
 }
 function alphabet47(ids){
@@ -83,7 +91,7 @@ function profile47(i,roles,src,tabs){
  if(list.length)roles.insertAdjacentHTML('beforeend','<details class="sheet"><summary>قسمت‌های مرتبط از فصل اول و دوم · '+num(list.length)+'</summary>'+list.map(episode47).join('')+'</details>')
  const cast=roles43(i),gallery=document.createElement('details')
  gallery.className='sheet gallery47'
- const groups=[['تصویرسازی',frame43(i,'face'+i,artNotice('face'+i))],...['فیلم‌ها','سریال'].map((t,g)=>[t,cast.filter(r=>(+r[1][0]>=6)===!!g&&r[2]).map(r=>frame43(i,r[2],roleLabel43(r))).join('')]),['بازیگران',[...new Set(cast.map(r=>r[0]).filter(Boolean))].map(id=>'<figure>'+face43(id)+'<figcaption>'+actorLink43(id)+(missingFace44.has(id)?'<small>بدون عکس تأییدشده</small>':'')+'</figcaption></figure>').join('')]]
+ const groups=[['تصویرسازی',frame43(i,'face'+i,artNotice('face'+i))],...['فیلم‌ها','سریال'].map((t,g)=>[t,cast.filter(r=>(+r[1][0]>=6)===!!g&&r[2]).map(r=>frame43(i,r[2],roleLabel43(r))).join('')]),['بازیگران',[...new Set(cast.map(r=>r[0]).filter(Boolean))].map(id=>'<figure>'+face43(id)+'<figcaption>'+actorLink43(id)+(missingFace44.has(id)?'<small>قاب نقش · عکس شخصی تأیید نشده</small>':'')+'</figcaption></figure>').join('')]]
  gallery.innerHTML='<summary>گالری '+esc(data[i][1])+'</summary><div class="flow"></div><div class="frames43"></div>'
  const bar=gallery.children[1],dest=gallery.lastChild
  for(const [label,html]of groups){
@@ -92,8 +100,9 @@ function profile47(i,roles,src,tabs){
   b.onclick=()=>{for(const el of bar.children)el.setAttribute('aria-pressed',String(el===b));dest.innerHTML=html}
   bar.append(b)
  }
- gallery.ontoggle=()=>{if(gallery.open&&!dest.childElementCount)bar.firstChild.click()}
+ gallery.ontoggle=()=>{if(gallery.open&&!dest.childElementCount)(bar.children[1]||bar.firstChild).click()}
  roles.firstElementChild.after(gallery)
+ reading48(i,roles,src,tabs,gallery)
  for(const [j,el]of [...main.querySelectorAll('.part45')].entries()){
   const h=el.firstElementChild
   const b=document.createElement('button');b.className='link fold47';b.setAttribute('aria-expanded','true');b.textContent='جمع کردن'

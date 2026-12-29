@@ -4,8 +4,9 @@ function offline44(){
  if(localApp||location.protocol==='file:')return
  if(!navigator.serviceWorker){status.textContent='برای نصب و استفادهٔ آفلاین، نشانی امن HTTPS را در مرورگر سازگار باز کنید.';return}
  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone
- status.insertAdjacentHTML('afterend','<div class="offline44">'+(installed?'<b>برنامه در حالت مستقل باز است.</b>':'<details><summary>راهنمای نصب روی دستگاه</summary><p>در کروم یا اج از گزینهٔ نصب در منوی مرورگر استفاده کنید. در آیفون و آیپد، در Safari گزینهٔ اشتراک‌گذاری و سپس «افزودن به صفحهٔ اصلی» را بزنید. در سافاری مک از منوی File گزینهٔ Add to Dock را انتخاب کنید.</p></details>')+'<p class="muted">در بار نخست، متن و رابط ذخیره می‌شود. عکس‌ها هنگام بازدید ذخیره می‌شوند. برای سفر و مطالعه بدون اینترنت، یکی از بسته‌های زیر را بگیرید. حجم‌ها بر پایهٔ فایل‌های بازمانده‌اند.</p><div class="flow"><button id="basic44" class="pill" disabled>بستهٔ سبک</button><button id="faces47" class="pill" disabled>چهره‌ها</button><button id="download" class="pill" disabled>تمام عکس‌ها</button><button id="pause44" class="chip" hidden>توقف</button><button id="update44" class="link">بررسی نسخهٔ تازه</button></div><progress id="progress44" hidden></progress><p id="offlineResult" role="status"></p></div>')
+ status.insertAdjacentHTML('afterend','<div class="offline44">'+(installed?'<b>برنامه در حالت مستقل باز است.</b>':'<details><summary>راهنمای نصب روی دستگاه</summary><p>در کروم یا اج از گزینهٔ نصب در منوی مرورگر استفاده کنید. در آیفون و آیپد، در Safari گزینهٔ اشتراک‌گذاری و سپس «افزودن به صفحهٔ اصلی» را بزنید. در سافاری مک از منوی File گزینهٔ Add to Dock را انتخاب کنید.</p></details>')+'<p class="muted">در بار نخست، متن و رابط ذخیره می‌شود. عکس‌ها هنگام بازدید ذخیره می‌شوند. برای سفر و مطالعه بدون اینترنت، یکی از بسته‌های زیر را بگیرید. حجم‌ها بر پایهٔ فایل‌های بازمانده‌اند.</p><div class="flow"><button id="basic44" class="pill" disabled>بستهٔ سبک</button><button id="faces47" class="pill" disabled>چهره‌ها</button><button id="hd48" class="pill" disabled>نسخه‌های بزرگ</button><button id="download" class="pill" disabled>تمام عکس‌ها</button><button id="pause44" class="chip" hidden>توقف</button><button id="update44" class="link">بررسی نسخهٔ تازه</button></div><progress id="progress44" hidden></progress><p id="offlineResult" role="status"></p></div>')
  const faces=$('faces47'),small=$('basic44'),full=$('download'),stop=$('pause44'),result=$('offlineResult'),bar=$('progress44'),update=$('update44')
+ const hd=$('hd48')
  const size=b=>(b/1e6).toLocaleString('fa-IR',{maximumFractionDigits:1})+' مگابایت'
  navigator.serviceWorker.ready.then(reg=>{
   const request=(type,fn)=>{const c=new MessageChannel();c.port1.onmessage=e=>fn(e.data);reg.active.postMessage(type,[c.port2])}
@@ -17,6 +18,7 @@ function offline44(){
   }
   const refresh=()=>request('sizes',({stats})=>{
     if(!stats)return
+    if(stats[4]){const n=stats[4][1];hd.disabled=!n;hd.textContent='تصاویر بزرگ و پوسترها · '+(n?size(n):'آماده ✓')}
     if(stats[3]){const n=stats[3][1];faces.disabled=!n;faces.textContent='پرتره‌ها و قاب‌های منتخب · '+(n?size(n):'آماده ✓')}
     purge.disabled=stats[2][0]-stats[2][1]<=stats[0][0]
     status.textContent=(stats[2][1]?'متن آماده · تصاویر ناقص · '+size(stats[2][1])+' باقی مانده · ':'آفلاین کامل · ')+size(stats[0][0])+' · کل اطلس '+size(stats[2][0])
@@ -26,18 +28,18 @@ function offline44(){
   })
   refresh()
   function run(type){
-   faces.disabled=small.disabled=full.disabled=true;stop.hidden=false;bar.hidden=false;bar.value=0
+   hd.disabled=faces.disabled=small.disabled=full.disabled=true;stop.hidden=false;bar.hidden=false;bar.value=0
    result.textContent='در حال بررسی فایل‌های موجود…'
    request(type,d=>{
     if(d.size){bar.max=d.size;bar.value=d.progress}
     if(!d.error&&!d.stopped&&!d.busy&&!d.done){
      result.textContent=num(d.loaded)+' از '+num(d.total)+' فایل · '+num(Math.floor(d.progress/d.size*100))+'٪';return
     }
-    result.textContent=d.error?'اتصال یا فضای دستگاه را بررسی کنید. با انتخاب دوباره، دانلود ادامه پیدا می‌کند.':d.stopped?'دانلود متوقف شد. برای ادامه همان بسته را انتخاب کنید.':d.busy?'دانلود دیگری در جریان است.':type==='full'?'نسخهٔ کامل برای استفادهٔ آفلاین آماده است.':type==='portraits'?'بستهٔ چهره‌ها آماده است.':'بستهٔ سبک آماده است.'
+    result.textContent=d.error?'اتصال یا فضای دستگاه را بررسی کنید. با انتخاب دوباره، دانلود ادامه پیدا می‌کند.':d.stopped?'دانلود متوقف شد. برای ادامه همان بسته را انتخاب کنید.':d.busy?'دانلود دیگری در جریان است.':type==='large'?'تصاویر بزرگ و پوسترها آماده‌اند.':type==='full'?'نسخهٔ کامل برای استفادهٔ آفلاین آماده است.':type==='portraits'?'بستهٔ چهره‌ها آماده است.':'بستهٔ سبک آماده است.'
     stop.hidden=true;refresh()
    })
   }
-  faces.onclick=()=>run('portraits');small.onclick=()=>run('base');full.onclick=()=>run('full');stop.onclick=()=>reg.active.postMessage('pause')
+  hd.onclick=()=>run('large');faces.onclick=()=>run('portraits');small.onclick=()=>run('base');full.onclick=()=>run('full');stop.onclick=()=>reg.active.postMessage('pause')
   update.onclick=async()=>{
    try{result.textContent='در حال بررسی…';await reg.update();result.textContent=reg.installing?'نسخهٔ تازه در حال ذخیره است.':'بررسی انجام شد. برای دیدن آخرین تغییرها صفحه را دوباره باز کنید.'}
    catch{result.textContent='ارتباط با میزبان برقرار نشد.'}

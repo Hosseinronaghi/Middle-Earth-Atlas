@@ -5,7 +5,8 @@ const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||['img/48r.webp','thumb/48r.webp','thumb/51l.webp','thumb/52h.webp','thumb/face0.webp','thumb/face1.webp','thumb/face2.webp','thumb/face10.webp','thumb/0r.webp','thumb/1r.webp','thumb/3r.webp','actors/0.12.webp','actors/6.0.webp'].includes(f))
 const standard=FILES.filter(f=>!f.startsWith('img/')||essential.includes(f))
 // Originals of the dossier portraits and the referenced screen stills can be kept without downloading the map archive.
-const portraits47=FILES.filter(f=>essential.includes(f)||/^(?:actors\/|(?:thumb|img)\/(?:face\d+|portrait46_|scene47_|cinema47_|film\d+|ep46_|\d+[lrh]\.webp))/.test(f))
+const portraits47=FILES.filter(f=>essential.includes(f)||/^(?:actors\/|(?:thumb|img)\/(?:face\d+|portrait46_|poster48_|scene4[78]_|cinema4[78]_|zb\d+_|fatty45|gaffer45|orophin45|art45|film\d+|ep46_|\d+[lrh]\.webp))/.test(f))
+const large48=FILES.filter(f=>/^img\/(portrait46_|poster48_|scene4[78]_|cinema4[78]_|face(131|169|36|230)\.)/.test(f))
 const locate=s=>new URL(s,base).href, pathOf=u=>u.slice(base.length).split('?')[0]
 const marker=locate('.atlas-inventory')
 const bytes=l=>l.reduce((s,f)=>s+inventory.get(f)[1],0)
@@ -61,10 +62,20 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()))
 self.addEventListener('message',e=>{
  const port=e.ports[0]
+ if(e.data?.image48){
+  const f=e.data.image48
+  if(!inventory.has(f)||!f.startsWith('img/'))return
+  e.waitUntil((async()=>{
+    const c=await caches.open(CACHE)
+    const original=await c.match(locate(f)),preview=await c.match(locate(f.replace('img/','thumb/')))
+    port?.postMessage({original:!!original,preview:!!preview})
+  })())
+  return
+ }
  if(e.data==='pause'){if(job)job.stop=true;return}
  if(e.data==='sizes')return e.waitUntil((async()=>{
   const c=await caches.open(CACHE),saved=new Set((await c.keys()).map(r=>pathOf(r.url)))
-  port?.postMessage({stats:[essential,standard,FILES,portraits47].map(a=>[bytes(a),bytes(a.filter(f=>!saved.has(f)))])})
+  port?.postMessage({stats:[essential,standard,FILES,portraits47,large48].map(a=>[bytes(a),bytes(a.filter(f=>!saved.has(f)))])})
  })())
  if(e.data==='purge46'){
   if(job){port?.postMessage({busy:true});return}
@@ -77,10 +88,10 @@ self.addEventListener('message',e=>{
   })().catch(()=>port?.postMessage({error:true})).finally(()=>job=null))
   return
  }
- if(!['full','base','portraits'].includes(e.data))return
+ if(!['full','base','portraits','large'].includes(e.data))return
  if(job){port?.postMessage({busy:true});return}
  job={port}
- e.waitUntil(fill(e.data==='base'?standard:e.data==='portraits'?portraits47:FILES,job).catch(()=>port?.postMessage({error:true})).finally(()=>job=null))
+ e.waitUntil(fill(e.data==='large'?large48:e.data==='base'?standard:e.data==='portraits'?portraits47:FILES,job).catch(()=>port?.postMessage({error:true})).finally(()=>job=null))
 })
 self.addEventListener('fetch',e=>{
  const r=e.request
@@ -94,7 +105,13 @@ self.addEventListener('fetch',e=>{
   try{await put(c,f);res=await c.match(key);if(res)return res}catch{}
   if(f.endsWith('.webp')){
    const other=f.startsWith('img/')?f.replace(/^img\//,'thumb/'):f.replace(/^thumb\//,'img/')
-   return (await c.match(locate(other)))||await c.match(locate('icon.svg'))||Response.error()
+   const preview=await c.match(locate(other))
+   const fallback=preview||await c.match(locate('icon.svg'))
+   if(!fallback)return Response.error()
+   const headers=new Headers(fallback.headers)
+   headers.set('X-Atlas-Image',preview?'preview':'absent')
+   headers.set('Cache-Control','no-store')
+   return new Response(fallback.body,{headers,status:200})
   }
   return fetch(r)
  })())

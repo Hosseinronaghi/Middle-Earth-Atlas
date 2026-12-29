@@ -1,6 +1,7 @@
 'use strict'
 const twins46={221:'شاه نومه‌نور',812:'شاه گوندور',240:'شاه دورف‌ها',847:'کارگزار گوندور',757:'همسر گورلیم',878:'دختر تار منلدور'}
 const also46={
+ 1021:'برون‌وین|برونوین|بران‌وین',1022:'تیو',1025:'براهیر کارگزار|باراهیر کارگزار|Barahir of Gondor Steward',1026:'استرید|استرید جنوبی|استریدِ جنوب',1027:'میردانیا|میردانیاى ارگیون|میردانیا آهنگر',1028:'والاندیل سریال|والاندیل نگهبان دریا|Valandil of Numenor',
  0:'بانو گالادریل|بانوی لورین|Artanis|Nerwen|آرتانیس|نرون',1:'الراند|ال‌روند|Elrond Half-elven',2:'گندالف خاکستری|گندالف سفید|گاندالف|میت‌راندیر|اولورین|Gandalf the Grey|Gandalf the White|Mithrandir|Olórin',
  3:'آناتار|اناتار|هالبرند|سایه|سرور تاریکی|Annatar|Halbrand|Mairon|Dark Lord|مایرون',4:'ایسیلدور|ایزیلدور',6:'گیل گالاد|ارینیون|Ereinion',9:'بیلبو|بیلبو بگینز|Bilbo',10:'فرودو|فرودو بگینز|Frodo|Frodo Underhill',12:'سارومان سفید|Saruman the White|Curunír',13:'اسمیگل|اسمیگول|اسمیگُل|سمیگل|Smeagol|Gollum',16:'تورین سپربلوط|تورین دوم|Thorin II',
  21:'آراگورن دوم|آراگُرن|آراگورن ۲|Aragorn II|آراگورن پسر آراتورن|استرایدر|استل|ال‌سار|تله‌کونتار|Telcontar|Estel|Strider|Elessar|Thorongil|King Elessar|آراگورن',22:'آرون|آروِن|Evenstar',24:'سم|سام|سم وایز|سام وایز|سم‌وایز گمجی|Sam|Samwise|Sam Gamgee',25:'مری|Merry|Meriadoc',26:'پیپین|Pippin|Peregrin',43:'تام بامبادیل|یار وین|Iarwain Ben-adar',112:'ملکور|مورگوت|Melkor|Morgoth',903:'الماس|دیاموند|Diamond of Long Cleeve'
@@ -64,8 +65,8 @@ function enrich46(i,life,roles,tabs){
   const jump=document.createElement('button');jump.className='link';jump.textContent='منابع کتابی همین شخصیت ←'
   jump.onclick=()=>tabs.lastElementChild.click();roles.append(jump)
  }
- const eps=shows46.flatMap((s,j)=>s[3].includes(i)?[j+1]:[])
- if(eps.length)roles.insertAdjacentHTML('beforeend','<h3>قسمت‌های مرتبط از فصل سوم</h3>'+eps.map(episode46).join(''))
+ const eps=episodes47.filter(e=>e.s===2&&e.ids.includes(i))
+ if(eps.length)roles.insertAdjacentHTML('beforeend','<h3>قسمت‌های مرتبط از فصل سوم</h3>'+eps.map(episode47).join(''))
  const select=()=>{
   if(!tabs.isConnected)return
   const sections=[...main.querySelectorAll('.part45')]
