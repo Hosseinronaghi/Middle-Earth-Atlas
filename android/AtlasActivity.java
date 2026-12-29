@@ -137,7 +137,7 @@ public final class AtlasActivity extends Activity {
                 try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
                     out.write(backup.getBytes("UTF-8"));
                 }
-                backup=null;notice("پشتیبان ذخیره شد");
+                backup=null;reader.evaluateJavascript("backupDone45()",null);notice("پشتیبان ذخیره شد");
             }else if(code==42){
                 try(InputStream in=getContentResolver().openInputStream(uri)){
                     ByteArrayOutputStream buf=new ByteArrayOutputStream();
@@ -146,7 +146,7 @@ public final class AtlasActivity extends Activity {
                         if(buf.size()+n>16000000)throw new IOException();
                         buf.write(block,0,n);
                     }
-                    reader.evaluateJavascript("restoreAtlas("+org.json.JSONObject.quote(buf.toString("UTF-8"))+")", null);
+                    reader.evaluateJavascript("askRestore45("+org.json.JSONObject.quote(buf.toString("UTF-8"))+")", null);
                 }
             }
         }catch(Exception e){notice("خواندن یا ذخیرهٔ فایل انجام نشد");}
