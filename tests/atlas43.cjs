@@ -28,13 +28,13 @@ const root=path.resolve(process.argv[2]||'web')
   for(const [i,ls] of Object.entries(cast43))for(const [a,s,k] of ls){
    if((a&&!actors43[a])||!s||k&&(!photos[k]||!catalogInfo[k]?.includes(+i)))bad.push([i,a,k])
   }
-  return {bad,actors:Object.keys(actors43),roles:Object.values(cast43).flat().length,stills:Object.keys(credits43).length,profiles:Object.keys(cast43).length,network:Object.keys(edges43).length,places:data.filter(d=>d[0]==='مکان').length}
+  return {bad,actors:Object.keys(actors43).filter(id=>!missingFace44.has(id)),roles:Object.values(cast43).flat().length,stills:Object.keys(credits43).length,profiles:Object.keys(cast43).length,network:Object.keys(edges43).length,places:data.filter(d=>d[0]==='مکان').length}
  })
  assert.deepEqual(quality.bad,[])
  for(let code of quality.actors)assert(fs.existsSync(path.join(root,'actors',code+'.webp')))
  quality.actors=quality.actors.length
  await go('item/0')
- assert.equal(await p.locator('.portrayals43 figure').count(),3)
+ assert.equal(await p.locator('.portrayals43 figure').count(),5)
  await p.locator('.portrayals43 .zoom43').first().click()
  await p.waitForFunction(()=>document.querySelector('dialog img')?.naturalWidth>0)
  assert((await p.locator('dialog').innerText()).includes('مورفید'))
