@@ -165,7 +165,7 @@ function imageState48(a,k){
  query();img?.addEventListener('load',query,{once:true})
  const controller=new AbortController(),clean=()=>controller.abort()
  box.addEventListener('close',clean,{once:true})
- window.addEventListener('online',()=>{if(!hint.isConnected)return;query();if(!retry.hidden)refresh()},{signal:controller.signal})
+ window.addEventListener('online',()=>{if(!hint.isConnected)return;query();if(!retry.hidden||a.hidden||!img?.naturalWidth)refresh()},{signal:controller.signal})
  window.addEventListener('offline',query,{signal:controller.signal})
  if(img)img.addEventListener('error',()=>{if(hint.isConnected)hint.textContent='تصویر بارگیری نشد. دسترسی به اینترنت را بررسی کنید.'},{once:true})
  a.onclick=async e=>{
@@ -188,7 +188,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۱۰ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۱۱ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]

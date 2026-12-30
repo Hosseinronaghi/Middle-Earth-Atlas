@@ -32,7 +32,7 @@ function home(){
  main.innerHTML='<section class="hero">'+img('48r','نومه‌نور',true)+'<h1>اطلس سرزمین میانه</h1><p>از بیداری الف‌ها تا پایان سفر حلقه</p><form id="start" style="width:min(430px,100%)">'+searchbar+'</form></section><div class="journeys"><a href="#atlas/0,0,0">'+img('51l')+'<span><small>مسیر اول · از شایر تا کوه هلاکت</small><strong>سفر فرودو و سم</strong></span>'+ico('next')+'</a><a href="#atlas/0,1,0">'+img('52h')+'<span><small>مسیر دوم · از شایر تا اره‌بور</small><strong>بیلبو و دورف‌ها</strong></span>'+ico('next')+'</a><a href="#atlas/6,-1">'+ico('atlas',34)+'<span><small>'+num(charts.length)+' نقشه و '+num(trips.length)+' مسیر</small><strong>همهٔ سرزمین‌ها</strong></span>'+ico('next')+'</a></div><div class="line"><h2>کاوش در اطلس</h2></div><div class="grid paths">'+['people','actors','network','compare','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(k=>'<a class="tile" href="#'+k+'"><span>'+ico(k,29)+'</span><div><h3>'+sections[k][0]+'</h3><small>'+sections[k][1]+'</small></div><b>'+ico('next',16)+'</b></a>').join('')+'</div><div class="line"><h2>یک شخصیت، چند چهره</h2><a href="#people/shared" class="link">همهٔ مشترک‌ها ←</a></div><div class="grid">'+[0,1,3].map(i=>'<a class="sample" href="'+anchor(i)+'">'+img(i+'r')+'<span><b>'+data[i][1]+'</b><small dir="ltr">'+data[i][2]+'</small></span>'+img(i+'l')+'</a>').join('')+'</div><div id="instant"></div>'
  document.querySelector('.journeys').insertAdjacentHTML('afterend','<a class="faceIntro" href="#archive/portraits"><div><small>نگارخانهٔ اطلس</small><strong>چهره‌های اطلس</strong><span>' + num(atlasKeys.length) + ' پرترهٔ ساخته‌شده با هوش مصنوعی ←</span></div><div class="medallions">'+[209,134,233].map(i=>img(portraitKey(i))).join('')+'</div></a>')
  document.querySelector('.faceIntro').insertAdjacentHTML('beforebegin','<a class="views42" href="#archive/views">'+img('land'+land42[1])+'<div><small>مناظر اطلس</small><strong>چشم‌اندازهای سرزمین میانه</strong><span>' + num(keys.filter(isView).length) + ' تصویرسازی با هوش مصنوعی ←</span></div></a>')
- document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۱۰</small><strong>چهره‌ها و نقش‌ها</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
+ document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۱۱</small><strong>چهره‌ها و نقش‌ها</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
  home44();resumeBox();$('start').onsubmit=e=>{e.preventDefault();location.hash='search/'+encodeURIComponent($('q').value)}
  let suggest=$('instant');$('start').after(suggest)
  $('q').oninput=()=>{let q=clean($('q').value);suggest.replaceChildren();if(!q)return
@@ -55,6 +55,12 @@ const matches=q=>{
   const a=clean(data[i][1]),b=clean(data[i][2])
   const rank=(a===q||b===q)?0:alt.includes(q)?1:(a.startsWith(q)||b.startsWith(q))?2:alt.some(n=>n.startsWith(q))?3:(a.includes(q)||b.includes(q))?4:5
   groups[rank].push(i)
+ }
+ const norm=s=>s.trim().toLowerCase().replace(/[ي]/g,'ی').replace(/ك/g,'ک').replace(/[‌ ]/g,'')
+ const raw=$('q')?.value||''
+ if(raw&&clean(raw)===q){
+  const exact=i=>data[i].slice(1,3).some(x=>norm(x)===norm(raw))
+  groups[0].sort((a,b)=>Number(exact(b))-Number(exact(a)))
  }
  return groups.flat()
 }
@@ -98,12 +104,14 @@ function results(q,pg,work){
   if(pg==='search'&&q&&(clean(n)===q||clean(en)===q||names46[i]?.includes(q)))leading410++
   out.push(()=>card(i))
  }
- if(pg==='stories'||pg==='search'&&q)stories.forEach((s,i)=>{if(clean(s.slice(0,4).join(' ')).includes(q)&&(!group||(i===6?group==='شکار گالوم':s[0].startsWith(group))))out.push(story(i))})
+ if(pg==='stories'||pg==='search'&&q)stories.forEach((s,i)=>{if((clean(s.slice(0,4).join(' ')).includes(q)||pg==='stories'&&workMatch411(films411[storyFilm411[i]],q))&&(!group||(i===6?group==='شکار گالوم':s[0].startsWith(group))))out.push(story(i))})
  if(pg==='quotes'||pg==='search'&&q)quotes.forEach((r,j)=>{if(clean([r[2],r[3],data[r[1]]?.[1]||'فینرود',titleOf(r[0])].join(' ')).includes(q)&&(!group||titleOf(r[0]).startsWith(group)))out.push(quote(j))})
+ if(q&&['stories','search'].includes(pg)&&protect()&&episodeCode410(q))return [a411('cinema/ep'+episodeCode410(q),'حلقه‌های قدرت · جزئیات قسمت برای جلوگیری از افشای داستان پنهان شده است.')]
+ if(pg==='search'&&q&&!episodeCode410(q))out.splice(leading410,0,...suggest411(q))
  const eps=episodeResults47(q,pg)
  if(!eps.length)return out
  if(episodeCode410(q))return eps
- if(pg==='stories')return [...eps,...out]
+ if(pg==='stories')return [...out,...eps]
  const count=eps.length
  const panel='<details class="sheet group410"><summary>قسمت‌های مرتبط · '+num(count)+'</summary>'+eps.join('')+'</details>'
  const first=Math.max(1,leading410)
@@ -114,10 +122,10 @@ function show(){
  if(page==='people')sync46()
  let list=results(clean($('q').value),page,$('work')?.value)
  $('count').textContent=num(list.length)+' نتیجه'
- $('results').innerHTML=renderRange(list,0)||'<p class="empty">نتیجه‌ای پیدا نشد. <button class="link" onclick="reset()">پاک کردن فیلترها</button></p>'
+ $('results').innerHTML=(page==='stories'?list.join(''):renderRange(list,0))||'<p class="empty">نتیجه‌ای پیدا نشد. <button class="link" onclick="reset()">پاک کردن فیلترها</button></p>'
  afterResults47(list);if(page==='search')actorResults45();if(page==='archive')galleryState45();decorate();$('loadMore')?.remove()
  let n=24
- if(list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
+ if(page!=='stories'&&list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
 }
 function reset(){clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
 function filters(){
@@ -167,4 +175,4 @@ function draw45(){
  if(!protect()&&page==='stories'&&sub&&$('s'+sub)){$('s'+sub).open=true;$('s'+sub).scrollIntoView()}
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(el)actions[el.dataset.action]?.(el)})
-reindex();buildIndexes();boot();init45();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()
+reindex();buildIndexes();boot();migrate411();init45();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()

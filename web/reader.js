@@ -17,7 +17,7 @@ function resumeBox(){
  $('forget').onclick=()=>{forget43();route()}
 }
 function archivePrefs(){
- return JSON.stringify({format:'atlas-4',reading:readPref('reading45',''),desk43,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
+ return JSON.stringify({format:'atlas-4',reading:readPref('reading45',''),desk43,shelf411,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
 }
 function restoreAtlas(s,checkOnly=false){
  try{
@@ -26,8 +26,9 @@ function restoreAtlas(s,checkOnly=false){
  const extra=x.desk43===undefined?{...desk43,history:[...new Set([...x.recent,...desk43.history])].slice(0,300)}:x.desk43
  if(!valid43(extra))throw Error()
  if(x.reading!==undefined&&x.reading!==''&&(typeof x.reading!=='string'||!validRead45(x.reading)))throw Error()
+ if(x.shelf411!==undefined&&!validShelf411(x.shelf411))throw Error()
  if(checkOnly)return true
- const writes={'atlas.desk43':JSON.stringify(extra),'atlas.reading45':JSON.stringify(x.reading||''),atlasTheme:x.theme}
+ const writes={'atlas.shelf411':JSON.stringify(x.shelf411||{}),'atlas.desk43':JSON.stringify(extra),'atlas.reading45':JSON.stringify(x.reading||''),atlasTheme:x.theme}
  for(const k of ['saved','watched','recent','size','protect','auto'])writes['atlas.'+k]=JSON.stringify(x[k])
  const before=Object.keys(writes).map(k=>[k,localStorage.getItem(k)])
  let count=0

@@ -81,7 +81,7 @@ function finish46(){
  if(page==='time'&&$('chron'))$('chron').setAttribute('aria-label','رویدادها به ترتیب زمان')
  if($('count'))$('count').setAttribute('role','status')
  if(page==='stories'&&!protect()){
-  main.querySelector('h1')?.insertAdjacentHTML('afterend',seasons47())
+  $('results')?.insertAdjacentHTML('afterend',seasons47())
  }
  if(page==='network'&&$('groups43')){
   const sync=()=>{

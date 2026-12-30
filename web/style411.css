@@ -1,0 +1,64 @@
+.primary45{grid-template-columns:repeat(4,minmax(0,1fr))}
+.find411,.grid411,.facts411,.names411{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:16px 0 24px}
+.find411{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:0}
+.find411>*{min-width:0;width:100%;text-overflow:ellipsis;background:var(--paper);border:1px solid var(--line);border-radius:13px;height:3.2em;padding:5px 10px}
+.find411 input{grid-column:1/-1}
+.grid411>*{min-width:0}
+.card411,.banner411,.poster411,.names411>div,.facts411>div{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--tile)}
+.card411{display:flex;flex-direction:column;transition:border-color .15s}
+.card411:hover,.card411:focus,.steps411 a:hover{border-color:var(--accent);color:var(--accent)}
+.card411>img{width:100%;aspect-ratio:1.7;object-fit:cover;background:var(--soft)}
+.card411.film411>img{object-fit:contain;aspect-ratio:3/4;background:#16221e}
+.card411>div{display:flex;flex-direction:column;padding:13px;flex:1;line-height:1.65;gap:5px}
+.card411 h3,.poster411 h1{margin:0;line-height:1.6}
+.card411 span,.facts411 dt{color:var(--mid);font-size:.91em}
+.card411 small{color:var(--accent)}
+.card411 small:last-child{margin-top:auto;padding-top:4px}
+.banner411{position:relative;margin-block:15px;isolation:isolate;color:white;background:#073d33}
+.banner411 img,.banner411:before{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-2}
+.banner411:before{content:'';background:linear-gradient(10deg,#04241ff5,#07271c55);z-index:-1}
+.banner411>div{padding:clamp(84px,16vw,165px) 18px 16px}
+.banner411 h1,.banner411 small{color:white;margin:0}
+.steps411{padding-right:1.5em;margin:0}
+.steps411 li{padding:12px 4px;border-bottom:1px solid var(--line)}
+.steps411 span{display:block;font-size:.92em}
+.steps411 li::marker{color:var(--gold);font-weight:bold}
+.poster411{margin-block:12px;display:grid;grid-template-columns:minmax(95px,31%) 1fr;align-items:center;gap:16px;padding-left:12px}
+.poster411 img{width:100%;background:var(--soft);object-fit:contain;max-height:335px}
+.poster411 h1{font-size:clamp(18px,4vw,32px)}
+.poster411 bdi{font-size:.86em;display:block;line-height:1.6}
+.poster411 p{margin-block:6px}
+.still411{width:100%;border-radius:16px;margin-top:15px}
+.facts411,.names411{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.names411>div,.facts411>div{padding:12px}
+.facts411 dd{margin:0;line-height:1.65}
+.block411{margin-block:18px}
+.watching411{margin-block:12px 18px}
+.watching411 button[aria-pressed=true],#pin411[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.maplinks411{margin-bottom:10px}
+#main[data-page=stories] .story{scroll-margin-top:95px}
+#main[data-page=stories] .watched{margin:5px}
+#main[data-page=cinema] .sheet summary{cursor:pointer}
+@media(max-width:700px){
+ .primary45,.grid411,.find411{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .primary45 a{flex-direction:row;gap:7px;padding:13px 4px}
+ .primary45 svg{width:20px;flex-shrink:0}
+ .find411 select:last-child:nth-child(even){grid-column:1/-1}
+ .card411>div{padding:10px}
+ .card411 h3{font-size:1em}
+ .poster411{gap:10px;padding:7px;font-size:.92em}
+ .poster411 img{border-radius:12px}
+ .facts411{grid-template-columns:1fr}
+ .facts411>div{display:grid;grid-template-columns:30% 1fr;gap:8px}
+ .names411>div{padding:8px}
+ .names411 .chip{display:flex;margin-bottom:5px}
+ .season411.sheet{padding:10px}
+ .find411>*{font-size:.88em}
+}
+@media(max-width:360px){.primary45 a{gap:4px}.primary45 svg{width:17px}.card411>div{padding:8px}}
+#main:is([data-page="journeys"],[data-page="cinema"]) :is(.flow,.block411,.center,.line,.chip,.pill,.link,.sheet,.banner411,.poster411,.grid411,.card411,.names411>div){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#main[data-page="journeys"] .flow a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;max-width:100%;min-width:0;text-align:center;white-space:normal}
+#main[data-page="journeys"] .line{flex-wrap:wrap}
+#main .steps411 details{margin-top:8px;font-size:.93em}
+#main .steps411 summary{cursor:pointer;color:var(--accent)}
+.seasonArt411{max-height:260px;max-width:100%;display:block;border-radius:12px;margin:14px auto}

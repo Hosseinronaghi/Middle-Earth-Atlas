@@ -21,15 +21,36 @@ afterPage.push(()=>{
 })
 function decorate(){
  if(page!=='stories'||!$('sequence'))return
- const q=$('sequence').selectedIndex,items=[...document.querySelectorAll('#results .story')]
- if(q===1)items.sort((a,b)=>[7,8,9,3,4,5,0,1,2,6].indexOf(+a.id.slice(1))-[7,8,9,3,4,5,0,1,2,6].indexOf(+b.id.slice(1)))
- $('progress').textContent=num(watched.size)+' اثر دیده شده'
- for(const d of items){
-  const i=+d.id.slice(1)
-  if(q===2&&watched.has(i)){d.remove();continue}
-  $('results').append(d)
-  const b=document.createElement('button');b.className='pill watched';b.textContent=watched.has(i)?'دیده‌ام ✓':'علامت‌گذاری به‌عنوان دیده‌شده'
-  b.onclick=()=>{watched.has(i)?watched.delete(i):watched.add(i);savePref('watched',[...watched]);show()}
-  d.querySelector('.pad').prepend(b)
+ const order=$('sequence').selectedIndex,root=$('results')
+ const items=[...root.querySelectorAll('.story')].filter(d=>{
+  if(order===2&&watched.has(+d.id.slice(1))){d.remove();return false}
+  return true
+ })
+ const byYear=[7,8,9,3,4,5,0,1,2,6]
+ if(order===1)items.sort((a,b)=>byYear.indexOf(+a.id.slice(1))-byYear.indexOf(+b.id.slice(1)))
+ $('progress').textContent=num(watched.size)+' از ۹ اثر دیده شده'
+ const eps=[...root.querySelectorAll('.ep46')]
+ for(const [j,d] of items.entries()){
+  const id=+d.id.slice(1),m=storyFilm411[id],key=id<3?'season-'+id:filmId411(m)
+  root.append(d)
+  const pad=d.querySelector('.pad')
+  pad.querySelector('a[href^="#stories/"]')?.remove()
+  const status=status411(id)
+  const b=document.createElement('button');b.className='pill watched'
+  b.textContent=id===6?'می‌خواهم ببینم'+(status?' ✓':''):status===3?'دیده‌ام ✓':id<3?'علامت‌گذاری همهٔ قسمت‌ها':'دیده‌ام'
+  b.onclick=()=>{mark411(key,(id===6?status:status===3)?null:id===6?1:3);show()}
+  pad.prepend(b);b.insertAdjacentHTML('afterend',a411('cinema/'+films411[m].key,'شناسنامهٔ سینمایی'))
+  if(protect())for(const el of pad.querySelectorAll('p,aside,.flow'))el.hidden=true
+  if(items[j+1]){
+   const n=+items[j+1].id.slice(1)
+   pad.insertAdjacentHTML('beforeend',a411('stories/'+n,'ادامه · '+titleOf(n)+' ←','link'))
+   pad.lastChild.onclick=e=>{e.preventDefault();const t=items[j+1];t.open=true;t.scrollIntoView({block:'start'})}
+  }
  }
+ for(const d of eps){
+  const n=+d.querySelector('[href^="#cinema/ep"]').hash.split('ep')[1]
+  if(order===2&&shelf411['episode-'+n]===3)d.remove();else root.append(d)
+ }
+ if(!root.childElementCount)root.innerHTML='<p class="empty">اثری با این فیلتر باقی نمانده است.</p>'
+ $('count').textContent=num(root.querySelectorAll('.story,.ep46').length)+' نتیجه'
 }

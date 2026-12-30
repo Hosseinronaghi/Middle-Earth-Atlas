@@ -1,7 +1,7 @@
 'use strict'
 // Keep a snapshot on the current browser history entry. It never goes in a shared URL.
 function memo45(link){
- if(!['item','compare','atlas','kinship','search','people','archive','places','quotes','world','stories','actors','refs','time','network','tree','saved','home'].includes(page))return
+ if(!['item','compare','atlas','kinship','search','people','archive','places','quotes','world','stories','actors','refs','time','network','tree','saved','home','journeys','cinema'].includes(page))return
  let fields={}
  for(const e of main.querySelectorAll('input[id],select[id]')){
   if(e.id==='folderName43'||e.type==='file')continue
@@ -29,7 +29,7 @@ function recover45(s){
   show()
   for(let n=24;n<s.n&&$('loadMore');n+=24)$('loadMore').click()
  }else{
-  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q'])$(k)?.dispatchEvent(new Event('input'))
+  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q','lookup411'])$(k)?.dispatchEvent(new Event('input'))
   for(let n=0;n<100&&$('more44')&&!$('more44').hidden&&$('chron').childElementCount<s.nt;n++)$('more44').click()
  }
  if(page==='network'&&s.branch){
@@ -58,7 +58,7 @@ function init45(){
 }
 const divisions45=[
  ['جست‌وجو و شناخت',['people','actors','world','places','archive']],
- ['زمان و جغرافیا',['atlas','time','stories']],
+ ['زمان و جغرافیا',['journeys','atlas','time','cinema','stories']],
  ['خانواده و روابط',['tree','kinship','network','compare']],
  ['خواندن و نگهداری',['books','refs','quotes','saved','settings','road']]
 ]
@@ -86,11 +86,11 @@ function front45(){
  const hero=main.querySelector('.hero'),tr=main.querySelector('.journeys'),resume=$('forget')?.parentElement
  const open=main.querySelector('.explore44'),today=main.querySelector('.today43'),web=main.querySelector('.web44')
  const chips=document.createElement('div');chips.className='primary45'
- chips.innerHTML=[['people','شخصیت‌ها'],['atlas','نقشه و سفرها'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k,24)+t+'</a>').join('')
+ chips.innerHTML=[['people','شخصیت‌ها'],['journeys','همهٔ مسیرها'],['cinema','سینما'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k,24)+t+'</a>').join('')
  const parts=[hero,chips]
  if(resume)parts.push(resume,resume.nextElementSibling)
  const shortcuts=document.createElement('section');shortcuts.className='exploreGroup45'
- shortcuts.innerHTML='<div class="line"><h2>کاوش در اطلس</h2><a href="#explore" class="link">همهٔ بخش‌ها ←</a></div><div>'+['tree','compare','archive','books'].map(k=>'<a href="#'+k+'">'+ico(k,22)+'<b>'+sections[k][0]+'</b></a>').join('')+'</div>'
+ shortcuts.innerHTML='<div class="line"><h2>کاوش در اطلس</h2><a href="#explore" class="link">همهٔ بخش‌ها ←</a></div><div>'+['tree','atlas','archive','books'].map(k=>'<a href="#'+k+'">'+ico(k,22)+'<b>'+sections[k][0]+'</b></a>').join('')+'</div>'
  main.replaceChildren(...[...parts,shortcuts,tr,open,today,web].filter(Boolean))
  if(open)open.querySelector('small').textContent=num(ids43.length)+' شخصیت  ·  '+num(placeIds44.length)+' مکان'
  const q=$('q'),prev=q.oninput
@@ -118,10 +118,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۰.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۱.۰</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }
