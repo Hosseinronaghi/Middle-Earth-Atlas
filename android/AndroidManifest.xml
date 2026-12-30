@@ -1,6 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.raha.middleearthatlas.v43" android:versionName="4.11.0" android:versionCode="41100">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.raha.middleearthatlas.v43" android:versionName="4.12.0" android:versionCode="41200">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
-<application android:label="اطلس سرزمین میانه ۴.۱۱" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@drawable/atlas" android:supportsRtl="true" android:allowBackup="false" android:usesCleartextTraffic="false">
+<application android:label="اطلس سرزمین میانه ۴.۱۲" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@drawable/atlas" android:supportsRtl="true" android:allowBackup="false" android:usesCleartextTraffic="false">
 <activity android:name="ir.raha.middleearthatlas.AtlasActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 </activity>
