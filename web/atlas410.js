@@ -177,6 +177,6 @@ for(const [j,ids] of [[1345,[165,1]],[1367,[200]],[1515,[693,694,695,202]],[1542
 for(const [j,ids] of [[130,[185,171]],[1536,[185,762]],[886,[9,10,0,1,2,7,24]],[815,[943]]])times44[j].present410=ids
 function eventPerson410(k,i){
  const e=times44[k]
- const note=e.related410?.includes(i)?'اشاره':e.family410?.includes(i)?'پیوند خانوادگی':e.present410?.includes(i)?'حضور':''
+ const note=e.related410?.includes(i)?'اشاره':e.family410?.includes(i)?'پیوند خانوادگی':e.present410?.includes(i)?'حضور':reason412(e,i)
  return note?'<span>'+linkId(i)+' <small>('+note+')</small></span>':linkId(i)
 }

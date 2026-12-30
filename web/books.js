@@ -38,7 +38,7 @@ function decorate(){
   const status=status411(id)
   const b=document.createElement('button');b.className='pill watched'
   b.textContent=id===6?'می‌خواهم ببینم'+(status?' ✓':''):status===3?'دیده‌ام ✓':id<3?'علامت‌گذاری همهٔ قسمت‌ها':'دیده‌ام'
-  b.onclick=()=>{mark411(key,(id===6?status:status===3)?null:id===6?1:3);show()}
+  b.onclick=()=>{mark412(key,(id===6?status:status===3)?null:id===6?1:3,show)}
   pad.prepend(b);b.insertAdjacentHTML('afterend',a411('cinema/'+films411[m].key,'شناسنامهٔ سینمایی'))
   if(protect())for(const el of pad.querySelectorAll('p,aside,.flow'))el.hidden=true
   if(items[j+1]){
@@ -52,5 +52,5 @@ function decorate(){
   if(order===2&&shelf411['episode-'+n]===3)d.remove();else root.append(d)
  }
  if(!root.childElementCount)root.innerHTML='<p class="empty">اثری با این فیلتر باقی نمانده است.</p>'
- $('count').textContent=num(root.querySelectorAll('.story,.ep46').length)+' نتیجه'
+ $('count').textContent=num(root.querySelectorAll('.story,.ep46,:scope > a[href^="#cinema/ep"]').length)+' نتیجه'
 }

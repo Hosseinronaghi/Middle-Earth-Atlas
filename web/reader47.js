@@ -94,6 +94,7 @@ function profile47(i,roles,src,tabs){
  const cast=roles43(i),gallery=document.createElement('details')
  gallery.className='sheet gallery47'
  const groups=[['تصویرسازی',frame43(i,'face'+i,artNotice('face'+i))],...['فیلم‌ها','سریال'].map((t,g)=>[t,cast.filter(r=>(+r[1][0]>=6)===!!g&&r[2]&&!r[2].startsWith('card49_')).map(r=>frame43(i,r[2],roleLabel43(r))).join('')]),['کارت‌ها',cast.filter(r=>r[2]?.startsWith('card49_')).map(r=>frame43(i,r[2],roleLabel43(r))).join('')],['بازیگران',[...new Set(cast.map(r=>r[0]).filter(Boolean))].map(id=>'<figure>'+face43(id)+'<figcaption>'+actorLink43(id)+(actorPhoto49(id)?'<small>'+actorPhoto49(id)+'</small>':'')+'</figcaption></figure>').join('')]]
+ if(roleArt412[i])groups.splice(1,0,['جنگ روهیریم',imageOfRole412(7,i)+personLink412(films411[7].cast[i])+' · '+a411('cinema/rohirrim','جنگ روهیریم · ۲۰۲۴','link')])
  gallery.innerHTML='<summary>گالری '+esc(data[i][1])+'</summary><div class="flow"></div><div class="frames43"></div>'
  const bar=gallery.children[1],dest=gallery.lastChild
  for(const [label,html]of groups){

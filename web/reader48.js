@@ -23,7 +23,7 @@ function reading48(i,roles,src,tabs,gallery){
   }
  }
  const quick=document.createElement('button')
- quick.className='chip open48';quick.textContent='گالری · '+num(1+count)+' تصویر'
+ quick.className='chip open48';quick.textContent='گالری · '+num(1+count+(roleArt412[i]?1:0))+' تصویر'
  quick.onclick=()=>{
   tabs.children[2].click();gallery.open=true
   if(count&&!gallery.lastElementChild.childElementCount)gallery.querySelector('.flow button:nth-child(2)')?.click()
@@ -188,7 +188,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۱۱ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>تازه در اطلس</h2><a href="#road" class="link">نسخهٔ ۴.۱۲ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]

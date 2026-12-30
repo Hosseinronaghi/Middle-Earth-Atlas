@@ -1,0 +1,30 @@
+.filters412{min-width:0;grid-column:2/-1}.filters412 summary{background:var(--soft);color:var(--accent);border-radius:12px;padding:8px 11px;cursor:pointer}.filters412>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:9px;margin-top:9px}.filters412 select{width:100%;min-width:0;padding:8px 5px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}.find411{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}.filters412[open]{grid-column:1/-1}.filters412[open]>div{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+#notice412{position:fixed;z-index:1100;bottom:calc(86px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;background:var(--ink);color:var(--paper);border-radius:14px;box-shadow:0 3px 20px #0003;padding:11px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw}
+#notice412 .chip{color:var(--accent);background:var(--paper)}
+.life412 li{margin-block:10px;border-bottom:1px solid var(--line);padding:8px}.life412 small{font-weight:bold;color:var(--accent)}.life412 ol{padding-right:20px}
+.current412{display:grid;gap:6px;align-items:center;grid-template-columns:minmax(0,1fr) auto;padding:10px 0}.current412 .focus{min-width:0;background:var(--soft);padding:9px 12px;border-radius:14px;margin:0}.current412 .focus small{display:block;color:var(--accent)}.current412 p,.current412 .steps{margin:2px 0}.current412 .steps a{padding:8px 12px}
+.gallery412{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery412 figure{margin:0;padding:8px;background:var(--paper);border-radius:12px;border:1px solid var(--line)}.gallery412 img{width:100%;border-radius:8px;object-fit:contain}.gallery412 figcaption{font-size:.93em}.gallery412 figure:only-child{grid-column:1/-1}.gallery412 img{max-height:340px}.gallery412 a{display:block;color:var(--accent)}
+#main .steps411 img{width:80px;aspect-ratio:1.5;object-fit:cover;border-radius:10px;float:left;margin-right:8px}
+#main .steps411 li{clear:both}
+#main .steps411 details .flow a{white-space:normal}
+#main .steps411 .flow p{width:100%;margin:3px 0}.steps411 .flow{align-items:center}.steps411 .link{line-height:1.85}
+#main .block411 .flow a{white-space:normal;max-width:100%;min-width:0}
+#main[data-page=cinema] .poster411 bdi{direction:ltr;text-align:right}
+#main[data-page=cinema] .poster411{grid-template-columns:minmax(94px,32%) minmax(0,1fr)}
+#main .era412{border-inline-start:4px solid var(--era412);padding-inline-start:9px}
+#main[data-page=cinema] .line,#main[data-page=journeys] .line{flex-wrap:wrap}
+@media(max-width:740px){.current412{grid-template-columns:1fr;gap:3px}.current412 .steps{display:flex;justify-content:space-between;align-items:center}.current412 .focus{font-size:.93em}.find411{grid-template-columns:repeat(2,minmax(0,1fr))}.filters412 summary{font-size:var(--ui)}.filters412[open]>div{grid-template-columns:1fr}.find411>select:first-of-type{grid-column:auto}.gallery412 figure{padding:5px}.gallery412{gap:7px}#main .steps411 img{width:68px}.current412 .steps a{padding:7px 10px}}
+
+#main .find411>.filters412{height:auto;border:0;background:none;padding:0;margin:0;align-self:stretch;min-width:0}
+#main .filters412 summary{font-size:.9em;line-height:1.6;text-align:center;padding:10px 4px;min-height:3.2em;overflow-wrap:anywhere;border:1px solid var(--line)}
+#main .filters412>div{padding-block:5px 11px}
+#main .filters412 select{min-height:46px;max-width:100%;text-overflow:ellipsis;grid-column:auto;color:var(--ink)}
+#main .names411>div>:is(a[target],a[rel]){display:block;font-size:.85em;margin-top:7px}
+#main .current412{grid-column:1/-1}
+#main .current412 .steps{margin:0}
+#main .current412 .focus p{margin:3px 0}
+#main .names411 .gallery412 figure{padding:2px;border:0}
+#main .names411 .gallery412{margin-block:10px}
+#main .gallery47 .gallery412{grid-column:1/-1}
+#main .gallery412 img{max-width:100%;height:auto}
+@media(max-width:740px){#main .find411>.filters412:not([open]){grid-column:2}#main .filters412 summary{font-size:.82em}#main .current412{padding-top:2px;gap:6px}#main .current412 .focus{padding:7px 10px}#main .current412 .steps{font-size:.9em}}
