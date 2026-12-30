@@ -1,0 +1,106 @@
+name: Publish Atlas to GitHub Pages
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+  # Also reconcile releases created by GITHUB_TOKEN, which do not trigger release workflows.
+  schedule:
+    - cron: '17 */3 * * *'
+concurrency:
+  group: atlas-pages-release
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SITE: https://hosseinronaghi.github.io/Middle-Earth-Atlas/
+    steps:
+      - name: Publish only the web directory from the latest stable release
+        shell: python
+        run: |
+          import json, os, re, subprocess, time
+          from urllib.parse import quote
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          site = os.environ["SITE"]
+          def api(path, payload=None, method="POST"):
+              cmd = ["gh", "api", "repos/" + repo + "/" + path]
+              if payload is not None:
+                  cmd.extend(["--method", method, "--input", "-"])
+              p = subprocess.run(cmd, input=json.dumps(payload), text=True, stdout=subprocess.PIPE, check=True)
+              return json.loads(p.stdout or "null")
+
+          def public(path):
+              p = subprocess.run(["curl", "-fsSL", "--max-time", "15", site + path], stdout=subprocess.PIPE)
+              return p.stdout if p.returncode == 0 else None
+
+          def latest():
+              release = api("releases/latest")
+              assert not release["draft"] and not release["prerelease"]
+              return release["tag_name"]
+
+          tag = latest()
+          assert re.fullmatch(r"v?[0-9]+(?:[.][0-9]+){1,3}", tag), tag
+          head = api("git/ref/heads/gh-pages")["object"]["sha"]
+          name = "atlas-release.json"
+          live = public(name + "?head=" + head)
+          if os.environ["GITHUB_EVENT_NAME"] == "schedule" and live:
+              try:
+                  if json.loads(live)["tag"] == tag:
+                      print(tag, "already live")
+                      raise SystemExit(0)
+              except (ValueError, KeyError, TypeError):
+                  pass
+
+          source = api("commits/" + quote(tag, safe=""))
+          sha = source["sha"]
+          def entries(tree):
+              result = api("git/trees/" + tree)
+              assert not result.get("truncated")
+              return {e["path"]:e for e in result["tree"]}
+          web = entries(source["commit"]["tree"]["sha"])["web"]
+          assert web["type"] == "tree"
+          files = entries(web["sha"])
+          for path in ["index.html", "manifest.webmanifest", "sw.js", "assets.js"]:
+              assert files[path]["type"] == "blob" and files[path]["size"] > 0
+          assert not {".github", "CNAME", name}.intersection(files)
+          marker = json.dumps({"tag":tag, "commit":sha, "web":web["sha"]}, sort_keys=True) + "\n"
+          def file(path, text):
+              return dict(path=path, mode="100644", type="blob", content=text)
+          tree = api("git/trees", {"base_tree":web["sha"], "tree":[file(".nojekyll",""),file(name,marker)]})["sha"]
+          old = api("git/commits/" + head)
+          if old["tree"]["sha"] != tree:
+              if latest() != tag:
+                  raise SystemExit("Latest release changed while staging. Retry publication.")
+              commit = api("git/commits", {"tree":tree, "parents":[head], "message":"Publish Atlas " + tag + " from " + sha})
+              api("git/refs/heads/gh-pages", {"sha":commit["sha"],"force":False}, "PATCH")
+              head = commit["sha"]
+          elif live == marker.encode():
+              print(tag, "already deployed", site)
+              raise SystemExit(0)
+          print("Requesting Pages build", tag, head, flush=True)
+          # Push events created with GITHUB_TOKEN do not trigger a branch build.
+          api("pages/builds", {})
+          for n in range(40):
+              time.sleep(12)
+              if public(name + "?build=" + head + "-" + str(n)) != marker.encode():
+                  continue
+              import hashlib
+              for path in ["index.html", "manifest.webmanifest", "sw.js", "assets.js"]:
+                  body = public(("" if path == "index.html" else path) + "?build=" + head)
+                  assert body and hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest() == files[path]["sha"], path
+              print("Verified", tag, site)
+              break
+          else:
+              raise SystemExit("Published version not visible within eight minutes")
