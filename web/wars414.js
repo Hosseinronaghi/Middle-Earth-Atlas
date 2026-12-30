@@ -41,8 +41,8 @@ const wars414=[
 wars414.sort((a,b)=>a[1]-b[1])
 const battles414=data.flatMap((x,i)=>x[0]==='نبرد'?[i]:[])
 const era414=['پیش از خورشید','دوران اول','دوران دوم','دوران سوم']
-const warFind414=s=>clean(s).replace(/[‌\sـ]/g,'').replace(/روهیروم|روهیریم|روهیریان|rohirrim/gi,'روهیریم')
-const warHit414=(w,q)=>warFind414([w[0],w[2],w[3],w[4],...w[8].map(i=>data[i][1])].join(' ')).includes(warFind414(q))
+const warFind414=s=>clean(s).replace(/اوسگیلیات/g,'اوزگیلیات').replace(/[‌\sـ]/g,'').replace(/روهیروم|روهیریم|روهیریان|rohirrim/gi,'روهیریم')
+const warHit414=(w,q)=>warFind414([w[0],w[2],w[3],w[4],...w.slice(5,8),...campaigns415[w[0]].flat(),...sides415[w[0]].flat(4),...front415[w[0]].slice(2),w[0]==='rohirrim'?'زمستان بلند زمستان طولانی Long Winter Helm Hammerhand Wulf Frealaf':'',...w[8].map(i=>data[i].slice(1,3).join(' '))].join(' ')).includes(warFind414(q))
 const warLinks414=i=>flow411(wars414.filter(w=>w[8].includes(i)).map(w=>a411('wars/'+w[0],w[2])).join(''),'در جنگ‌ها')
 function warPage414(sub){
  const w=wars414.find(r=>r[0]===sub)
@@ -51,18 +51,26 @@ function warPage414(sub){
   const [slug,a,t,y,s,c,m,o,ids,b]=w
   const helm=slug==='rohirrim'
   const refs=b.split(' ').map(k=>'<li>'+books413[k]+'</li>').join('')
-  const related=tours411.filter(r=>r.age===a&&r.places.some(i=>ids.includes(i))&&r.party.some(i=>ids.includes(i)))
-  const blocks=[['زمینهٔ درگیری',c],['جریان جنگ',m],...(helm?[['زمستان بلند','راه‌ها از نوامبر زیر برف ماندند. در دژ، گرسنگی پناهندگان را تهدید می‌کرد. هاما با گروهی برای یافتن آذوقه بیرون رفت و در برف ناپدید شد. هلم شب‌ها با جامهٔ سفید از دژ بیرون می‌رفت و به اردوگاه محاصره‌کنندگان می‌تاخت. یک بامداد پیکرش را ایستاده و یخ‌زده بر فراز خاکریز یافتند. دژ تسلیم نشد.']]:[]),['نتیجه و پیامدها',o]]
-  main.innerHTML='<div class="tr-root tr-read">'+a411('wars','همهٔ جنگ‌ها')+'<p>'+era414[a]+' · '+y+'</p><h1>'+t+'</h1><strong>'+s+'</strong>'+hidden(blocks.map(([h,p])=>'<section class="tr-part"><h2>'+h+'</h2><p>'+p+'</p></section>').join('')+(helm?'<section class="sheet"><h2>کتاب، انیمیشن و دو نبرد در یک دژ</h2><p>پیوست الف از دختر هلم نام نمی‌برد. در انیمیشن ۲۰۲۴ او را هرا می‌نامند و نقش اصلی دفاع و رویارویی نهایی با وولف را به او می‌دهند. در کتاب، فرئالاف وولف را در ادوراس می‌کشد. نبرد آیزنگارد با تئودن در همین دره، در سال ۳۰۱۹ و حدود ۲۶۰ سال بعد رخ داد.</p><div class="flow">'+a411('cinema/rohirrim','انیمیشن جنگ روهیریم')+linkId(1030)+a411('journeys/49','مسیر پناهندگان در اقتباس')+a411('wars/isengard','جنگ زمان تئودن')+'</div></section>':'')+['نبرد','شخصیت','مکان'].map((v,j)=>flow411(ids.filter(i=>data[i][0]===v).map(linkId).join(''),['نبردها و رخدادها','شخصیت‌ها','جغرافیای جنگ'][j])).join('')+flow411(times44.flatMap((e,n)=>e.a===a&&e.ids.some(i=>ids.includes(i)&&data[i][0]==='نبرد')&&!(n in merged47)?[a411('time/e'+n,e.y+' · '+e.n)]:[]).join(''),'در گاه‌شمار')+flow411(journeyLinks411(related),'سفرهای دارای شخصیت و مکان مشترک')+'<h2>مآخذ کتاب</h2><ul>'+refs+'</ul>')+'</div>'
+  const related=relatedWars415(slug,ids,a)
+  const ext=campaigns415[slug]
+  const blocks=[['زمینهٔ درگیری',c],...ext.slice(0,helm?2:1),['جریان جنگ',m],...(helm?[ext[2],['زمستان بلند','راه‌ها از نوامبر زیر برف ماندند. در دژ، گرسنگی پناهندگان را تهدید می‌کرد. هاما با گروهی برای یافتن آذوقه بیرون رفت و در برف ناپدید شد. هلم شب‌ها با جامهٔ سفید از دژ بیرون می‌رفت و به اردوگاه محاصره‌کنندگان می‌تاخت. یک بامداد پیکرش را ایستاده و یخ‌زده بر فراز خاکریز یافتند. دژ تسلیم نشد.'],ext[3]]:ext.slice(1)),['نتیجه و پیامدها',o],helm?ext[4]:front415[slug].slice(2)]
+  const toc='<details class="tr-toc"><summary>فهرست این جنگ · '+num(blocks.length)+' بخش</summary>'+blocks.map(([h],n)=>'<button type="button" data-warjump="'+n+'">'+h+'</button>').join('')+'</details>'
+  main.innerHTML='<div class="tr-root tr-read war415">'+a411('wars','همهٔ جنگ‌ها')+'<p>'+era414[a]+' · '+y+'</p><h1>'+t+'</h1><strong>'+s+'</strong>'+hidden(order415(slug)+toc+blocks.map(([h,p],n)=>'<section tabindex="-1" class="tr-part" id="warpart'+n+'"><h2>'+h+'</h2><p>'+p+'</p></section>').join('')+(helm?'<section class="sheet"><h2>کتاب، انیمیشن و دو نبرد در یک دژ</h2><p>پیوست الف از دختر هلم نام نمی‌برد. در انیمیشن ۲۰۲۴ او را هرا می‌نامند و نقش اصلی دفاع و رویارویی نهایی با وولف را به او می‌دهند. در کتاب، فرئالاف وولف را در ادوراس می‌کشد. نبرد آیزنگارد با تئودن در همین دره، در سال ۳۰۱۹ و حدود ۲۶۰ سال بعد رخ داد.</p><div class="flow">'+a411('cinema/rohirrim','انیمیشن جنگ روهیریم')+linkId(1030)+a411('journeys/49','مسیر پناهندگان در اقتباس')+a411('wars/isengard','جنگ زمان تئودن')+'</div></section>':'')+['نبرد','شخصیت','مکان'].map((v,j)=>flow411(ids.filter(i=>data[i][0]===v&&!roster415(slug).includes(i)).map(linkId).join(''),['نبردها و رخدادها','دیگر چهره‌های مرتبط با این دوره','جغرافیای جنگ'][j])).join('')+warMap415(w)+warTimes415(w)+flow411(journeyLinks411(related),'مسیرها و سفرهای مرتبط')+'<h2>مآخذ کتاب</h2><ul>'+refs+'</ul>')+'</div>'
+  main.querySelectorAll('[data-warjump]').forEach(btn=>btn.onclick=()=>{
+   btn.closest('details').open=false
+   const target=$('warpart'+btn.dataset.warjump)
+   target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
+  })
   return
  }
- main.innerHTML='<div class="tr-root"><h1>جنگ‌ها و نبردها</h1><p>هر پرونده زمینه، طرف‌ها و پیامدهای یک جنگ یا مجموعه‌ای از درگیری‌ها را نشان می‌دهد. برای یک نبرد مشخص، فهرست نبردها را ببینید.</p><div class="flow">'+a411('wars/rohirrim','جنگ روهیریم ←')+a411('wars/ring','جنگ حلقه ←')+'</div><div class="tr-bar"><input id="warQ" type="search" aria-label="جست‌وجوی جنگ" placeholder="جنگ، مکان یا شخصیت"><select id="warAge" aria-label="دوران">'+opts411([['','همهٔ دوران‌ها'],...era414.map((e,i)=>[i,e])])+'</select></div><div id="warList"></div></div>'
+ main.innerHTML='<div class="tr-root"><h1>جنگ‌ها و نبردها</h1><p>هر پرونده زمینه، طرف‌ها و پیامدهای یک جنگ یا مجموعه‌ای از درگیری‌ها را نشان می‌دهد. برای یک نبرد مشخص، فهرست نبردها را ببینید.</p><div class="flow">'+a411('wars/rohirrim','جنگ روهیریم ←')+a411('wars/ring','جنگ حلقه ←')+'<button class="chip" id="toBattles415">فهرست نبردها ↓</button>'+'</div><div class="tr-bar"><input id="warQ" type="search" aria-label="جست‌وجوی جنگ" placeholder="جنگ، مکان، فرمانده یا عبارت"><select id="warAge" aria-label="دوران">'+opts411([['','همهٔ دوران‌ها'],...era414.map((e,i)=>[i,e])])+'</select></div><div id="warList"></div></div>'
  const filter=()=>{
   let v=$('warAge').value,q=$('warQ').value
   let ws=wars414.filter(w=>(!v||w[1]===+v)&&warHit414(w,q))
   let bs=battles414.filter(i=>(!v||+v===(i===86?3:i<569||i>=960&&i<=972?1:[569,570,973,974,975].includes(i)?2:3))&&(!q||warFind414(data[i].slice(1,3).join(' ')).includes(warFind414(q))||ws.some(w=>w[8].includes(i))))
-  $('warList').innerHTML='<h2>'+num(ws.length)+' پرونده · '+num(bs.length)+' نبرد</h2><div class="tr-grid tr-wide">'+ws.map(w=>'<a class="sheet warCard" href="#wars/'+w[0]+'"><small>'+era414[w[1]]+' · '+w[3]+'</small><strong>'+w[2]+' ←</strong><span>'+w[4]+'</span></a>').join('')+'</div>'+flow411(bs.map(linkId).join(''),'فهرست نبردها')+(!ws.length&&!bs.length?'<p>نام کوتاه‌تر یا دوران دیگری را امتحان کنید.</p>':'')
+  $('warList').innerHTML='<h2>'+num(ws.length)+' پرونده · '+num(bs.length)+' نبرد</h2><div class="tr-grid tr-wide">'+ws.map(w=>'<a class="sheet warCard" href="#wars/'+w[0]+'"><small>'+era414[w[1]]+' · '+w[3]+'</small><strong>'+w[2]+' ←</strong><span>'+w[4]+'</span></a>').join('')+'</div>'+(bs.length?'<h2 id="listBattles415">فهرست نبردها</h2><div class="tr-grid tr-wide">'+bs.map(i=>'<a href="#item/'+i+'" class="sheet warCard"><strong>'+data[i][1]+' ←</strong><span>'+esc(battles[i]?.[2]||data[i][3])+'</span></a>').join('')+'</div>':'')+(!ws.length&&!bs.length?'<p>نام کوتاه‌تر یا دوران دیگری را امتحان کنید.</p>':'')
  }
+ $('toBattles415').onclick=()=>($('listBattles415')||$('warList')).scrollIntoView({block:'start'})
  $('warQ').oninput=filter;$('warAge').onchange=filter;filter()
 }
 features.wars=['جنگ‌ها و نبردها','از جنگ قدرت‌ها تا آزادسازی شایر','M3 3l5 1 13 16-1 1L4 8zM17 21l4-4M3 20l6-7M3 17l4 4M14 8l3-4 4-1-1 5-4 3',warPage414]

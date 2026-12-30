@@ -1,0 +1,52 @@
+.via415,.stats415{display:block;padding:.5rem 0;line-height:1.9;font-size:.9rem}
+.via415{font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+.more415{margin-block:1rem;line-height:2;overflow-wrap:anywhere}
+.more415 summary{font-weight:bold;cursor:pointer;padding:.65rem 0}
+.more415 li{padding-block:.65rem;border-bottom:1px solid #82968745}
+.more415 ol{padding-inline-start:1.5rem}
+
+.bio415{margin-block:1rem;padding:0;overflow-wrap:anywhere}
+.bio415>h2,.bio415 .tr-part h2{display:block;text-align:start;font-size:1.13em}
+.bio415 .tr-part,.bio415 .tr-qa,.bio415 .tr-toc,.bio415 .bar414{max-width:100%;min-width:0}
+.bio415 .tr-part p,.bio415 .tr-qa p,.war415 p{font-size:var(--read-size,17px);line-height:var(--read-gap,2.15);text-align:start}
+.bio415 button,.bio415 .tr-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.bio415 .tr-links{gap:8px}
+.bio415 .via415{margin-block-start:1.2rem}
+#full415[aria-pressed=true]{background:#09574a;color:#fff}
+#answers415 summary small{display:block}
+[id^=tr-p],.bio415{scroll-margin-top:110px}
+.fronts415{margin-block:22px}
+.fronts415>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fronts415 section{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px;padding:14px}
+.fronts415 section+section{border-top-color:var(--gold)}
+.fronts415 h3{font-size:1rem;margin:0 0 8px}
+.fronts415 a{display:grid;gap:2px;line-height:1.85;padding-block:10px;border-top:1px solid var(--line)}
+.fronts415 a:hover b,.fronts415 a:focus b{text-decoration:underline}
+.fronts415 a span,.geo415 small{font-size:.91rem;color:var(--mid)}
+.war415 .tr-part,#listBattles415,#warList{scroll-margin-block-start:100px}
+.war415 .tr-part{margin-block:22px}
+.war415 .tr-part:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#main .more415,#main .center>.sheet,#main .part45 .sheet{margin-block:16px}
+#main .more415 p{line-height:2.1}
+#main .dossier dl>div{padding-block:12px;gap:10px}
+#main .dossier dd,#main .dossier dt{min-width:0;margin:0;line-height:1.95}
+#main .dossier dd.lattice45,#main .families45 .picks,#main .tr-links,#main .block411 .flow,#main .flow.picks{gap:10px;align-items:stretch;flex-wrap:wrap}
+#main .dossier dd.lattice45{display:flex}
+#main .dossier dd .chip,#main .families45 .picks>.chip,#main .block411 .flow>.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.75;min-height:42px;padding:7px 12px;margin:0;overflow-wrap:anywhere;max-width:100%}
+#main .families45 .picks>.chip{flex:1 1 auto}
+#main .families45 .picks>.chip[hidden]{display:none}
+#main .dossier dd:not(.lattice45)>.chip{margin:3px}
+#main .matrix>.duo:first-child{gap:12px;padding:12px;align-items:start}
+#main .matrix .choose45 select{width:100%;max-width:100%;min-width:0;min-height:46px;text-overflow:ellipsis}
+#main .matrix .duo:not(:first-child)>div{padding:12px 10px}
+#main .block411{margin-block:16px}
+#main .block411 h2{margin-bottom:10px}
+#main .tr-grid{gap:14px}
+#main .tr-grid .sheet{margin:0}
+@media(max-width:600px){
+.fronts415>div{grid-template-columns:minmax(0,1fr);gap:12px}
+#main .matrix>.duo:first-child{padding:8px;gap:8px}
+#main .dossier dl>div{grid-template-columns:minmax(0,1fr);gap:6px}
+#main .matrix .duo:not(:first-child)>div{padding:10px 7px}
+#main .dossier dd.lattice45,#main .families45 .picks,#main .block411 .flow{gap:8px}
+}

@@ -1,18 +1,20 @@
 <div dir="rtl">
 
-# اطلس سرزمین میانه ۴.۱۴
+# اطلس سرزمین میانه ۴.۱۵
 
-**[باز کردن اطلس در مرورگر](https://hosseinronaghi.github.io/Middle-Earth-Atlas/)** · [جهان‌شناسی](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#cosmos) · [سرگذشت‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#stories/lives) · [جنگ‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#wars)
+**[باز کردن اطلس در مرورگر](https://hosseinronaghi.github.io/Middle-Earth-Atlas/)** · [جهان‌شناسی](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#cosmos) · [شخصیت‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#people/full) · [جنگ‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#wars)
 
-[اندروید کامل](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.14.0/Middle-Earth-Atlas-4.14-Full.apk) · [دانلود ZIP وب](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.14.0/Middle-Earth-Atlas-4.14-Web.zip) · [تغییرات و محدودیت‌ها](RELEASE-4.14.md) · [راهنمای هاست](web/README.txt)
+[اندروید کامل](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.15.0/Middle-Earth-Atlas-4.15-Full.apk) · [دانلود ZIP وب](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.15.0/Middle-Earth-Atlas-4.15-Web.zip) · [تغییرات و محدودیت‌ها](RELEASE-4.15.md) · [راهنمای هاست](web/README.txt)
 
-جهان‌شناسی، جنگ‌ها و سرگذشت‌ها از خانه و منوی اصلی در دسترس‌اند. برای رفتن به جنگ روهیریم از نشانی‌های زیر در انتهای آدرس برنامه استفاده کنید.
+از فهرست شخصیت‌ها یک نام را انتخاب کنید. سرگذشت مفصل ۵۰ شخصیت در بخش «زندگی» در همان شناسنامه خوانده می‌شود. در بخش جنگ‌ها نام هر فرد کنار نقش او به شناسنامه پیوند دارد.
 
 - `#wars/rohirrim` برای جنگ هلم و وولف
 - `#cinema/rohirrim` برای انیمیشن سال ۲۰۲۴
 - `#wars/isengard` برای جنگ زمان تئودن
 - `#cosmos` برای فهرست جهان‌شناسی
-- `#stories/lives` برای ۵۰ سرگذشت
+- `#people/full` برای فیلتر ۵۰ شناسنامهٔ مفصل
+- `#item/2/life` برای زندگی گندالف در شناسنامه‌اش
+- `#cosmos/questions` برای جست‌وجوی پرسش‌های شخصیت‌ها و جهان‌شناسی
 
 در شناسنامه‌ها تصویرسازی با هوش مصنوعی، تصویر بازیگر و قاب اقتباس از هم تفکیک شده‌اند. بعضی تصاویر گروهی یا تبلیغاتی‌اند. هر جا عکس، تاریخ، شمارهٔ قسمت یا مرجع کافی در دسترس نبوده، محدودیت اطلاعات نشان داده شده است. این پروژهٔ هواداری مستقل است و حقوق آثار و تصاویر متعلق به صاحبان آن‌هاست.
 
@@ -26,14 +28,15 @@
  
 ## Source and verification
 
-The web/ directory contains the PWA, Persian content, fonts and full-size media. Android uses the same sources, with JavaScript transformed for older WebViews and compatibility helpers added by android/prepare414.cjs. Android package `ir.raha.middleearthatlas.v43`, version code 41400.
+The web/ directory contains the PWA, Persian content, fonts and full-size media. Android uses the same sources, with JavaScript transformed for older WebViews and compatibility helpers added by android/prepare415.cjs. Android package `ir.raha.middleearthatlas.v43`, version code 41500.
 
-To restore the published signed APK and reproduce the web download, run from a clean checkout with Python 3. No signing key is needed for verification.
+To restore the published signed APK and reproduce the web download, run from a clean checkout with Python 3, Node.js 22 and npm. No signing key is needed for verification.
 
 ```bash
-python3 release-tools/restore414.py Middle-Earth-Atlas-4.14-Full.apk
-python3 release-tools/web44.py Middle-Earth-Atlas-4.14-Web.zip
-sha256sum -c dist/v4.14.0/SHA256SUMS
+(cd android && npm ci --no-audit --no-fund --ignore-scripts)
+python3 release-tools/restore415.py Middle-Earth-Atlas-4.15-Full.apk
+python3 release-tools/web44.py Middle-Earth-Atlas-4.15-Web.zip
+sha256sum -c dist/v4.15.0/SHA256SUMS
 ```
 
 For a new Android build, install Node.js 22, npm, JDK, zip, Python 3, Android platform 35 and build-tools 35.0.0. Use your own keystore on a clean device. A different certificate cannot update the distributed app.
@@ -50,4 +53,5 @@ bash android/build.sh
 unset KEYPASS
 ```
 
-Run `node tests/stories414.cjs` to validate the stories and `python3 -m http.server 8104 --directory web` to browse locally. See the 4.14 workflow for the complete package comparison.
+Run `node tests/stories415.cjs` to validate the stories and `python3 -m http.server 8104 --directory web` to browse locally. See the 4.15 workflow for the complete package comparison.
+

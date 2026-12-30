@@ -86,7 +86,7 @@ function front45(){
  const hero=main.querySelector('.hero'),tr=main.querySelector('.journeys'),resume=$('forget')?.parentElement
  const open=main.querySelector('.explore44'),today=main.querySelector('.today43'),web=main.querySelector('.web44')
  const chips=document.createElement('div');chips.className='primary45'
- chips.innerHTML=[['people','شخصیت‌ها'],['cosmos','جهان‌شناسی'],['stories/lives','۵۰ سرگذشت'],['journeys','همهٔ مسیرها'],['cinema','سینما'],['wars','جنگ‌ها'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k==='stories/lives'?'stories':k,24)+t+'</a>').join('')
+ chips.innerHTML=[['people','شخصیت‌ها'],['cosmos','جهان‌شناسی'],['journeys','همهٔ مسیرها'],['cinema','سینما'],['wars','جنگ‌ها'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k==='stories/lives'?'stories':k,24)+t+'</a>').join('')
  const parts=[hero,chips]
  if(resume)parts.push(resume,resume.nextElementSibling)
  const shortcuts=document.createElement('section');shortcuts.className='exploreGroup45'
@@ -98,8 +98,11 @@ function front45(){
 }
 const actorMatch45=q=>{const x=clean(q);return x.length<2?[]:Object.keys(actors43).filter(k=>actors43[k].slice(0,2).some(v=>clean(v).includes(x)))}
 function route(){
+ const oldLife=location.hash.match(/^#stories\/l(\d+)$/)
+ if(oldLife&&tales413['l'+oldLife[1]])history.replaceState(history.state,'','#item/'+oldLife[1]+'/life')
+ if(location.hash==='#stories/lives')history.replaceState(history.state,'','#people/full')
  // Keep links saved with the 4.13 reader usable without adding an extra history entry.
- const oldChapter=location.hash.match(/^#stories\/(cosmos|w(?:20|1[0-9]|[1-9]))$/)
+ const oldChapter=location.hash.match(/^#stories\/(cosmos|w(?:30|[12][0-9]|[1-9]))$/)
  if(oldChapter)history.replaceState(history.state,'',oldChapter[1]==='cosmos'?'#cosmos':'#cosmos/'+oldChapter[1])
  main.classList.remove('front45','cardpage45')
  clearRead414();draw45()
@@ -126,5 +129,5 @@ function route(){
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۴ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۵ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

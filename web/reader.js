@@ -1,7 +1,7 @@
 let quick,mediaTerms,lastRead=readPref('recent',[])
 const validKey=k=>typeof k==='string'&&(/^[iq]\d+$/.test(k)?!!(k[0]==='q'?quotes:data)[k.slice(1)]:/^p[\w-]+$/.test(k)&&Object.hasOwn(photos,k.slice(1)))
 function buildIndexes(){indexNames46()
- quick=data.map((d,i)=>clean([...d,accounts46[i]||'',aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||''].join(' ')))
+ quick=data.map((d,i)=>clean([...d,accounts46[i]||'',aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||'',...(places415[i]||[]).slice(0,2)].join(' ')))
  mediaTerms=Object.fromEntries(keys.map(k=>[k,clean([name(k),...(catalogInfo[k]||[]).map(n=>data[n][2]),photos[k][0],photos[k][3],photos[k][4],...(credits43[k]||[]).map(([i,r])=>[actors43[r[0]]?.[0],actors43[r[0]]?.[1],work43(r[1]),r[3]||''].join(' ')),k,artist[k]||''].join(' '))]))
  prepareFaces()
  for(const k of keys)mediaTerms[k]+=' '+[...(catalogInfo[k]||[]),...(credits43[k]||[]).map(r=>r[0])].map(i=>(names46[i]||[]).join(' ')).join(' ')
@@ -17,7 +17,7 @@ function resumeBox(){
  $('forget').onclick=()=>{forget43();route()}
 }
 function archivePrefs(){
- return JSON.stringify({format:'atlas-4',reading:readPref('reading45',''),desk43,shelf411,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
+ return JSON.stringify({format:'atlas-4',read415:exportReader415(),reading:readPref('reading45',''),desk43,shelf411,saved:[...saved],watched:[...watched],recent:lastRead,size:fontScale,protect:spoilers,theme:document.documentElement.dataset.theme,auto:readPref('auto',false)})
 }
 function restoreAtlas(s,checkOnly=false){
  try{
@@ -27,8 +27,10 @@ function restoreAtlas(s,checkOnly=false){
  if(!valid43(extra))throw Error()
  if(x.reading!==undefined&&x.reading!==''&&(typeof x.reading!=='string'||!validRead45(x.reading)))throw Error()
  if(x.shelf411!==undefined&&!validShelf411(x.shelf411))throw Error()
+ if(x.read415!==undefined&&!validReader415(x.read415))throw Error()
  if(checkOnly)return true
  const writes={'atlas.shelf411':JSON.stringify(x.shelf411||{}),'atlas.desk43':JSON.stringify(extra),'atlas.reading45':JSON.stringify(x.reading||''),atlasTheme:x.theme}
+ if(x.read415!==undefined)writes['atlas.read414']=JSON.stringify(x.read415)
  for(const k of ['saved','watched','recent','size','protect','auto'])writes['atlas.'+k]=JSON.stringify(x[k])
  const before=Object.keys(writes).map(k=>[k,localStorage.getItem(k)])
  let count=0
