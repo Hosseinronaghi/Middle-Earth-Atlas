@@ -8,4 +8,4 @@ def digest(p):
 info=[[digest(p),(w/p).stat().st_size] for p in files]
 def encode(x):return json.dumps(x,separators=(',',':'),ensure_ascii=False)
 ver=hashlib.sha256((encode([files,info])+digest('sw.js')).encode()).hexdigest()[:16]
-(w/'assets.js').write_text("const CACHE='middle-earth-'+self.registration.scope+'-4.10.0-"+ver+"',FILES="+encode(files)+",META="+encode(info)+";\n",encoding='utf-8')
+(w/'assets.js').write_text("const CACHE='middle-earth-'+self.registration.scope+'-4.11.0-"+ver+"',FILES="+encode(files)+",META="+encode(info)+";\n",encoding='utf-8')
