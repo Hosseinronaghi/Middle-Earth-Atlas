@@ -1,0 +1,70 @@
+name: Android 4.14 install and upgrade
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-android-414.yml']
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            dist/v4.13.0-preview/SHA256SUMS
+            dist/v4.14.0/SHA256SUMS
+          sparse-checkout-cone-mode: false
+      - name: Download published Full APKs and validate hashes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          for tag in v4.13.0-preview v4.14.0; do
+            gh release download "$tag" -p '*-Full.apk' --dir /tmp
+            grep -- '-Full.apk$' "dist/$tag/SHA256SUMS" | (cd /tmp && sha256sum -c -)
+          done
+      - name: Check clean installation, upgrade and launch on Android 14
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          test -c /dev/kvm
+          if [[ ! -w /dev/kvm ]]; then
+            sudo chgrp "$(id -gn)" /dev/kvm
+            sudo chmod g+rw /dev/kvm
+          fi
+          sys='system-images;android-34;google_apis;x86_64'
+          sdkmanager --install "emulator" "$sys" > /tmp/atlas-sdk.log
+          echo no | avdmanager create avd --force -n atlas414 -k "$sys" --device pixel_5
+          adb start-server
+          emulator -avd atlas414 -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 -no-metrics > /tmp/emulator.log 2>&1 &
+          emu=$!
+          trap 'kill "$emu" 2>/dev/null || true' EXIT
+          for i in {1..100}; do
+            kill -0 "$emu" || { tail -40 /tmp/emulator.log; exit 1; }
+            if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r" || true)" == 1 ]]; then break; fi
+            sleep 3
+          done
+          adb shell getprop ro.build.version.release
+          adb shell input keyevent 82
+          app=ir.raha.middleearthatlas.v43
+          function verify_atlas() {
+            adb shell dumpsys package "$app" > /tmp/atlas-package
+            grep -F "versionName=$1" /tmp/atlas-package
+            adb shell am start -W -n "$app/ir.raha.middleearthatlas.AtlasActivity"
+            sleep 10
+            adb shell pidof "$app"
+            adb shell dumpsys activity activities > /tmp/atlas-activity
+            grep -E "(ResumedActivity|topResumedActivity|mResumed).*ir.raha.middleearthatlas" /tmp/atlas-activity
+            adb shell am force-stop "$app"
+          }
+          adb install /tmp/Middle-Earth-Atlas-4.13-Full.apk
+          verify_atlas 4.13
+          adb install -r /tmp/Middle-Earth-Atlas-4.14-Full.apk
+          verify_atlas 4.14.0
+          adb uninstall "$app"
+          adb install /tmp/Middle-Earth-Atlas-4.14-Full.apk
+          verify_atlas 4.14.0
