@@ -78,3 +78,7 @@
 .tr-lens small,.tr-lens b{display:block}
 .tr-lens b{color:var(--accent)}
 @media(max-width:620px){.tr-lens{grid-template-columns:1fr}.tr-lens a{display:flex;align-items:center;gap:12px}}
+
+@media(min-width:701px){.primary45{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.primary45 a{min-width:0;overflow-wrap:anywhere}
+.primary45 a[href="#cosmos"]{background:var(--accent);color:var(--paper)}

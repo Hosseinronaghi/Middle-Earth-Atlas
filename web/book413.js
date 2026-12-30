@@ -4,7 +4,7 @@ const AtlasReader413=(()=>{
  const groups=['آینور و جادوگران','بلریاند','نومه‌نور و الف‌ها','هابیت‌ها و اره‌بور','جنگ حلقه','جهان‌شناسی']
  const norm=s=>String(s).normalize('NFKD').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u064b-\u065f\u0300-\u036fـ‌’-]/g,'').replace(/گاندالف/g,'گندالف').replace(/سا[یئ]رون|سارون|سایورون|ساورون/g,'ساورون').replace(/ایونوه|ایونه|ایونوئه/g,'ایونوه')
  const digits=n=>Number(n).toLocaleString('fa-IR')
- const hash=k=>'#stories/'+k, world=k=>k.startsWith('w')
+ const hash=k=>!standalone&&k==='cosmos'?'#cosmos':!standalone&&k.startsWith('w')?'#cosmos/'+k:'#stories/'+k, world=k=>k.startsWith('w')
  const txt=(a,m)=>norm([a.name,a.en,a.other,m?'':[a.title,...a.parts.flatMap(p=>p.slice(1,3))]].join(' '))
  const index=Object.fromEntries(keys.map(k=>[k,txt(A[k],false)]))
  const match=(q,g,mask=false)=>keys.filter(k=>g===-1||A[k].g===g||g===6&&!world(k)).filter(k=>!q||(mask?txt(A[k],true):index[k]).includes(norm(q))).sort((a,b)=>score(b,q)-score(a,q))
@@ -16,7 +16,7 @@ const AtlasReader413=(()=>{
  const badge=k=>world(k)?'<span class="tr-n">'+digits(k.slice(1))+'</span>':'<img alt="" loading="lazy" src="'+img(k)+'">'
  function tile(k,mask=false){const a=A[k];return '<a class="tr-tile" href="'+hash(k)+'">'+badge(k)+'<span><b>'+a.name+'</b><small>'+(mask?groups[a.g]:a.title)+'</small></span></a>'}
  function tree(){
-  return '<section class="tr-tree"><h2>از آفریننده تا ساکنان آردا</h2><p>برای خواندن هر شاخه، روی نامش بزنید.</p><a href="#stories/l689">ارو ایلوواتار<small>آفریننده</small></a><i></i><div class="tr-fork"><div><a href="#stories/w1">آینور<small>ارواح برخاسته از اندیشهٔ ارو</small></a><i></i><div class="tr-fork"><a href="#stories/w2">والار<small>بزرگان آردا</small></a><a href="#stories/w3">مایار<small>یاران والار</small></a></div></div><div><a href="#stories/w5">فرزندان ارو<small>نخست‌زادگان و پیروان</small></a><i></i><div class="tr-fork"><a href="#stories/w5">الف‌ها<small>مقید به عمر جهان</small></a><a href="#stories/w5">آدمیان<small>گذرا در جهان</small></a></div></div></div><p>این نمودار نسبت گروه‌ها را نشان می‌دهد. همهٔ آینور وارد جهان نشدند. <a href="#stories/l101">دورف‌ها چگونه پذیرفته شدند؟ ←</a></p></section>'
+  return '<section class="tr-tree"><h2>از آفریننده تا ساکنان آردا</h2><p>برای خواندن هر شاخه، روی نامش بزنید.</p><a href="#stories/l689">ارو ایلوواتار<small>آفریننده</small></a><i></i><div class="tr-fork"><div><a href="#cosmos/w1">آینور<small>ارواح برخاسته از اندیشهٔ ارو</small></a><i></i><div class="tr-fork"><a href="#cosmos/w2">والار<small>بزرگان آردا</small></a><a href="#cosmos/w3">مایار<small>یاران والار</small></a></div></div><div><a href="#cosmos/w5">فرزندان ارو<small>نخست‌زادگان و پیروان</small></a><i></i><div class="tr-fork"><a href="#cosmos/w5">الف‌ها<small>مقید به عمر جهان</small></a><a href="#cosmos/w5">آدمیان<small>گذرا در جهان</small></a></div></div></div><p>این نمودار نسبت گروه‌ها را نشان می‌دهد. همهٔ آینور وارد جهان نشدند. <a href="#stories/l101">دورف‌ها چگونه پذیرفته شدند؟ ←</a></p></section>'
  }
  let state={text:'',cat:6},wq=''
  function lens(k){
@@ -31,7 +31,7 @@ const AtlasReader413=(()=>{
  }
  function catalog(w,mask){
   document.title=(w?'جهان‌شناسی':'داستان ۵۰ شخصیت')+' | اطلس سرزمین میانه'
-  main.innerHTML='<div class="tr-root">'+nav(w)+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۱۰ فصل':'۵۰ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
+  main.innerHTML='<div class="tr-root">'+nav(w)+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۲۰ فصل':'۵۰ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
   const field=document.getElementById('tr-find'),cat=document.getElementById('tr-filter'),reset=document.getElementById('tr-reset')
   field.value=w?wq:state.text;if(cat)cat.value=String(state.cat)
   function draw(){
@@ -55,8 +55,9 @@ const AtlasReader413=(()=>{
   }).join('')
   let rel=a.ids.map(related).join('')
   const step=(delta)=>{let b=set[j+delta];return b?'<a class="tr-btn" href="'+hash(b)+'">'+(delta<0?'→ قبلی · '+A[b].name:'بعدی · '+A[b].name+' ←')+'</a>':''}
-  const cross=w?'':pages.length?pages.map(x=>'<a class="tr-btn" href="'+hash(x)+'">'+A[x].name+'</a>').join(''):'<a class="tr-btn" href="#stories/cosmos">همهٔ فصل‌های جهان‌شناسی</a>'
-  main.innerHTML='<article class="tr-root tr-read">'+nav(w)+'<div class="tr-heading">'+badge(k)+'<div><small>'+groups[a.g]+'　/　'+digits(j+1)+' از '+digits(set.length)+'</small><h1>'+a.name+'</h1>'+(w?'':'<bdi dir="ltr">'+a.en+'</bdi>')+'</div></div><p class="tr-sub">'+(w?a.title:title)+'</p><div class="tr-links">'+(w?'':profile(i))+'<a href="'+hash(cat)+'" class="tr-btn">فهرست '+(w?'فصل‌ها':'شخصیت‌ها')+'</a><button type="button" class="tr-btn" id="tr-open" aria-pressed="false">باز کردن پاسخ‌ها</button></div><details class="tr-toc"><summary>در این '+(w?'فصل':'سرگذشت')+' · '+digits(a.parts.length)+' بخش و '+digits(allRefs.size)+' مأخذ</summary>'+a.parts.map((p,n)=>'<button data-idx="'+n+'">'+p[1]+'</button>').join('')+'</details>'+(k==='w1'?tree():lens(k))+parts+(rel?'<h2>'+(k==='w2'?'والار و ملکور':'بیشتر بخوانید')+'</h2><div class="tr-links">'+rel+'</div>':'')+(cross?'<h2>در جهان‌شناسی</h2><div class="tr-links">'+cross+'</div>':'')+'<div class="tr-links tr-bottom">'+step(-1)+step(1)+'</div></article>'
+  const cross=w?'':pages.length?pages.map(x=>'<a class="tr-btn" href="'+hash(x)+'">'+A[x].name+'</a>').join(''):'<a class="tr-btn" href="#cosmos">همهٔ فصل‌های جهان‌شناسی</a>'
+  main.innerHTML='<article class="tr-root tr-read">'+nav(w)+'<div class="tr-heading">'+badge(k)+'<div><small>'+groups[a.g]+'　/　'+digits(j+1)+' از '+digits(set.length)+'</small><h1>'+a.name+'</h1>'+(w?'':'<bdi dir="ltr">'+a.en+'</bdi>')+'</div></div><p class="tr-sub">'+(w?a.title:title)+'</p><div class="tr-links">'+(w?'':profile(i))+'<a href="'+hash(cat)+'" class="tr-btn">فهرست '+(w?'فصل‌ها':'شخصیت‌ها')+'</a><button type="button" class="tr-btn" id="tr-open" aria-pressed="false">باز کردن پاسخ‌ها</button></div><details class="tr-toc"><summary>در این '+(w?'فصل':'سرگذشت')+' · '+digits(a.parts.length)+' بخش و '+digits(allRefs.size)+' مأخذ</summary>'+a.parts.map((p,n)=>'<button data-idx="'+n+'">'+p[1]+'</button>').join('')+'</details>'+(k==='w1'?tree():lens(k))+parts+(rel?'<h2>'+(k==='w2'?'والار، ملکور و سرگذشت‌های مرتبط':'بیشتر بخوانید')+'</h2><div class="tr-links">'+rel+'</div>':'')+(cross?'<h2>در جهان‌شناسی</h2><div class="tr-links">'+cross+'</div>':'')+'<div class="tr-links tr-bottom">'+step(-1)+step(1)+'</div></article>'
+  if(!standalone)reading414(k,a)
   const btn=document.getElementById('tr-open'), questions=[...main.querySelectorAll('.tr-qa')]
   btn.hidden=!questions.length
   const refresh=()=>{const all=questions.every(d=>d.open);btn.textContent=all?'بستن پاسخ‌ها':'باز کردن پاسخ‌ها';btn.setAttribute('aria-pressed',String(all))}
@@ -73,7 +74,7 @@ const AtlasReader413=(()=>{
  function finish(){
   if(page==='stories'&&!main.querySelector('.tr-root')||page==='people'){
    const h=main.querySelector('h1')
-   h?.insertAdjacentHTML('afterend','<section class="tr-promo"><a href="#stories/lives"><b>داستان ۵۰ شخصیت</b><span>زندگی، تصمیم‌ها و پرسش‌ها ←</span></a><a href="#stories/cosmos"><b>جهان‌شناسی</b><span>۱۰ فصل دربارهٔ آردا ←</span></a></section>')
+   h?.insertAdjacentHTML('afterend','<section class="tr-promo"><a href="#stories/lives"><b>داستان ۵۰ شخصیت</b><span>زندگی، تصمیم‌ها و پرسش‌ها ←</span></a><a href="#cosmos"><b>جهان‌شناسی</b><span>۲۰ فصل دربارهٔ آردا ←</span></a></section>')
   }
   if(page==='atlas'&&innerWidth<=740&&document.getElementById('viewport')&&!main.querySelector('.map413')){
    const vp=document.getElementById('viewport'),setup=document.createElement('details')
@@ -99,8 +100,16 @@ const AtlasReader413=(()=>{
  }
  function lookup(q,pg,mask){
   if(!q||!['search','stories'].includes(pg))return []
-  const hits=match(q,-1,mask);if(!hits.length)return []
-  return ['<details class="tr-hits" '+(hits.length<=3?'open':'')+'><summary>سرگذشت و جهان‌شناسی · '+digits(hits.length)+' مدخل</summary><div class="tr-links">'+hits.map(k=>'<a class="tr-btn" href="'+hash(k)+'">'+A[k].name+'</a>').join('')+'</div></details>']
+  const wh=typeof wars414==='undefined'?[]:wars414.filter(w=>warHit414(w,q))
+  const wl=wh.length?[flow411(wh.map(w=>a411('wars/'+w[0],w[2])).join(''),'جنگ‌ها')]:[]
+  const hits=match(q,-1,mask);if(!hits.length)return wl
+  return [...wl,'<details class="tr-hits" '+(hits.length<=3?'open':'')+'><summary>سرگذشت و جهان‌شناسی · '+digits(hits.length)+' مدخل</summary><div class="tr-links">'+hits.map(k=>'<a class="tr-btn" href="'+hash(k)+'">'+A[k].name+'</a>').join('')+'</div></details>']
  }
  return {route,finish,lookup}
 })()
+
+if(typeof features!=='undefined'){
+ features.cosmos=['جهان‌شناسی','۲۰ فصل از آفرینش تا پایان دوران‌ها','M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2',sub=>{
+   AtlasReader413.route(/^w(?:[1-9]|1[0-9]|20)$/.test(sub||'')?sub:'cosmos',protect())
+ }]
+}

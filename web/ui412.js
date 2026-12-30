@@ -29,7 +29,7 @@ function finish412(){
    if(r&&r.stations[k]){
     const best=shelf411['best-'+r.id]
     cur.insertAdjacentHTML('beforeend','<small> '+(best===r.steps.length-1?'✓ به مقصد رسیده‌اید':'بیشترین پیشرفت · '+num((best||0)+1)+' از '+num(r.steps.length))+'</small>')
-    main.querySelector('.journeyPanel')?.insertAdjacentHTML('afterbegin','<details class="sheet"><summary>همراهان و منبع این ایستگاه</summary><div class="flow">'+station412(r,k)+'</div></details>')
+    main.querySelector('.journeyPanel')?.insertAdjacentHTML('afterbegin','<details class="sheet"><summary>نقش‌ها، رویداد و منبع</summary><div class="flow">'+station412(r,k)+'</div></details>')
    }
   }
  }
@@ -59,6 +59,7 @@ function finish412(){
  }
 }
 function reason412(e,i){
+ if(e.station414)return 'ایستگاه سفر'
  if(e.family410?.includes(i))return 'تبار'
  if(e.related410?.includes(i))return 'اشاره'
  if(e.present410?.includes(i))return 'حضور'
@@ -70,7 +71,7 @@ function date412(k){
 }
 function station412(r,k){
  const s=r.stations[k]
- return s.party.map(linkId).join('')+(s.note412?'<p>'+esc(s.note412)+'</p>':'')+(r.places.indexOf(s.place)!==r.places.lastIndexOf(s.place)?'<small>'+(k===r.places.indexOf(s.place)?'گذر نخست':'بازگشت')+'</small>':'')+s.ev.map(n=>a411('time/e'+n,times44[n].n)).join('')+sourceGroups413(r,s)
+ return roles414(r,k)+s.context414.map(n=>a411('time/e'+n,'زمینهٔ سفر · '+times44[n].n)).join('')+(s.note412?'<p>'+esc(s.note412)+'</p>':'')+(r.places.indexOf(s.place)!==r.places.lastIndexOf(s.place)?'<small>'+(k===r.places.indexOf(s.place)?'گذر نخست':'بازگشت')+'</small>':'')+s.ev.map(n=>a411('time/e'+n,times44[n].n)).join('')+sourceGroups413(r,s)
 }
 
 

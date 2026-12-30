@@ -1,0 +1,27 @@
+.warCard{display:grid;align-content:start;gap:6px;color:var(--ink);margin:0;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:18px}
+.warCard:hover,.warCard:focus-visible{border-color:var(--accent);background:var(--soft)}
+.warCard strong,.line414 small,.save414,.bar414 button{color:var(--accent)}
+.warCard strong{font-size:1.13em}
+.trail414,.bar414{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.trail414 li{display:flex;align-items:center;flex:1 1 auto;justify-content:center;color:var(--accent);background:var(--soft);border-radius:12px;padding:9px 10px;font-weight:700}
+.trail414 li:not(:last-child)::after{content:"←";padding-inline-start:12px}
+.bar414 button,.save414{font:inherit;background:var(--soft);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 12px}
+.bar414 button:disabled{opacity:.45}
+.bar414 button[hidden]{display:none}
+.save414{font-size:.83em;margin:8px 0}
+.save414[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+.track414{height:4px;background:var(--line);margin-top:8px}
+.track414 div{height:4px;background:var(--accent);width:0}
+#status414{font-size:.84em;margin-inline-start:auto}
+.line414,.line414 small{display:block;margin-block:5px}
+.line414{border-bottom:1px solid var(--line);padding:9px}
+.tr-read .tr-part p,.tr-read .tr-qa p,.parallel414 p{font-size:var(--read-size,17px);line-height:var(--read-gap,2.15)}
+.parallel414 details{padding:13px 15px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-block:8px}
+.parallel414 summary{font-weight:bold;cursor:pointer}
+.tr-part{display:flow-root}
+.portrait414{margin:18px 0 12px 22px;float:right;width:36%;text-align:center}
+.portrait414 img{display:block;width:100%;height:auto;border-radius:18px}
+.portrait414 figcaption{font-size:.78em;color:var(--mid)}
+.warCard small,.warCard span,.line414,.tr-read p{overflow-wrap:anywhere}
+@media(max-width:600px){.portrait414{float:none;width:min(76%,280px);margin:24px auto 18px}.trail414{display:grid;grid-template-columns:1fr}.trail414 li:not(:last-child)::after{content:"↓"}.tr-root .tr-tile{min-width:0}.tr-links>*{max-width:100%}}
+.role414{display:inline-flex;gap:6px;align-items:center;border-radius:12px;padding:4px 8px;background:var(--soft);flex-wrap:wrap}.role414 small{color:var(--mid)}.steps411 li{flex-wrap:wrap}.steps411 li>details{min-width:0}

@@ -58,6 +58,7 @@ function cinema411(sub){
  if(i>=0||ep){
   if(ep)save411('recent-1',+ep[1]);else if(i!==6)save411('recent-2',i)
   main.innerHTML=i>=0?movieDetail411(i):episodeDetail411(+ep[1])
+  main.querySelector('.center h1')?.insertAdjacentHTML('afterend',ep?lens414(+ep[1]-1,true):lens414(i))
   for(const b of main.querySelectorAll('[data-key411]'))b.onclick=()=>{
    const k=b.dataset.key411
    mark412(k,!+b.value||shelf411[k]===+b.value?null:+b.value,()=>{const y=scrollY;cinema411(sub);window.scrollTo(0,y)})

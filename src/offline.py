@@ -9,4 +9,4 @@ info=[[digest(p),(w/p).stat().st_size] for p in files]
 def encode(x):return json.dumps(x,separators=(',',':'),ensure_ascii=False)
 code='FILES='+encode(files)+',META='+encode(info)+';'
 ver=hashlib.sha256(code.encode()).hexdigest()[:16]
-(w/'assets.js').write_text("const CACHE='middle-earth-'+self.registration.scope+'-4.13.pre-"+ver+"',"+code+"\n",encoding='utf-8')
+(w/'assets.js').write_text("const CACHE='middle-earth-'+self.registration.scope+'-4.14.0-"+ver+"',"+code+"\n",encoding='utf-8')

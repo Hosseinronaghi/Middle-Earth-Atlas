@@ -7,7 +7,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/classes"
 npm ci --no-audit --no-fund
-node prepare413.cjs "$tmp/assets"
+node prepare414.cjs "$tmp/assets"
 "$TOOLS/aapt2" compile --dir res -o "$tmp/res.zip"
 "$TOOLS/aapt2" link -I "$SDK_JAR" --manifest AndroidManifest.xml -A "$tmp/assets" -o "$tmp/unpacked.apk" "$tmp/res.zip"
 if [ -n "${ECJ:-}" ]; then

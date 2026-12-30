@@ -1,7 +1,7 @@
 'use strict'
 // Keep a snapshot on the current browser history entry. It never goes in a shared URL.
 function memo45(link){
- if(!['item','compare','atlas','kinship','search','people','archive','places','quotes','world','stories','actors','refs','time','network','tree','saved','home','journeys','cinema'].includes(page))return
+ if(!['item','compare','atlas','kinship','search','people','archive','places','quotes','world','wars','cosmos','stories','actors','refs','time','network','tree','saved','home','journeys','cinema'].includes(page))return
  let fields={}
  for(const e of main.querySelectorAll('input[id],select[id]')){
   if(e.id==='folderName43'||e.type==='file')continue
@@ -29,7 +29,7 @@ function recover45(s){
   show()
   for(let n=24;n<s.n&&$('loadMore');n+=24)$('loadMore').click()
  }else{
-  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q','lookup411'])$(k)?.dispatchEvent(new Event('input'))
+  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q','lookup411','warQ','tr-find'])$(k)?.dispatchEvent(new Event('input'))
   for(let n=0;n<100&&$('more44')&&!$('more44').hidden&&$('chron').childElementCount<s.nt;n++)$('more44').click()
  }
  if(page==='network'&&s.branch){
@@ -57,8 +57,8 @@ function init45(){
  document.body.insertAdjacentHTML('beforeend','<nav class="dock45" aria-label="دسترسی سریع"></nav>')
 }
 const divisions45=[
- ['جست‌وجو و شناخت',['people','actors','world','places','archive']],
- ['زمان و جغرافیا',['journeys','atlas','time','cinema','stories']],
+ ['جست‌وجو و شناخت',['people','cosmos','actors','world','places','archive']],
+ ['زمان و جغرافیا',['wars','journeys','atlas','time','cinema','stories']],
  ['خانواده و روابط',['tree','kinship','network','compare']],
  ['خواندن و نگهداری',['books','refs','quotes','saved','settings','road']]
 ]
@@ -86,11 +86,11 @@ function front45(){
  const hero=main.querySelector('.hero'),tr=main.querySelector('.journeys'),resume=$('forget')?.parentElement
  const open=main.querySelector('.explore44'),today=main.querySelector('.today43'),web=main.querySelector('.web44')
  const chips=document.createElement('div');chips.className='primary45'
- chips.innerHTML=[['people','شخصیت‌ها'],['journeys','همهٔ مسیرها'],['cinema','سینما'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k,24)+t+'</a>').join('')
+ chips.innerHTML=[['people','شخصیت‌ها'],['cosmos','جهان‌شناسی'],['stories/lives','۵۰ سرگذشت'],['journeys','همهٔ مسیرها'],['cinema','سینما'],['wars','جنگ‌ها'],['time','گاه‌شمار']].map(([k,t])=>'<a href="#'+k+'">'+ico(k==='stories/lives'?'stories':k,24)+t+'</a>').join('')
  const parts=[hero,chips]
  if(resume)parts.push(resume,resume.nextElementSibling)
  const shortcuts=document.createElement('section');shortcuts.className='exploreGroup45'
- shortcuts.innerHTML='<div class="line"><h2>کاوش در اطلس</h2><a href="#explore" class="link">همهٔ بخش‌ها ←</a></div><div>'+['tree','atlas','archive','books'].map(k=>'<a href="#'+k+'">'+ico(k,22)+'<b>'+sections[k][0]+'</b></a>').join('')+'</div>'
+ shortcuts.innerHTML='<div class="line"><h2>کاوش در اطلس</h2><a href="#explore" class="link">همهٔ بخش‌ها ←</a></div><div>'+['tree','atlas','archive','books','wars','cosmos'].map(k=>'<a href="#'+k+'">'+ico(k,22)+'<b>'+sections[k][0]+'</b></a>').join('')+'</div>'
  main.replaceChildren(...[...parts,shortcuts,tr,open,today,web].filter(Boolean))
  if(open)open.querySelector('small').textContent=num(ids43.length)+' شخصیت  ·  '+num(placeIds44.length)+' مکان'
  const q=$('q'),prev=q.oninput
@@ -98,8 +98,11 @@ function front45(){
 }
 const actorMatch45=q=>{const x=clean(q);return x.length<2?[]:Object.keys(actors43).filter(k=>actors43[k].slice(0,2).some(v=>clean(v).includes(x)))}
 function route(){
+ // Keep links saved with the 4.13 reader usable without adding an extra history entry.
+ const oldChapter=location.hash.match(/^#stories\/(cosmos|w(?:20|1[0-9]|[1-9]))$/)
+ if(oldChapter)history.replaceState(history.state,'',oldChapter[1]==='cosmos'?'#cosmos':'#cosmos/'+oldChapter[1])
  main.classList.remove('front45','cardpage45')
- draw45()
+ clearRead414();draw45()
  navigation45()
  if(main.querySelector('[data-action="unlock"]'))return
  for(const x of main.querySelectorAll('input[placeholder],textarea[placeholder]'))if(!x.labels?.length&&!x.hasAttribute('aria-label'))x.setAttribute('aria-label',x.placeholder)
@@ -118,10 +121,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>پیش‌نمایش ۴.۱۳ · داستان‌ها و جهان‌شناسی</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۴ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }
