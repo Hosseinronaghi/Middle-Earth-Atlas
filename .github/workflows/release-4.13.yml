@@ -4,15 +4,21 @@ on:
     branches: [main]
     paths: ['dist/v4.13.0-preview/SHA256SUMS', '.github/workflows/release-4.13.yml']
   workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        description: Verification runner
+        options: [ubuntu-24.04-arm, ubuntu-24.04]
+        default: ubuntu-24.04-arm
 permissions:
   contents: read
 concurrency:
-  group: publish-atlas-413-preview
+  group: verify-atlas-413-preview
   cancel-in-progress: true
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
     timeout-minutes: 20
     permissions:
       contents: write
@@ -27,7 +33,14 @@ jobs:
           python3 src/offline.py
           git diff --exit-code --stat -- web/assets.js
           python3 release-tools/restore413.py /tmp/Middle-Earth-Atlas-4.13-Full.apk
-          sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          if [ -n "${ANDROID_HOME:-}" ] && [ -d "$ANDROID_HOME/build-tools" ]; then
+            sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          fi
+          if [ -z "${sdk:-}" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends apksigner default-jre-headless
+            sdk=$(command -v apksigner)
+          fi
           "$sdk" verify --verbose --print-certs /tmp/Middle-Earth-Atlas-4.13-Full.apk | tee /tmp/signature.txt
           grep -q c44efa4931b82248faa06705bbb34c660f5b1f9802a4a69c12ed84e048b66d58 /tmp/signature.txt
           (cd android && npm ci --no-audit --no-fund --ignore-scripts && node prepare413.cjs /tmp/atlas-assets)
