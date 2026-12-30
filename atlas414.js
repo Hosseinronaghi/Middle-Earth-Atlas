@@ -7,12 +7,12 @@ const settings414=(()=>{
  let obj
  try{obj=JSON.parse(localStorage.getItem('atlas.read414'))}catch{}
  const valid=o=>o&&typeof o==='object'&&!Array.isArray(o)
- return {size:[16,18,20,22,24].includes(obj?.size)?obj.size:18,height:[1.8,2.15,2.5].includes(obj?.height)?obj.height:2.15,pos:valid(obj?.pos)?obj.pos:{},marks:valid(obj?.marks)?obj.marks:{},last:obj?.last}
+ return {edition:obj?.edition,anchors:obj?.anchors,size:[16,18,20,22,24].includes(obj?.size)?obj.size:18,height:[1.8,2.15,2.5].includes(obj?.height)?obj.height:2.15,pos:valid(obj?.pos)?obj.pos:{},marks:valid(obj?.marks)?obj.marks:{},last:obj?.last}
 })()
 function persist414(){
- try{localStorage.setItem('atlas.read414',JSON.stringify(settings414))}catch{if($('status414'))$('status414').textContent='حافظهٔ محلی در دسترس نیست.'}
+ try{localStorage.setItem('atlas.read414',JSON.stringify(exportReader415()))}catch{if($('status414'))$('status414').textContent='حافظهٔ محلی در دسترس نیست.'}
 }
-function href414(k){return '#'+(k[0]==='w'?'cosmos/':'stories/')+k}
+function href414(k){return k[0]==='w'?'#cosmos/'+k:'#item/'+k.slice(1)+'/life'}
 let clearRead414=()=>{}, pending414=null
 function remember414(k,n,label){return '<a class="tr-btn" href="'+href414(k)+'" data-resume414="'+k+'" data-step414="'+n+'">'+esc(label)+'</a>'}
 document.addEventListener('click',ev=>{
@@ -52,6 +52,7 @@ function reading414(k,a){
  }
  const go=n=>{
   const el=parts[n];if(!el)return
+  if(el.closest('.parallel415'))el.closest('.parallel415').open=true
   if(el.tagName==='DETAILS')el.open=true
   el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'})
   storeAt(n)
@@ -65,7 +66,7 @@ function reading414(k,a){
  }
  const storeAt=n=>{
   if(n<0||!parts[n])return
-  $('status414').textContent='بند '+num(n+1)+' از '+num(parts.length)
+  $('status414').textContent='بند '+num(n+1)+' از '+num(parts.length)+' · '+num(Math.round(100*(n+1)/parts.length))+'٪'
   root.querySelector('.track414 div').style.width=((n+1)*100/parts.length)+'%'
   if(s.pos[k]!==n||s.last!==k){s.last=k;s.pos[k]=n;persist414()}
  }
@@ -76,23 +77,18 @@ function reading414(k,a){
   el.append(b);update()
  })
  draw()
- if(isW)target.insertAdjacentHTML('afterend',sequence414(a.path))
+ if(isW)target.insertAdjacentHTML('afterend',sequence414(a.path)+links415(a))
  else{
   target.insertAdjacentHTML('afterend',lifeTime414(i))
-  parts[0].insertAdjacentHTML('afterbegin','<figure class="portrait414"><img src="'+readerImage414(i)+'" alt="'+a.name+'" width="500" height="500"><figcaption>'+(i===689?'برداشت نمادین · ':'')+'تصویرسازی با هوش مصنوعی</figcaption></figure>')
-  let companion='<section class="parallel414"><h2>روایت‌های موازی و زمینهٔ تاریخی</h2><p class="muted">این بخش‌ها از سرگذشت‌های دیگر و فصل‌های جهان‌شناسی انتخاب شده‌اند.</p>'
-  for(const key of a.readAlong){
-   const v=tales413[key]
-   companion+='<details><summary>'+v.name+' · '+v.title+'</summary>'+v.parts.filter(p=>p[0]===0).map(p=>'<h3>'+p[1]+'</h3><p>'+p[2]+'</p><small>'+p[3].map(r=>books413[r]).join(' · ')+'</small>').join('')+'<div>'+a411(href414(key).slice(1),'پرسش‌ها و منابع '+v.name+' ←')+'</div></details>'
-  }
-  parts[parts.length-1].insertAdjacentHTML('afterend',companion+'</section>'+flow411(journeyLinks411(tours411.filter(r=>r.party.includes(i))),'مسیرهای مرتبط')+warLinks414(i))
+  if(page!=='item')parts[0].insertAdjacentHTML('afterbegin','<figure class="portrait414"><img src="'+readerImage414(i)+'" alt="'+a.name+'" width="500" height="500"><figcaption>'+(i===689?'برداشت نمادین · ':'')+'تصویرسازی با هوش مصنوعی</figcaption></figure>')
+  parts[parts.length-1].insertAdjacentHTML('afterend',flow411(journeyLinks411(tours411.filter(r=>r.party.includes(i))),'مسیرهای مرتبط')+warLinks414(i))
  }
  let timer
  const track=()=>{
   if(!root.isConnected||parts[0].getBoundingClientRect().top>innerHeight*.6)return
   let n=-1
-  parts.forEach((el,j)=>{if(el.getBoundingClientRect().top<innerHeight*.38&&(el.tagName!=='DETAILS'||el.open))n=j})
-  if(n>=0&&parts[parts.length-1].getBoundingClientRect().bottom>0)storeAt(n)
+  parts.forEach((el,j)=>{if(el.getClientRects().length&&el.getBoundingClientRect().top<innerHeight*.38&&(el.tagName!=='DETAILS'||el.open))n=j})
+  if(n>=0&&root.getBoundingClientRect().bottom>0)storeAt(n)
  }
  const watch=()=>{clearTimeout(timer);timer=setTimeout(track,150)}
  window.addEventListener('scroll',watch,{passive:true})
@@ -158,6 +154,7 @@ function lens414(i,ep=false){
  return hidden('<section class="sheet"><h2>از تصویر به کتاب</h2><p>'+t+'</p>'+(ep&&i===19?'<p>گالادریل و آروندیر به گونداباد می‌رسند. در خط موازی خزد‌دوم، جایگاه دورین به چالش کشیده می‌شود.</p>':'')+(ep&&i===23?'<p>ناوگان نومه‌نور در اومبار پیاده می‌شود. رویارویی بیرون موردور و درگیری در باراد دور را از روایت آکالابت جدا بخوانید.</p>':'')+'<div class="flow">'+a411('stories/l'+p,'سرگذشت '+tales413['l'+p].name)+a411('journeys/'+r,'برای مقایسه · '+tours411[r].name)+(ep?a411('cosmos/w'+w,tales413['w'+w].name):a411('wars/'+w,wars414.find(v=>v[0]===w)[2]))+(ep&&i>=16?ext(seasonLink414,'راهنمای قسمت‌ها'):'')+'</div></section>')
 }
 function finish414(){
+ finish415()
  const sub=location.hash.split('/')[1]
  if(page==='item'&&!protect()){
   const i=+sub,target=main.querySelector('.card .pad')
@@ -173,7 +170,7 @@ function finish414(){
    const [j,k]=e.station414,r=tours411[j]
    main.querySelector('#chron article')?.insertAdjacentHTML('beforeend',flow411(a411(tourUrl411(r,k),'همین ایستگاه روی نقشه')+roles414(r,k)+a411('refs/'+e.source,'منبع سفر'),'ایستگاه و نقش‌ها'))
   }
-  if(e&&!protect())main.querySelector('#chron article')?.insertAdjacentHTML('beforeend',flow411(e.ids.filter(n=>tales413['l'+n]).map(i=>a411('stories/l'+i,tales413['l'+i].name)).join(''),'داستان شخصیت‌ها'))
+  if(e&&!protect())main.querySelector('#chron article')?.insertAdjacentHTML('beforeend',flow411(e.ids.filter(n=>tales413['l'+n]).map(i=>a411('item/'+i+'/life',tales413['l'+i].name)).join(''),'داستان شخصیت‌ها'))
  }
  if(!protect()&&['home','saved','stories','cosmos'].includes(page)&&!main.querySelector('.tr-read')){
   const anchor=main.querySelector('.primary45,.tr-intro,h1')

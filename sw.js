@@ -1,5 +1,5 @@
 'use strict'
-importScripts('./assets.js?v=4140')
+importScripts('./assets.js?v=4150')
 const base=self.registration.scope,prefix='middle-earth-'+base+'-'
 const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||['img/48r.webp','thumb/48r.webp','thumb/51l.webp','thumb/52h.webp','thumb/face0.webp','thumb/face1.webp','thumb/face2.webp','thumb/face10.webp','thumb/0r.webp','thumb/1r.webp','thumb/3r.webp','actors/0.12.webp','actors/6.0.webp'].includes(f))
