@@ -2,7 +2,9 @@
 
 # اطلس سرزمین میانه ۴.۱۴
 
-[اندروید کامل](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.14.0/Middle-Earth-Atlas-4.14-Full.apk) · [وب نصب‌شونده](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.14.0/Middle-Earth-Atlas-4.14-Web.zip) · [تغییرات و محدودیت‌ها](RELEASE-4.14.md) · [راهنمای هاست](web/README.txt)
+**[باز کردن اطلس در مرورگر](https://hosseinronaghi.github.io/Middle-Earth-Atlas/)** · [جهان‌شناسی](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#cosmos) · [سرگذشت‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#stories/lives) · [جنگ‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#wars)
+
+[اندروید کامل](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.14.0/Middle-Earth-Atlas-4.14-Full.apk) · [دانلود ZIP وب](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.14.0/Middle-Earth-Atlas-4.14-Web.zip) · [تغییرات و محدودیت‌ها](RELEASE-4.14.md) · [راهنمای هاست](web/README.txt)
 
 جهان‌شناسی، جنگ‌ها و سرگذشت‌ها از خانه و منوی اصلی در دسترس‌اند. برای رفتن به جنگ روهیریم از نشانی‌های زیر در انتهای آدرس برنامه استفاده کنید.
 
@@ -13,6 +15,12 @@
 - `#stories/lives` برای ۵۰ سرگذشت
 
 در شناسنامه‌ها تصویرسازی با هوش مصنوعی، تصویر بازیگر و قاب اقتباس از هم تفکیک شده‌اند. بعضی تصاویر گروهی یا تبلیغاتی‌اند. هر جا عکس، تاریخ، شمارهٔ قسمت یا مرجع کافی در دسترس نبوده، محدودیت اطلاعات نشان داده شده است. این پروژهٔ هواداری مستقل است و حقوق آثار و تصاویر متعلق به صاحبان آن‌هاست.
+
+### فایل‌ها و انتشار سایت
+
+[سورس وب](web/) · [سورس اندروید](android/) · [فایل‌های فعال سایت](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/tree/gh-pages) · [مشخصات نسخهٔ آنلاین](https://hosseinronaghi.github.io/Middle-Earth-Atlas/atlas-release.json) · [وضعیت انتشار خودکار](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/actions/workflows/pages.yml)
+
+برای توسعه، فایل‌های پوشهٔ `web/` را در شاخهٔ اصلی ویرایش کنید. [فرایند انتشار](.github/workflows/pages.yml) محتوای همین پوشه را از آخرین نسخهٔ پایدار GitHub Releases به شاخهٔ `gh-pages` منتقل می‌کند. تغییرات آزمایشی شاخهٔ اصلی پیش از انتشار رسمی وارد سایت نمی‌شوند. برای نسخه‌هایی که رویداد انتشار را فعال نمی‌کنند، بررسی دوره‌ای هر سه ساعت در نظر گرفته شده است.
 
 </div>
  
