@@ -38,7 +38,14 @@ jobs:
           fi
           sys='system-images;android-34;google_apis;x86_64'
           sdkmanager --install "emulator" "$sys" > /tmp/atlas-sdk.log
-          echo no | avdmanager create avd --force -n atlas414 -k "$sys" --device pixel_5
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          path="$ANDROID_AVD_HOME/atlas414.avd"
+          echo no | avdmanager create avd --force -n atlas414 -k "$sys" --device pixel_5 -p "$path"
+          test -f "$path/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$path" > "$ANDROID_AVD_HOME/atlas414.ini"
+          emulator -list-avds
           adb start-server
           emulator -avd atlas414 -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 -no-metrics > /tmp/emulator.log 2>&1 &
           emu=$!
