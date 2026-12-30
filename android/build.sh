@@ -6,8 +6,10 @@ dest="${OUT:-$PWD/atlas.apk}"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/classes"
+npm ci --no-audit --no-fund
+node prepare413.cjs "$tmp/assets"
 "$TOOLS/aapt2" compile --dir res -o "$tmp/res.zip"
-"$TOOLS/aapt2" link -I "$SDK_JAR" --manifest AndroidManifest.xml -A ../web -o "$tmp/unpacked.apk" "$tmp/res.zip"
+"$TOOLS/aapt2" link -I "$SDK_JAR" --manifest AndroidManifest.xml -A "$tmp/assets" -o "$tmp/unpacked.apk" "$tmp/res.zip"
 if [ -n "${ECJ:-}" ]; then
  java -jar "$ECJ" -proc:none -1.8 -nowarn -bootclasspath "$SDK_JAR:$TOOLS/core-lambda-stubs.jar" -d "$tmp/classes" AtlasActivity.java CardProvider.java
 else

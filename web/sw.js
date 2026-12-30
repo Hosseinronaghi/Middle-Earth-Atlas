@@ -3,6 +3,7 @@ importScripts('./assets.js')
 const base=self.registration.scope,prefix='middle-earth-'+base+'-'
 const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||['img/48r.webp','thumb/48r.webp','thumb/51l.webp','thumb/52h.webp','thumb/face0.webp','thumb/face1.webp','thumb/face2.webp','thumb/face10.webp','thumb/0r.webp','thumb/1r.webp','thumb/3r.webp','actors/0.12.webp','actors/6.0.webp'].includes(f))
+for(const f of FILES)if(/^thumb\/face(689|112|98|99|100|101|121|730|3|2|113|114|115|151|116|117|120|119|158|118|202|39|5|4|6|34|7|0|1|22|16|18|9|13|10|24|25|26|11|23|8|12|21|27|28|32|29|30|31|950)\.webp$/.test(f)&&!essential.includes(f))essential.push(f)
 const standard=FILES.filter(f=>!f.startsWith('img/')||essential.includes(f))
 // Originals of the dossier portraits and the referenced screen stills can be kept without downloading the map archive.
 const portraits47=FILES.filter(f=>f.startsWith('cinema/')||essential.includes(f)||/^(?:actors\/|(?:thumb|img)\/(?:face\d+|card49_|portrait46_|poster48_|scene4(10|7|8)_|cinema4(10|7|8)_|zb\d+_|fatty45|gaffer45|orophin45|art45|film\d+|ep46_|\d+[lrh]\.webp))/.test(f))

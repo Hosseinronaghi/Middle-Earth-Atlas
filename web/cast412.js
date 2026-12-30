@@ -32,6 +32,8 @@ function artists412(){
   const q=clean(input.value)
   const links=talents412.filter(([en,fa])=>!work.value&&personKey412(en).startsWith('artists/')&&(!q||clean(fa+' '+en).includes(q)||credits412(en).some(([j,i])=>clean(titles412(j)+data[i][1]+data[i][2]).includes(q))))
   const at=panel.firstChild?.open||!!q
+  const n=$('actorResults').querySelectorAll('a[href^="#actors/"]').length
+  $('actorCount').textContent=num(n+links.length)+' هنرمند'
   panel.innerHTML=links.length?'<details class="sheet" '+(at?'open':'')+'><summary>دیگر بازیگران و صداپیشگان · '+num(links.length)+'</summary><div class="flow">'+links.map(([en])=>personLink412(en,'chip')).join('')+'</div></details>':''
  }
  input.addEventListener('input',draw);work.addEventListener('change',draw);draw()

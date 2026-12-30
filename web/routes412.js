@@ -1,4 +1,5 @@
 'use strict'
+const placePhotos413={"122": "za122_0", "123": "za123_0", "124": "za124_0", "125": "zb27_0", "380": "za380_0", "383": "zs383_0", "384": "zs384_1", "385": "zs385_1", "391": "za391_0", "392": "zs392_0", "393": "za393_0", "394": "zs394_2", "406": "za406_0", "409": "za409_0", "410": "zs410_1", "433": "za433_1", "435": "za435_0", "443": "zs443_7", "444": "za444_0", "445": "zs445_0", "446": "zs446_0", "447": "zs447_0", "449": "zs449_1", "450": "zs450_2", "451": "zs451_5", "452": "zs452_1", "455": "zs455_1", "458": "za458_0", "459": "za459_0", "461": "v3-5", "464": "za464_0", "469": "zs469_0", "470": "za470_0", "471": "za471_0", "472": "zs472_3", "475": "za475_0", "476": "zs476_0", "477": "zs477_0", "478": "zs478_0", "479": "za479_0", "481": "za481_0", "483": "zs483_0", "486": "zs486_1", "488": "zs488_1", "491": "zs491_3", "492": "za492_0", "493": "za493_0", "494": "za494_0", "495": "zs495_0", "497": "zs497_5", "498": "zs498_1", "502": "za502_0", "503": "za503_0", "504": "za504_0", "505": "zs505_1", "506": "za506_0", "507": "zs507_0", "508": "zs508_4", "510": "za510_0", "514": "za514_0", "626": "v7-31", "663": "v8-3"}
 function append412(map,title,age,year,src,party,steps,ev,films,episodes,intro){
  const id=trips.length,places=steps.map(s=>s[0]),art=atlasArt412(places.at(-1),party[0])
  const r={name:title,map,time:year,steps}
@@ -91,6 +92,7 @@ for(const r of tours411){
   s.ev=r.ev.filter(e=>index[e]===k)
   s.src=fresh412(s.ev.map(n=>times44[n].source).filter(v=>v&&sources42[v]).concat(r.src))
   s.art=atlasArt412(s.place,s.party[0]??r.party[0])
+  if(s.art.startsWith("face"))s.art=placePhotos413[s.place]||"pin413"
  }
  r.party=fresh412(r.party.concat(r.stations.flatMap(s=>s.party)))
 }
@@ -99,3 +101,9 @@ for(const r of tours411){
 for(const r of tours411)for(const k of r.src)if(k.includes('412'))for(const i of r.party)cite49(i,k)
 for(const i of [30,330,331,332,333,891,1030])cite49(i,'WAR412')
 for(const [j,t]of [[330,'پدر'],[331,'برادر'],[332,'برادر'],[333,'خویشاوند'],[891,'دشمنی']])edge43(1030,j,t,'هرا در پویانمایی')
+
+for(const [ep,places] of Object.entries({12:[510,449],17:[44],18:[48],19:[510],21:[48],22:[48],23:[59]})){
+ const item=episodes47[ep-1]
+ item.ids=[...new Set([...item.ids,...places])]
+ for(const e of times44)if(e.ep49===+ep-1)e.ids=[...new Set([...e.ids,...places])]
+}

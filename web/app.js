@@ -20,7 +20,7 @@ const byId=i=>profileImages[i]||extraPhotos[i]||rel[i]||['r','h','l','x'].map(t=
 const focal={'0h':32,'0l':30,'1h':23,'1r':43,'2h':62,'3h':49,'4r':69,'5r':69,'7l':69,'8r':56,'9l':43,'10h':43,'11h':60,'12h':58,'13h':70,'13l':40,'14h':31,'15h':40,'17h':64,'19h':33,'20h':72,'24l':53,'25l':43,'26l':36,'28l':30,'30l':62,'33l':49,'33r':43,'35r':51,'37r':65,'38r':65,'41r':72}
 const img=(k,alt='',eager=false)=>'<img style="--x:'+(focal[k]||50)+'%" '+(eager?'':'loading="lazy"')+' decoding="async" src="'+(eager?'img/':'thumb/')+k+'.webp" alt="'+esc(alt||name(k))+'">'
 const ext=(url,txt)=>'<a class="link" rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+txt+' <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>'
-const clean=s=>String(s).normalize('NFKD').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/\s+(XII|XI|IX|VIII|VII|VI|IV|V|III|II|X|I)(?=\s|$|\()/gi,(_,n)=>String(['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].indexOf(n.toUpperCase()))).replace(/[\u0300-\u036f\u064B-\u065f]/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\s‌’'ـ-]/g,'').toLowerCase().replace(/اسپیگل/g,'اسمیگل')
+const clean=s=>String(s).normalize('NFKD').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/\s+(XII|XI|IX|VIII|VII|VI|IV|V|III|II|X|I)(?=\s|$|\()/gi,(_,n)=>String(['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].indexOf(n.toUpperCase()))).replace(/[\u0300-\u036f\u064B-\u065f]/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\s‌’'ـ-]/g,'').toLowerCase().replace(/اسپیگل/g,'اسمیگل').replace(/گاندالف/g,'گندالف').replace(/سایرون|سارون/g,'ساورون')
 function theme(n){document.documentElement.dataset.theme=n;let dark=n==='dark';$('mode').innerHTML=ico(dark?'sun':'moon');$('mode').title=dark?'حالت روز':'حالت شب';$('mode').setAttribute('aria-label',$('mode').title)}
 theme(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))
 $('mode').onclick=()=>{let n=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(n);try{localStorage.atlasTheme=n}catch{}}
@@ -88,7 +88,13 @@ let firstTouch=null
 box.addEventListener('touchstart',e=>{firstTouch=e.touches.length===1&&e.target.tagName==='IMG'?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true})
 box.addEventListener('touchend',e=>{if(!firstTouch||!e.changedTouches.length)return;let [x,y]=firstTouch;firstTouch=null;let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy))light(dx>0?1:-1)},{passive:true})
 box.onclick=e=>{if(e.target===box)box.close()};box.onkeydown=e=>{if(!$('inside').querySelector('img')||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')light(-1);if(e.key==='ArrowLeft')light(1)}
+const performerTerms413=new Map()
+for(const [fa,en] of [...Object.values(actors43),...talents412.map(([en,fa])=>[fa,en])]){
+ if(!en||!fa)continue
+ performerTerms413.set(clean(fa),clean(en))
+}
 function results(q,pg,work){
+ if(pg==='search')q=performerTerms413.get(q)||q
  let out=[],leading410=0
  if(pg==='archive')return (archiveList=(group===atlasMark||group.startsWith('برداشت از')?atlasKeys:keys).filter(k=>chooseCategory(k,group)&&(!$('origin')?.value||photos[k][4]===$('origin').value)&&(!work||photos[k][0]===work)&&mediaTerms[k].includes(q))).map(k=>()=>review(k))
  if(!['stories','quotes'].includes(pg))for(let i of matches(q)){
@@ -108,6 +114,7 @@ function results(q,pg,work){
  if(pg==='quotes'||pg==='search'&&q)quotes.forEach((r,j)=>{if(clean([r[2],r[3],data[r[1]]?.[1]||'فینرود',titleOf(r[0])].join(' ')).includes(q)&&(!group||titleOf(r[0]).startsWith(group)))out.push(quote(j))})
  if(q&&['stories','search'].includes(pg)&&protect()&&episodeCode410(q))return [a411('cinema/ep'+episodeCode410(q),'حلقه‌های قدرت · جزئیات قسمت برای جلوگیری از افشای داستان پنهان شده است.')]
  if(pg==='search'&&q&&!episodeCode410(q))out.splice(leading410,0,...suggest411(q))
+ if(!group&&q&&!episodeCode410(q))out.splice(leading410,0,...AtlasReader413.lookup(q,pg,protect()))
  const eps=episodeResults47(q,pg)
  if(!eps.length)return out
  if(episodeCode410(q))return eps
@@ -158,6 +165,7 @@ function draw45(){
  pageMeta();if(unlocked!==page)unlocked=''
  reveal=unlocked===page
  if(page!=='atlas'){travelling=-1;clearTimeout(playTimer)}if(guardPage())return
+ if(page==='stories'&&AtlasReader413.route(sub,protect()))return
  if(page==='home')return home()
  if(features[page]){features[page][3](sub);if(page==='books'&&sub!==undefined&&!protect()){let d=main.querySelectorAll('details')[+sub];if(d){d.open=true;d.scrollIntoView()}}if(page==='settings')readerSettings();if(sameMap)scrollTo(0,Math.min(oldY,$('viewport')?.getBoundingClientRect().top||0));return}
  if(page==='item'){return data[+sub]?(detail(+sub),arrange45()):home()}

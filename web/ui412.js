@@ -70,6 +70,12 @@ function date412(k){
 }
 function station412(r,k){
  const s=r.stations[k]
- return s.party.map(linkId).join('')+(s.note412?'<p>'+esc(s.note412)+'</p>':'')+(r.places.indexOf(s.place)!==r.places.lastIndexOf(s.place)?'<small>'+(k===r.places.indexOf(s.place)?'گذر نخست':'بازگشت')+'</small>':'')+s.ev.map(n=>a411('time/e'+n,times44[n].n)).join('')+s.src.map(key=>a411('refs/'+key,sourceLabel42(key),'link')).join(' ')
+ return s.party.map(linkId).join('')+(s.note412?'<p>'+esc(s.note412)+'</p>':'')+(r.places.indexOf(s.place)!==r.places.lastIndexOf(s.place)?'<small>'+(k===r.places.indexOf(s.place)?'گذر نخست':'بازگشت')+'</small>':'')+s.ev.map(n=>a411('time/e'+n,times44[n].n)).join('')+sourceGroups413(r,s)
 }
 
+
+function sourceGroups413(r,s){
+ const evidence=[...new Set(s.ev.map(n=>times44[n].source).filter(k=>k&&sources42[k]))]
+ const row=(keys,t)=>keys.length?'<div class="refs413"><b>'+t+'</b>'+keys.map(k=>a411('refs/'+k,sourceLabel42(k),'link')).join(' ')+'</div>':''
+ return (row(evidence,'مأخذ رویداد پیوندخورده')||'<small>مأخذ جداگانه‌ای برای این ایستگاه ثبت نشده است.</small>')+row(r.src,'منابع کل سفر')
+}

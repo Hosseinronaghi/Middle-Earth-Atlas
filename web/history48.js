@@ -208,6 +208,7 @@ function matchesYear48(e,y,t){
  return e.year===y||e.year<=y&&(e.end48>=y||e.until>=y)
 }
 function citation48(e){
+ if(e.source==='WAR412')return a411('cinema/rohirrim','جنگ روهیریم · سینما')+a411('refs/WAR412','منبع')
  if(e.works48)return (e.ep49!==undefined?episode47(episodes47[e.ep49],true):e.works48.map(w=>source48(w)).join(' '))
  const src=sources42[e.source]?'<a class="link" href="#refs/'+e.source+'">'+sourceLabel42(e.source)+'</a>':''
  const same=e.a>=0&&e.a<5&&e.kind48==='exact'?'<a class="chip" href="#time/'+e.a+','+e.year+'">همان سال · '+asFa(e.year)+'</a>':''
@@ -225,9 +226,9 @@ function calendarTools48(a){
   const kind=select('دقت تاریخ','precision48',Object.entries(kinds48).filter(([k])=>a===-1||k!=='screen'))
   return e=>!kind.value||kind.value===e.kind48
  }
- const w=select('فیلم یا فصل','work48',works43.map((t,j)=>[j,work43(String(j))]))
+ const w=select('فیلم یا فصل','work48',works43.map((t,j)=>[j,work43(String(j))]).concat([['war','جنگ روهیریم']]))
  const n=select('قسمت','ep48',Array.from({length:8},(_,i)=>[i+1,'قسمت '+num(i+1)]))
- w.onchange=()=>{n.disabled=w.value!==''&&+w.value<6;if(n.disabled)n.value='';$('when').oninput()}
+ w.onchange=()=>{n.disabled=w.value==='war'||w.value!==''&&+w.value<6;if(n.disabled)n.value='';$('when').oninput()}
  $('when').placeholder='اثر، شخصیت یا عنوان قسمت'
  return e=>e.a===5&&(!w.value||e.works48.includes(w.value))&&(!n.value||e.episode48===+n.value)
 }

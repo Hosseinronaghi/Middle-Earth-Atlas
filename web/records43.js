@@ -3,7 +3,7 @@
 const works43=['یاران حلقه','دو برج','بازگشت پادشاه','سفری غیرمنتظره','برهوت اسماگ','نبرد پنج سپاه','فصل اول','فصل دوم','فصل سوم']
 const titles43=['ارباب حلقه‌ها','هابیت','حلقه‌های قدرت']
 const medium43=n=>n<3?0:n<6?1:2
-const work43=s=>titles43[medium43(+s[0])]+' · '+Array.from(s,x=>works43[+x]).join('، ')
+const work43=s=>s==="war"?"جنگ روهیریم":titles43[medium43(+s[0])]+' · '+Array.from(s,x=>works43[+x]).join('، ')
 const group43=s=>2-medium43(+s[0])
 const roles43=i=>(cast43[i]||[]).filter(r=>!duplicate49.has(r[2]))
 const credits43={},index43={},featured43={},ids43=Object.keys(bios).map(Number)
