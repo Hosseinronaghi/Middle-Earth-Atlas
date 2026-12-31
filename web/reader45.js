@@ -7,13 +7,13 @@ function memo45(link){
   if(e.id==='folderName43'||e.type==='file')continue
   fields[e.id]=e.type==='checkbox'?e.checked:e.value
  }
- const snap={folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
+ const snap={fresh:$('fresh416')?.getAttribute('aria-pressed'),full:$('full415')?.getAttribute('aria-pressed'),folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
  try{history.replaceState({...history.state,snap},'')}catch{}
 }
 function recover45(s){
  if(!s||s.pg!==page)return
  if(s.folds)main.querySelectorAll('.body47').forEach((o,j)=>{if(s.folds[j]!==undefined&&o.hidden!==s.folds[j])o.previousElementSibling.querySelector('.fold47')?.click()})
- const {fields}=s
+ const {fields}=s;if(s.fresh)$('fresh416')?.setAttribute('aria-pressed',s.fresh);if(s.full)$('full415')?.setAttribute('aria-pressed',s.full)
  if($('q')&&page!=='home'){
   group=s.cat;if(page==="archive")moreGallery45=s.gallery;filters()
   if(page==='people')refined43={}
@@ -29,7 +29,7 @@ function recover45(s){
   show()
   for(let n=24;n<s.n&&$('loadMore');n+=24)$('loadMore').click()
  }else{
-  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q','lookup411','warQ','tr-find'])$(k)?.dispatchEvent(new Event('input'))
+  for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q','lookup411','warQ','tr-find','ask415'])$(k)?.dispatchEvent(new Event('input'))
   for(let n=0;n<100&&$('more44')&&!$('more44').hidden&&$('chron').childElementCount<s.nt;n++)$('more44').click()
  }
  if(page==='network'&&s.branch){
@@ -74,7 +74,7 @@ function navigation45(){
  nav.innerHTML='<a href="#home" '+(page==='home'?'aria-current="page"':'')+'>'+ico('home',18)+' خانه</a>'+divisions45.map(([title,items])=>'<div class="section45"><b>'+title+'</b>'+items.map(t=>'<a href="#'+t+'" '+(page===t?'aria-current="page"':'')+'>'+ico(t,17)+sections[t][0]+'</a>').join('')+'</div>').join('')
  document.body.classList.toggle('rail45',innerWidth>=1120&&readPref('rail45',true))
  $('menu').onclick=()=>{
-  if(innerWidth<1120){nav.classList.toggle('open');$('menu').setAttribute('aria-expanded',nav.classList.contains('open'))}
+  if(innerWidth<1120){nav.classList.toggle('open');$('menu').setAttribute('aria-expanded',nav.classList.contains('open'));if(nav.classList.contains('open'))nav.querySelector('a[aria-current],a')?.focus()}
   else{const opened=document.body.classList.toggle('rail45');savePref('rail45',opened);$('menu').setAttribute('aria-expanded',opened)}
  }
  $('menu').setAttribute('aria-expanded',document.body.classList.contains('rail45'))
@@ -124,10 +124,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۵ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۶ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

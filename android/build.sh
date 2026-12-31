@@ -6,8 +6,8 @@ dest="${OUT:-$PWD/atlas.apk}"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/classes"
-npm ci --no-audit --no-fund
-node prepare415.cjs "$tmp/assets"
+env -u KEYPASS -u KEYSTORE npm ci --no-audit --no-fund --ignore-scripts
+env -u KEYPASS -u KEYSTORE node prepare416.cjs "$tmp/assets"
 "$TOOLS/aapt2" compile --dir res -o "$tmp/res.zip"
 "$TOOLS/aapt2" link -I "$SDK_JAR" --manifest AndroidManifest.xml -A "$tmp/assets" -o "$tmp/unpacked.apk" "$tmp/res.zip"
 if [ -n "${ECJ:-}" ]; then

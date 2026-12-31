@@ -195,7 +195,7 @@ for(const i of ids43){
  }
 }
 const timeNames44=[...ages.map(r=>r[0]),'روایت اقتباس‌ها','چند دوران یا دورهٔ نامشخص']
-const orderTimes44=(a,b)=>times44[a].a-times44[b].a||((times44[a].order48||times44[a].year||99999)-(times44[b].order48||times44[b].year||99999))||((times44[a].day46||9999)-(times44[b].day46||9999))
+const orderTimes44=(a,b)=>compare416(a,b)
 function life44(i){
  const ix=[...(forItem44.get(i)||[])].sort(orderTimes44)
  if(!ix.length)return ''
@@ -255,9 +255,7 @@ function timeline44(sub=''){
   const found=times44.map((e,k)=>k).filter(k=>{
    const e=times44[k];return !(k in merged47)&&pass48(e)&&(focus<0||k===focus)&&(a<0||e.a===a)&&(who<0||e.ids.includes(who))&&(!t||e.cat===t||t==='سفر'&&(e.trip!=null||e.tours411?.length))&&(!q||(code?e.ep49===code-1:exact?(matchesYear48(e,y,t)):clean([e.y,e.n,e.title49||'',...(e.works48||[]).map(w=>work43(w))].join(' ')).includes(q)||(e.tours411||[]).some(j=>clean(trips[j].name).includes(q))||e.ids.some(i=>match47(i,q))))
   }).sort((l,r)=>{
-    const weight=e=>e.cat==='رویدادهای برگزیده'?0:e.cat==='نبرد'?1:e.trip!=null?2:3
-    if(exact&&y===3019)return orderTimes44(l,r)
-    return exact?weight(times44[l])-weight(times44[r])||orderTimes44(l,r):orderTimes44(l,r)
+    return orderTimes44(l,r)
   })
   const era=a>0&&a<=4?a:exact&&y>0&&found.length&&found.every(k=>times44[k].a===times44[found[0]].a)?times44[found[0]].a:-1
   const panel=$('watch44')
@@ -273,7 +271,7 @@ function timeline44(sub=''){
   $('totalTime').textContent=num(found.length)+' رویداد و روایت'
   $('chron').innerHTML=found.slice(0,max).map(k=>{
     const {a,y,n,ids,trip,source,cat}=times44[k],m=ids.find(i=>data[i][0]==='مکان')
-    return '<article><a href="#time/e'+k+'"><b>'+timeNames44[a]+' · '+y+'</b></a><small> &nbsp; '+cat+' · '+kinds48[times44[k].kind48]+'</small><p>'+n+'</p><div class="flow">'+ids.map(i=>eventPerson410(k,i)).join(' ')+'</div><div class="flow">'+(trip!=null&&trips[trip]?'<a class="link" href="#atlas/'+trips[trip].map+','+trip+',0">مسیر سفر</a>':mapLinks(m??battles[ids[0]]?.[1]??ids[0])) +eventMap45(m??battles[ids[0]]?.[1]??ids[0],times44[k])+(times44[k].tours411||[]).map(j=>a411('journeys/'+j,trips[j].name)).join('')+citation48(times44[k])+'</div></article>'
+    return '<article><a href="#time/e'+k+'"><b>'+timeNames44[a]+' · '+y+'</b></a><small> &nbsp; '+cat+' · '+(times44[k].date416?.accuracy||kinds48[times44[k].kind48])+'</small><p>'+n+'</p><div class="flow">'+ids.map(i=>eventPerson410(k,i)).join(' ')+'</div><div class="flow">'+(trip!=null&&trips[trip]?'<a class="link" href="#atlas/'+trips[trip].map+','+trip+',0">مسیر سفر</a>':mapLinks(m??battles[ids[0]]?.[1]??ids[0])) +eventMap45(m??battles[ids[0]]?.[1]??ids[0],times44[k])+(times44[k].tours411||[]).map(j=>a411('journeys/'+j,trips[j].name)).join('')+citation48(times44[k])+'</div></article>'
   }).join('')||'<p>رویدادی با این مشخصات پیدا نشد.</p>'
   $('more44').hidden=found.length<=max
  }
