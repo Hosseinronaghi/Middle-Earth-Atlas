@@ -132,7 +132,7 @@ function show(){
  let list=results(clean($('q').value),page,$('work')?.value)
  $('count').textContent=num(list.length)+' نتیجه'
  $('results').innerHTML=(page==='stories'?list.join(''):renderRange(list,0))||'<p class="empty">نتیجه‌ای پیدا نشد. <button class="link" onclick="reset()">پاک کردن فیلترها</button></p>'
- afterResults47(list);if(!list.length)suggest417();if(page==='search')actorResults45();if(page==='archive')galleryState45();decorate();$('loadMore')?.remove()
+ afterResults47(list);if(!list.length)suggest417();if(page==='search'){actorResults45();search418()}if(page==='archive')galleryState45();decorate();$('loadMore')?.remove()
  let n=24
  if(page!=='stories'&&list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
 }
