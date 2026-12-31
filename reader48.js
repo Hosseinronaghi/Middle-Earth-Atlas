@@ -188,7 +188,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۱۶ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۱۷ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]

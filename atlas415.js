@@ -79,6 +79,7 @@ function links415(a){
  return flow411(a411('atlas/'+m+',-1','نقشهٔ '+charts[m].title)+route416(a)+a411('time','گاه‌شمار'),'کاوش فصل')+(events.length?'<details class="tr-toc"><summary>رخدادهای مشترک شخصیت‌های فصل</summary>'+events.slice(0,10).map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join('')+'</details>':'')
 }
 edit416()
+edit417()
 const qa415=Object.entries(tales413).flatMap(([k,a])=>a.parts.flatMap(([kind,title,body,refs],n)=>kind===1?[{k,n,title,body,refs}]:[]))
 function questionsLink415(){return '<div class="flow">'+a411('cosmos/questions','رازها و پرسش‌های آردا · '+num(qa415.length)+' پرسش ←')+'</div>'}
 function questions415(){
@@ -100,23 +101,23 @@ function exportReader415(){
   const a=tales413[k].anchors,p=pos[k],m=marks[k]||[]
   if(a[p]||m.length)anchors[k]={pos:a[p]||null,marks:m.map(n=>a[n]).filter(Boolean)}
  }
- return {edition:416,size,height,pos,marks,last,anchors}
+ return {edition:417,size,height,pos,marks,last,anchors}
 }
 function validReader415(x){
  const dict=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
  const valid=(k,n)=>Number.isInteger(n)&&n>=0&&n<tales413[k].parts.length
- return dict(x)&&[415,416].includes(x.edition)&&[16,18,20,22,24].includes(x.size)&&[1.8,2.15,2.5].includes(x.height)&&(!x.last||Object.prototype.hasOwnProperty.call(tales413,x.last))&&['pos','marks','anchors'].every(t=>dict(x[t])&&Object.keys(x[t]).every(k=>Object.prototype.hasOwnProperty.call(tales413,k)))&&Object.entries(x.pos).every(([k,n])=>valid(k,n))&&Object.entries(x.marks).every(([k,v])=>Array.isArray(v)&&v.length<=tales413[k].parts.length&&v.every(n=>valid(k,n)))&&Object.entries(x.anchors).every(([k,v])=>dict(v)&&(!v.pos||tales413[k].anchors.includes(v.pos))&&Array.isArray(v.marks)&&v.marks.every(z=>tales413[k].anchors.includes(z)))
+ return dict(x)&&[415,416,417].includes(x.edition)&&[16,18,20,22,24].includes(x.size)&&[1.8,2.15,2.5].includes(x.height)&&(!x.last||Object.prototype.hasOwnProperty.call(tales413,x.last))&&['pos','marks','anchors'].every(t=>dict(x[t])&&Object.keys(x[t]).every(k=>Object.prototype.hasOwnProperty.call(tales413,k)))&&Object.entries(x.pos).every(([k,n])=>valid(k,n))&&Object.entries(x.marks).every(([k,v])=>Array.isArray(v)&&v.length<=tales413[k].parts.length&&v.every(n=>valid(k,n)))&&Object.entries(x.anchors).every(([k,v])=>dict(v)&&(!v.pos||tales413[k].anchors.includes(v.pos))&&Array.isArray(v.marks)&&v.marks.every(z=>tales413[k].anchors.includes(z)))
 }
 function migrate415(){
  const s=settings414
  for(const [k,a]of Object.entries(tales413)){
   const saved=s.anchors?.[k]
-  const old=n=>s.edition===416?n:s.edition===415&&a.pre416?a.anchors.indexOf(a.pre416[n]):s.edition===415?n:a.legacy?a.anchors.indexOf(a.legacy[n]):n
+  const old=n=>s.edition===417?n:s.edition===415&&a.pre416?a.anchors.indexOf(a.pre416[n]):!s.edition&&a.legacy?a.anchors.indexOf(a.legacy[n]):a.anchors.indexOf(a.before417[n])
   const n=saved?.pos?a.anchors.indexOf(saved.pos):old(s.pos[k])
   if(Number.isInteger(n)&&a.parts[n])s.pos[k]=n;else delete s.pos[k]
   s.marks[k]=unique415((Array.isArray(saved?.marks)?saved.marks.map(z=>a.anchors.indexOf(z)):Array.isArray(s.marks[k])?s.marks[k].map(old):[]).filter(x=>Number.isInteger(x)&&x>=0&&a.parts[x]))
  }
- s.edition=416
+ s.edition=417
 }
 migrate415()
 const warEvent415={}

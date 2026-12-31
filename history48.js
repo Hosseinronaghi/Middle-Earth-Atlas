@@ -226,8 +226,9 @@ function calendarTools48(a){
   const kind=select('دقت تاریخ','precision48',Object.entries(kinds48).filter(([k])=>a===-1||k!=='screen'))
   const scope=select('نوع روایت','scope416',[['event','تاریخ کتاب‌ها'],['stop','ایستگاه‌های سفر'],['screen','اقتباس']].filter(([key])=>a===-1||key!=='screen'))
   kind.add(new Option('روز مشخص','day'))
+  kind.add(new Option('بازهٔ روزها','days'))
   kind.add(new Option('فقط ترتیب سفر','sequence'))
-  return e=>(!scope.value||scope.value===(e.a===5?'screen':e.station414?'stop':'event'))&&(!kind.value||(kind.value==='day'?e.date416.accuracy==='روز مشخص':kind.value==='sequence'?e.date416.accuracy==='ترتیب سفر':kind.value===e.kind48))
+  return e=>(!scope.value||scope.value===(e.a===5?'screen':e.station414?'stop':'event'))&&(!kind.value||(kind.value==='day'?e.date416.accuracy==='روز مشخص':kind.value==='sequence'?e.date416.accuracy==='ترتیب سفر':kind.value==='days'?e.date416.accuracy==='بازهٔ روزها':kinds48[kind.value]===e.date416.accuracy))
  }
  const w=select('فیلم یا فصل','work48',works43.map((t,j)=>[j,work43(String(j))]).concat([['war','جنگ روهیریم']]))
  const n=select('قسمت','ep48',Array.from({length:8},(_,i)=>[i+1,'قسمت '+num(i+1)]))
