@@ -42,7 +42,7 @@ wars414.sort((a,b)=>a[1]-b[1])
 const battles414=data.flatMap((x,i)=>x[0]==='نبرد'?[i]:[])
 const era414=['پیش از خورشید','دوران اول','دوران دوم','دوران سوم']
 const warFind414=s=>clean(s).replace(/اوسگیلیات/g,'اوزگیلیات').replace(/[‌\sـ]/g,'').replace(/روهیروم|روهیریم|روهیریان|rohirrim/gi,'روهیریم')
-const warHit414=(w,q)=>warFind414([w[0],w[2],w[3],w[4],...w.slice(5,8),...campaigns415[w[0]].flat(),...sides415[w[0]].flat(4),...front415[w[0]].slice(2),w[0]==='rohirrim'?'زمستان بلند زمستان طولانی Long Winter Helm Hammerhand Wulf Frealaf':'',...w[8].map(i=>data[i].slice(1,3).join(' '))].join(' ')).includes(warFind414(q))
+const warHit414=(w,q)=>warFind414([w[0],w[2],w[3],w[4],...w.slice(5,8),...campaigns415[w[0]].flat(),...sides415[w[0]].flat(4),...front415[w[0]].slice(2),w[0]==='isengard'?'هلمز دیپ هورنبرگ':w[0]==='rohirrim'?'جنگ هلم هلمز دیپ هورنبرگ زمستان بلند زمستان طولانی Long Winter Helm Hammerhand Wulf Frealaf':'',...w[8].map(i=>data[i].slice(1,3).join(' '))].join(' ')).includes(warFind414(q))
 const warLinks414=i=>flow411(wars414.filter(w=>w[8].includes(i)).map(w=>a411('wars/'+w[0],w[2])).join(''),'در جنگ‌ها')
 function warPage414(sub){
  const w=wars414.find(r=>r[0]===sub)
@@ -67,8 +67,8 @@ function warPage414(sub){
  const filter=()=>{
   let v=$('warAge').value,q=$('warQ').value
   let ws=wars414.filter(w=>(!v||w[1]===+v)&&warHit414(w,q))
-  let bs=battles414.filter(i=>(!v||+v===(i===86?3:i<569||i>=960&&i<=972?1:[569,570,973,974,975].includes(i)?2:3))&&(!q||warFind414(data[i].slice(1,3).join(' ')).includes(warFind414(q))||ws.some(w=>w[8].includes(i))))
-  $('warList').innerHTML='<h2>'+num(ws.length)+' پرونده · '+num(bs.length)+' نبرد</h2><div class="tr-grid tr-wide">'+ws.map(w=>'<a class="sheet warCard" href="#wars/'+w[0]+'"><small>'+era414[w[1]]+' · '+w[3]+'</small><strong>'+w[2]+' ←</strong><span>'+w[4]+'</span></a>').join('')+'</div>'+(bs.length?'<h2 id="listBattles415">فهرست نبردها</h2><div class="tr-grid tr-wide">'+bs.map(i=>'<a href="#item/'+i+'" class="sheet warCard"><strong>'+data[i][1]+' ←</strong><span>'+esc(battles[i]?.[2]||data[i][3])+'</span></a>').join('')+'</div>':'')+(!ws.length&&!bs.length?'<p>نام کوتاه‌تر یا دوران دیگری را امتحان کنید.</p>':'')
+  let bs=battles414.filter(i=>(!v||+v===(i===86?3:i<569||i>=960&&i<=972?1:[569,570,973,974,975].includes(i)?2:3))&&(matchBattle416(i,q)))
+  $('warList').innerHTML=(['هلمزدیپ','هورنبرگ','hornburg'].includes(warFind414(q))?flow411(linkId(483)+linkId(484),'مکان‌ها'):'')+'<h2>'+num(ws.length)+' پرونده · '+num(bs.length)+' نبرد</h2><div class="tr-grid tr-wide">'+ws.map(w=>'<a class="sheet warCard" href="#wars/'+w[0]+'"><small>'+era414[w[1]]+' · '+w[3]+'</small><strong>'+w[2]+' ←</strong><span>'+w[4]+'</span></a>').join('')+'</div>'+(bs.length?'<h2 id="listBattles415">فهرست نبردها</h2><div class="tr-grid tr-wide">'+bs.map(i=>'<a href="#item/'+i+'" class="sheet warCard"><strong>'+data[i][1]+' ←</strong><span>'+esc(battles[i]?.[2]||data[i][3])+'</span></a>').join('')+'</div>':'')+(!ws.length&&!bs.length?'<p>نام کوتاه‌تر یا دوران دیگری را امتحان کنید.</p>':'')
  }
  $('toBattles415').onclick=()=>($('listBattles415')||$('warList')).scrollIntoView({block:'start'})
  $('warQ').oninput=filter;$('warAge').onchange=filter;filter()

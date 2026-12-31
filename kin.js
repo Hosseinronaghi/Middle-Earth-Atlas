@@ -43,7 +43,7 @@ function kinChart(f,focus,rows){
   let n=data[i][1].split(' / ')[0]
   nodes+='<a href="#tree/'+f+','+i+'"><rect x="'+(x-71)+'" y="'+(y-21)+'" rx="14" width="142" height="42" fill="'+(+i===focus?'var(--accent)':'var(--soft)')+'"/><image href="thumb/face'+i+'.webp" width="32" height="32" x="'+(x+33)+'" y="'+(y-16)+'" preserveAspectRatio="xMidYMid slice" style="clip-path:circle(49%)"/><text text-anchor="middle" x="'+(x-17)+'" y="'+(y+5)+'" font-size="'+Math.min(14,156/n.length)+'" fill="'+(+i===focus?'var(--paper)':'var(--ink)')+'">'+n+'</text></a>'
  }
- return '<div class="flow"><button id="treeIn" class="pill" aria-label="بزرگ کردن تبارنامه">+</button><button id="treeOut" class="pill" aria-label="کوچک کردن تبارنامه">−</button><button class="link" id="fitTree">نمای کامل</button></div><div class="genealogy"><svg id="kin" width="'+w+'" viewBox="0 0 '+w+' '+h+'"><g stroke="var(--gold)" stroke-width="1.6" fill="none">'+edges+'</g>'+nodes+'</svg></div>'
+ return '<div class="flow"><button id="treeIn" class="pill" aria-label="بزرگ کردن تبارنامه">+</button><button id="treeOut" class="pill" aria-label="کوچک کردن تبارنامه">−</button><button class="link" id="fitTree">نمای کامل</button></div><div class="genealogy" role="region"><svg id="kin" width="'+w+'" viewBox="0 0 '+w+' '+h+'"><g stroke="var(--gold)" stroke-width="1.6" fill="none">'+edges+'</g>'+nodes+'</svg></div>'
 }
 const plainFamily=features.tree[3]
 features.tree[3]=sub=>{

@@ -43,7 +43,7 @@ function reading414(k,a){
  const found=a.parts[s.pos[k]]?s.pos[k]:0
  const pending=pending414?.[0]===k?pending414[1]:null
  pending414=null
- target.insertAdjacentHTML('beforebegin','<div class="bar414"><button type="button" id="resume414" '+(found?'':'hidden')+'>ادامه از بند '+num(found+1)+'</button><button id="smaller414" aria-label="کوچک‌تر کردن متن">الف−</button><button id="larger414" aria-label="بزرگ‌تر کردن متن">الف+</button><button id="gap414">فاصلهٔ سطر</button><span id="status414" aria-live="polite"></span></div><div class="track414"><div></div></div><div class="tr-links" id="marks414"></div>')
+ target.insertAdjacentHTML('beforebegin','<div class="bar414"><button type="button" id="resume414" '+(found?'':'hidden')+'>ادامه از بند '+num(found+1)+'</button><button id="smaller414" aria-label="الف− کوچک‌تر کردن متن">الف−</button><button id="larger414" aria-label="الف+ بزرگ‌تر کردن متن">الف+</button><button id="gap414">فاصلهٔ سطر</button><span id="status414" aria-live="polite"></span></div><div class="track414"><div></div></div><div class="tr-links" id="marks414"></div>')
  const draw=()=>{
   root.style.setProperty('--read-size',s.size+'px');root.style.setProperty('--read-gap',String(s.height))
   $('smaller414').disabled=s.size<=16;$('larger414').disabled=s.size>=24

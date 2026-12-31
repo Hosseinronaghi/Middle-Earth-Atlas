@@ -20,7 +20,7 @@ const byId=i=>profileImages[i]||extraPhotos[i]||rel[i]||['r','h','l','x'].map(t=
 const focal={'0h':32,'0l':30,'1h':23,'1r':43,'2h':62,'3h':49,'4r':69,'5r':69,'7l':69,'8r':56,'9l':43,'10h':43,'11h':60,'12h':58,'13h':70,'13l':40,'14h':31,'15h':40,'17h':64,'19h':33,'20h':72,'24l':53,'25l':43,'26l':36,'28l':30,'30l':62,'33l':49,'33r':43,'35r':51,'37r':65,'38r':65,'41r':72}
 const img=(k,alt='',eager=false)=>'<img style="--x:'+(focal[k]||50)+'%" '+(eager?'':'loading="lazy"')+' decoding="async" src="'+(eager?'img/':'thumb/')+k+'.webp" alt="'+esc(alt||name(k))+'">'
 const ext=(url,txt)=>'<a class="link" rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+txt+' <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>'
-const clean=s=>String(s).normalize('NFKD').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/\s+(XII|XI|IX|VIII|VII|VI|IV|V|III|II|X|I)(?=\s|$|\()/gi,(_,n)=>String(['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].indexOf(n.toUpperCase()))).replace(/[\u0300-\u036f\u064B-\u065f]/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\s‌’'ـ-]/g,'').toLowerCase().replace(/اسپیگل/g,'اسمیگل').replace(/گاندالف/g,'گندالف').replace(/سایرون|سارون/g,'ساورون')
+const clean=s=>unify416(String(s).normalize('NFKD').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/\s+(XII|XI|IX|VIII|VII|VI|IV|V|III|II|X|I)(?=\s|$|\()/gi,(_,n)=>String(['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].indexOf(n.toUpperCase()))).replace(/[\u0300-\u036f\u064B-\u065f]/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\s‌’'ـ-]/g,'').toLowerCase().replace(/اسپیگل/g,'اسمیگل').replace(/گاندالف/g,'گندالف').replace(/سایرون|سارون/g,'ساورون'))
 function theme(n){document.documentElement.dataset.theme=n;let dark=n==='dark';$('mode').innerHTML=ico(dark?'sun':'moon');$('mode').title=dark?'حالت روز':'حالت شب';$('mode').setAttribute('aria-label',$('mode').title)}
 theme(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))
 $('mode').onclick=()=>{let n=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(n);try{localStorage.atlasTheme=n}catch{}}
@@ -41,7 +41,7 @@ function home(){
 }
 function photoButtons(i,full=false){
  const a=byId(i).slice(0,3)
- return '<div class="pics '+(isFace(a[0])?'faceCover'+(full?' fullFace':''):a.length>1?'multi':'')+'">'+a.map(k=>'<button onclick="openPic(\''+k+'\','+i+')" aria-label="بزرگ‌نمایی '+name(k)+'">'+img(k,'',full)+'<span>'+esc((i>=88&&i<=92)||i===85?name(k):(isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':k.startsWith('v')?photos[k][0]:photos[k][3])+'</span></button>').join('')+'</div>'
+ return '<div class="pics '+(isFace(a[0])?'faceCover'+(full?' fullFace':''):a.length>1?'multi':'')+'">'+a.map(k=>'<button onclick="openPic(\''+k+'\','+i+')" aria-label="'+esc((i>=88&&i<=92)||i===85?name(k):(isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':k.startsWith('v')?photos[k][0]:photos[k][3])+ ' · بزرگ‌نمایی '+esc(name(k))+'">'+img(k,'',full)+'<span>'+esc((i>=88&&i<=92)||i===85?name(k):(isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':k.startsWith('v')?photos[k][0]:photos[k][3])+'</span></button>').join('')+'</div>'
 }
 function card(i,full=false){
  let [type,n,en,tags,p]=data[i]
@@ -101,6 +101,7 @@ function results(q,pg,work){
   let [t,n,en,w]=data[i]
   if(pg==='people'&&group!=='روابط'){
    if(!ids43.includes(i)||!accepts43(i))continue
+   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!newLives416[i])continue
    if($('full415')?.getAttribute('aria-pressed')==='true'&&!tales413['l'+i])continue
    if(work&&!roles43(i).some(r=>works[group43(r[1])]===work))continue
    if(group==='مشترک‌ها'&&new Set(roles43(i).map(r=>group43(r[1]))).size<2)continue
@@ -135,7 +136,7 @@ function show(){
  let n=24
  if(page!=='stories'&&list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
 }
-function reset(){$('full415')?.setAttribute('aria-pressed','false');clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
+function reset(){$('fresh416')?.setAttribute('aria-pressed','false');$('full415')?.setAttribute('aria-pressed','false');clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
 function filters(){
  let options={people:['شخصیت‌ها','مشترک‌ها','روابط'],world:['','حلقه','گوهر','سلاح','اشیا','موجودات','نژاد','حکومت','نبرد','زبان و خط','تاریخ','تفاوت'],stories:['',...works],quotes:['',...works.slice(0,3)],archive:['','تصویرسازی',screenTitle43,'فیلم‌ها','سریال','تصویرگری',atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس','نمای چند سوژه','تصویر مرتبط','پوستر','نمای اثر','اقتباس','قاب قسمت‌ها','تبلیغاتی','منشأ نامطمئن','بازآفرینی پرجزئیات','کیفیت بالا','آرشیو قدیمی',]}[page]||[]
  $('filters').innerHTML=options.map(o=>'<button class="chip '+(o===group?'active':'')+'">'+(o||'همه')+'</button>').join('')
@@ -184,4 +185,4 @@ function draw45(){
  if(!protect()&&page==='stories'&&sub&&$('s'+sub)){$('s'+sub).open=true;$('s'+sub).scrollIntoView()}
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(el)actions[el.dataset.action]?.(el)})
-reindex();buildIndexes();boot();migrate411();init45();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()
+reindex();buildIndexes();boot();migrate411();init45();index416();timeIndex416();init416();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()

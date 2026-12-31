@@ -84,7 +84,7 @@ function choose45(label,items,onpick){
 }
 function chooser45(el,title){
  if(!el)return
- const b=document.createElement('button');b.className='filterSearch45';b.type='button';b.innerHTML=ico('search',17)+' جست‌وجو';b.setAttribute('aria-label',title)
+ const b=document.createElement('button');b.className='filterSearch45';b.type='button';b.innerHTML=ico('search',17)+' جست‌وجو';b.setAttribute('aria-label','جست‌وجو · '+title)
  b.onclick=()=>choose45(title,Array.from(el.options,o=>[o.value,o.textContent+(el.id==='root43'?' · '+data[o.value][2]:'')]),v=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))})
  const wrap=document.createElement('div');wrap.className='choose45';el.replaceWith(wrap);wrap.append(el,b)
 }

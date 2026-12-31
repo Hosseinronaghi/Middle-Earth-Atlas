@@ -76,8 +76,9 @@ function sourceLink415(k){
 }
 function links415(a){
  const m=a.map415,r=tours411[a.route415],events=unique415(a.ids.flatMap(i=>forItem44.get(i)||[])).filter(n=>!times44[n].station414&&times44[n].a<5&&!(n in merged47)&&times44[n].ids.filter(i=>a.ids.includes(i)).length>=2).sort(orderTimes44)
- return flow411(a411('atlas/'+m+',-1','نقشهٔ '+charts[m].title)+a411('journeys/'+r.id,'سفر مرتبط · '+r.name)+a411('time','گاه‌شمار'),'کاوش فصل')+(events.length?'<details class="tr-toc"><summary>رخدادهای مشترک شخصیت‌های فصل</summary>'+events.slice(0,10).map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join('')+'</details>':'')
+ return flow411(a411('atlas/'+m+',-1','نقشهٔ '+charts[m].title)+route416(a)+a411('time','گاه‌شمار'),'کاوش فصل')+(events.length?'<details class="tr-toc"><summary>رخدادهای مشترک شخصیت‌های فصل</summary>'+events.slice(0,10).map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join('')+'</details>':'')
 }
+edit416()
 const qa415=Object.entries(tales413).flatMap(([k,a])=>a.parts.flatMap(([kind,title,body,refs],n)=>kind===1?[{k,n,title,body,refs}]:[]))
 function questionsLink415(){return '<div class="flow">'+a411('cosmos/questions','رازها و پرسش‌های آردا · '+num(qa415.length)+' پرسش ←')+'</div>'}
 function questions415(){
@@ -99,23 +100,23 @@ function exportReader415(){
   const a=tales413[k].anchors,p=pos[k],m=marks[k]||[]
   if(a[p]||m.length)anchors[k]={pos:a[p]||null,marks:m.map(n=>a[n]).filter(Boolean)}
  }
- return {edition:415,size,height,pos,marks,last,anchors}
+ return {edition:416,size,height,pos,marks,last,anchors}
 }
 function validReader415(x){
  const dict=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
  const valid=(k,n)=>Number.isInteger(n)&&n>=0&&n<tales413[k].parts.length
- return dict(x)&&x.edition===415&&[16,18,20,22,24].includes(x.size)&&[1.8,2.15,2.5].includes(x.height)&&(!x.last||Object.prototype.hasOwnProperty.call(tales413,x.last))&&['pos','marks','anchors'].every(t=>dict(x[t])&&Object.keys(x[t]).every(k=>Object.prototype.hasOwnProperty.call(tales413,k)))&&Object.entries(x.pos).every(([k,n])=>valid(k,n))&&Object.entries(x.marks).every(([k,v])=>Array.isArray(v)&&v.length<=tales413[k].parts.length&&v.every(n=>valid(k,n)))&&Object.entries(x.anchors).every(([k,v])=>dict(v)&&(!v.pos||tales413[k].anchors.includes(v.pos))&&Array.isArray(v.marks)&&v.marks.every(z=>tales413[k].anchors.includes(z)))
+ return dict(x)&&[415,416].includes(x.edition)&&[16,18,20,22,24].includes(x.size)&&[1.8,2.15,2.5].includes(x.height)&&(!x.last||Object.prototype.hasOwnProperty.call(tales413,x.last))&&['pos','marks','anchors'].every(t=>dict(x[t])&&Object.keys(x[t]).every(k=>Object.prototype.hasOwnProperty.call(tales413,k)))&&Object.entries(x.pos).every(([k,n])=>valid(k,n))&&Object.entries(x.marks).every(([k,v])=>Array.isArray(v)&&v.length<=tales413[k].parts.length&&v.every(n=>valid(k,n)))&&Object.entries(x.anchors).every(([k,v])=>dict(v)&&(!v.pos||tales413[k].anchors.includes(v.pos))&&Array.isArray(v.marks)&&v.marks.every(z=>tales413[k].anchors.includes(z)))
 }
 function migrate415(){
  const s=settings414
  for(const [k,a]of Object.entries(tales413)){
   const saved=s.anchors?.[k]
-  const old=n=>s.edition===415?n:a.legacy?a.anchors.indexOf(a.legacy[n]):n
+  const old=n=>s.edition===416?n:s.edition===415&&a.pre416?a.anchors.indexOf(a.pre416[n]):s.edition===415?n:a.legacy?a.anchors.indexOf(a.legacy[n]):n
   const n=saved?.pos?a.anchors.indexOf(saved.pos):old(s.pos[k])
   if(Number.isInteger(n)&&a.parts[n])s.pos[k]=n;else delete s.pos[k]
   s.marks[k]=unique415((Array.isArray(saved?.marks)?saved.marks.map(z=>a.anchors.indexOf(z)):Array.isArray(s.marks[k])?s.marks[k].map(old):[]).filter(x=>Number.isInteger(x)&&x>=0&&a.parts[x]))
  }
- s.edition=415
+ s.edition=416
 }
 migrate415()
 const warEvent415={}
@@ -165,6 +166,13 @@ function warTimes415(w){
 }
 const dates415={
  0:['۲۳ سپتامبر ۳۰۱۸','۲۹ سپتامبر ۳۰۱۸','۲۵ اکتبر ۳۰۱۸','۱۳ تا ۱۵ ژانویهٔ ۳۰۱۹','۱۵ ژانویه تا ۱۶ فوریهٔ ۳۰۱۹','۲۶ فوریهٔ ۳۰۱۹','۱ و ۲ مارس ۳۰۱۹','۵ مارس ۳۰۱۹','۷ مارس ۳۰۱۹','۱۳ تا ۱۵ مارس ۳۰۱۹','۲۵ مارس ۳۰۱۹'],
+ 20:['۵ اکتبر','۶ اکتبر','۲۸ اکتبر','۳۰ اکتبر','۳ نوامبر','۳ نوامبر'],
+ 24:['۲۳ سپتامبر','۲۳ سپتامبر','۲۴ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر'],
+ 27:['۲۵ دسامبر ۳۰۱۸','','۱۱ و ۱۲ ژانویهٔ ۳۰۱۹','۱۱ و ۱۲ ژانویهٔ ۳۰۱۹','۱۳ ژانویهٔ ۳۰۱۹','۱۳ تا ۱۵ ژانویهٔ ۳۰۱۹','۱۵ ژانویهٔ ۳۰۱۹','۱۵ ژانویهٔ ۳۰۱۹','۱۷ ژانویهٔ ۳۰۱۹'],
+ 28:['۲۹ فوریه','۱ و ۲ مارس','۵ مارس','۶ مارس','۷ و ۸ مارس','۱۰ مارس','۱۰ تا ۱۲ مارس','۱۳ مارس'],
+ 29:['۵ مارس','۶ مارس','','','۹ مارس','','','۹ مارس'],
+ 30:['۸ مارس','','','۱۰ مارس','۱۰ مارس','۱۲ مارس','۱۳ مارس','۱۳ مارس','۱۵ مارس'],
+ 31:['۷ مارس','۸ مارس','۸ مارس','','۱۱ مارس','','۱۳ مارس','۱۵ مارس'],
  2:['۲۳ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۶ سپتامبر','۲۸ سپتامبر','۲۹ سپتامبر','۶ اکتبر','','۲۰ اکتبر'],
  3:['۶ مارس','۷ مارس','۸ مارس','۸ مارس','۱۳ مارس','۱۵ مارس','۱۵ مارس','۲۵ مارس'],
  6:['۲۶ فوریه','۳۰ فوریه','۱ مارس','۲ مارس','۳ و ۴ مارس','۵ مارس'],
@@ -185,9 +193,9 @@ for(const r of tours411){
  for(const [j,s]of r.stations.entries()){
   const e=times44[s.record414],stamp=dates415[r.id]?.[j]
   if(stamp){
-   const value=stamp+(r.id===0?'':' '+r.year)
+   const value=stamp+([0,27].includes(r.id)?'':' '+r.year)
    e.year=value.includes('۳۰۱۸')?3018:r.id===21?3021:3019
-   e.y=value;e.kind48=stamp.includes('تا')?'range':'exact'
+   e.y=value;e.kind48=/ (تا|و) /.test(stamp)?'range':'exact'
    e.note48='سال‌شمار پیوست ب · تاریخ به تقویم متن است. ماه فوریه در این تقویم سی روز دارد.'
    s.date415=value
   }
@@ -206,7 +214,7 @@ function routeNotes415(r){
  const lines=r.stations.map((s,j)=>{
   const date=s.date415||times44[s.record414].y
   const other=(s.related415||[]).map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join('')
-  const label=s.date415?date:'ایستگاه '+num(j+1)+' · '+r.year
+  const label=s.date415?date+' · '+times44[s.record414].date416.accuracy:'ایستگاه '+num(j+1)+' · '+(r.age===5?'اقتباس':'ترتیب سفر')+' · '+r.year
   return '<li>'+a411(tourUrl411(r,j),data[s.place][1])+' '+a411('time/e'+s.record414,label)+'<p>'+esc(s.note)+'</p>'+(other?flow411(other,'هم‌زمان در همین مکان'):'')+'</li>'
  })
  return '<details class="sheet more415"><summary>تقویم و شواهد مسیر · '+num(lines.length)+' ایستگاه</summary><p>تاریخ روزها از پیوست ب است. در نبود روز مشخص، بازهٔ سفر یا ترتیب روایت آمده است. رخدادهای هم‌زمان ممکن است موضوع دیگری داشته باشند.</p><ol>'+lines.join('')+'</ol></details>'
@@ -254,6 +262,7 @@ function order415(key){
  return '<section class="fronts415"><h2>طرف‌های درگیر و نقش‌ها</h2><div>'+sides415[key].map(([team,members])=>'<section><h3>'+team+'</h3>'+members.map(([i,role])=>i==null?'<p>'+role+'</p>':'<a href="#item/'+i+'"><b>'+data[i][1]+' ←</b><span>'+role+'</span></a>').join('')+'</section>').join('')+'</div></section>'
 }
 function battleNote415(i){
+ if(fields416[i])return field416(i)
  const [key,people,p]=eventNotes415[i],w=wars414.find(x=>x[0]===key)
  return '<section class="sheet more415 battle415"><h2>سیر نبرد و پیامد آن</h2><p>'+p+'</p>'+flow411(people.map(linkId).join(''),'چهره‌های این رویداد')+a411('wars/'+key,'شرح جنگ و منابع · '+w[2]+' ←')+'</section>'
 }
@@ -282,7 +291,7 @@ function context415(sub){
   let add=''
   if(info){
    const [title,p,links,src]=info
-   add='<section class="sheet more415 geo415"><h2>'+title+'</h2><p>'+p+'</p>'+flow411(links.map(linkId).join(''))+'<small>مأخذ · '+src+'</small></section>'
+   add='<section class="sheet more415 geo415"><h2>'+title+'</h2><p>'+(info[4]?p.slice(0,-info[4].length)+'</p><p>'+info[4]:p)+'</p>'+flow411(links.map(linkId).join(''))+'<small>مأخذ · '+src+'</small></section>'
   }
   if(kind==='مکان'){
    const linked=Object.keys(eventNotes415).map(Number).filter(n=>battles[n]?.[1]===i)
