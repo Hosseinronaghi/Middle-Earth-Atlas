@@ -146,7 +146,7 @@ function init416(){
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&nav.classList.contains('open')&&!box.open){closeMenu();btn.focus({preventScroll:true});return}
   if(e.key!=='Tab'||!nav.classList.contains('open')||innerWidth>=1120||box.open)return
-  const list=[...nav.querySelectorAll('a[href]'),btn].filter(e=>e.getClientRects().length)
+  const list=[...nav.querySelectorAll('a[href],button'),btn].filter(e=>e.getClientRects().length)
   const n=list.indexOf(document.activeElement)
   e.preventDefault()
   list[n<0?0:(n+(e.shiftKey?-1:1)+list.length)%list.length]?.focus()
@@ -159,7 +159,7 @@ function init416(){
   if(protect()||box.open||!matchMedia('(hover:hover)').matches)return
   const a=e.target.closest('a[href^="#item/"]')
   const id=a&&/^#item\/(\d+)$/.exec(a.hash)?.[1],d=data[id]
-  if(!d||!['شخصیت','مکان'].includes(d[0])||a.closest('.card .pad,.dock45'))return
+  if(!d||!['شخصیت','مکان'].includes(d[0])||a.closest('.card .pad,.dock45,.term418,dialog'))return
   hide()
   timer=setTimeout(()=>{
    if(!a.isConnected)return

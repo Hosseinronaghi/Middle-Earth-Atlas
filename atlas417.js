@@ -83,7 +83,7 @@ function parallel417(e){
  }).join('')+'</details>'
 }
 const repository417='https://github.com/Hosseinronaghi/Middle-Earth-Atlas'
-const embedded417={v:'4.17',date:'2026-12-31',sizes:[283,285]}
+const embedded417={v:'4.18',date:'2027-01-01',sizes:[283,285]}
 let latest417=embedded417,loading417=false
 function linkSet417({v,date,sizes}){
  const tag='v'+v+'.0',url=repository417+'/releases/download/'+tag+'/Middle-Earth-Atlas-'+v
@@ -94,7 +94,7 @@ function linkSet417({v,date,sizes}){
 function downloads417(full=false){
  const h=full?'h1':'h2'
  const install=localApp?'<a class="chip" href="https://durin.ir/">باز کردن سایت</a>':'<button type="button" class="chip" id="install417">نصب نسخهٔ وب</button>'
- return '<section class="sheet delivery417"><div class="line"><'+h+'>دریافت اطلس</'+h+'>'+install+'</div><div id="release417">'+linkSet417(latest417)+'</div><p id="offline417" role="status"></p><details id="setup417" '+(full?'open':'')+'><summary>راهنمای نصب و بارگذاری</summary><p><b>اندروید</b>　فایل APK را مستقیماً روی دستگاه باز کنید. برای ارتقا از ۴.۱۶ نیازی به حذف برنامه نیست. پیش از هرگونه حذف، از بخش تنظیمات نسخهٔ پشتیبان بگیرید.</p><p><b>نصب وب</b>　در مرورگر اندروید یا رایانه، از منوی مرورگر «نصب برنامه» را بزنید. در سافاری آیفون، اشتراک‌گذاری و سپس «افزودن به صفحهٔ اصلی» را انتخاب کنید. برای دریافت همهٔ داده‌های آفلاین به '+a411('settings','تنظیمات','link')+' بروید.</p><p><b>هاست</b>　زیپ وب را استخراج کنید و همهٔ فایل‌ها و پوشه‌ها را در کنار <bdi>index.html</bdi> نگه دارید. برای نصب و استفادهٔ آفلاین به HTTPS نیاز دارید.</p></details></section>'
+ return '<section class="sheet delivery417"><div class="line"><'+h+'>دریافت اطلس</'+h+'>'+install+'</div><div id="release417">'+linkSet417(latest417)+'</div><p id="offline417" role="status"></p><details id="setup417" '+(full?'open':'')+'><summary>راهنمای نصب و بارگذاری</summary><p><b>اندروید</b>　فایل APK را مستقیماً روی دستگاه باز کنید. برای ارتقا از ۴.۱۷ نیازی به حذف برنامه نیست. پیش از هرگونه حذف، از بخش تنظیمات نسخهٔ پشتیبان بگیرید.</p><p><b>نصب وب</b>　در مرورگر اندروید یا رایانه، از منوی مرورگر «نصب برنامه» را بزنید. در سافاری آیفون، اشتراک‌گذاری و سپس «افزودن به صفحهٔ اصلی» را انتخاب کنید. برای دریافت همهٔ داده‌های آفلاین به '+a411('settings','تنظیمات','link')+' بروید.</p><p><b>هاست</b>　زیپ وب را استخراج کنید و همهٔ فایل‌ها و پوشه‌ها را در کنار <bdi>index.html</bdi> نگه دارید. برای نصب و استفادهٔ آفلاین به HTTPS نیاز دارید.</p></details></section>'
 }
 function offline417(){
  const s=$('offline417');if(s)s.textContent=navigator.onLine?'':'برای دریافت فایل‌ها به اینترنت وصل شوید.'
@@ -112,7 +112,7 @@ function bind417(){
  fetch('https://api.github.com/repos/Hosseinronaghi/Middle-Earth-Atlas/releases/latest',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).then(r=>{
   if(!r||r.prerelease||r.draft)return
   const v=/^v(\d+\.\d+)\.0$/.exec(r.tag_name)?.[1]
-  if(!v||!/^\d{4}-\d\d-\d\dT/.test(r.published_at))return
+  if(!v||v.split('.').map(Number).reduce((a,b)=>a*10000+b)<40018||!/^\d{4}-\d\d-\d\dT/.test(r.published_at))return
   const files=['Full.apk','Web.zip'].map(end=>r.assets.find(a=>a.name==='Middle-Earth-Atlas-'+v+'-'+end&&a.state==='uploaded'&&a.size>0))
   if(files.some(x=>!x))return
   latest417={v,date:r.published_at.slice(0,10),sizes:files.map(x=>Math.round(x.size/1e6))}

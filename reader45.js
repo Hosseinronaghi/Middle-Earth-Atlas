@@ -56,22 +56,22 @@ function init45(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){closeMenu();$('menu').focus()}})
  document.body.insertAdjacentHTML('beforeend','<nav class="dock45" aria-label="دسترسی سریع"></nav>')
 }
-const divisions45=[
- ['جست‌وجو و شناخت',['people','cosmos','actors','world','places','archive']],
- ['زمان و جغرافیا',['wars','journeys','atlas','time','cinema','stories']],
- ['خانواده و روابط',['tree','kinship','network','compare']],
- ['خواندن و نگهداری',['downloads','books','refs','quotes','saved','settings','road']]
-]
 function navigation45(){
- let active=page==='item'?'explore':page
- document.querySelector('.dock45').innerHTML=[['home','خانه','home'],['explore','کاوش','search'],['atlas','نقشه','atlas'],['saved','نشان‌ها','saved'],['more','بیشتر','menu']].map(([k,label,icon])=>{
+ let active=page
+ document.querySelector('.dock45').innerHTML=[['home','خانه','home'],['search','جست‌وجو','search'],['atlas','نقشه','atlas'],['saved','کتابخانه','saved'],['more','فهرست','menu']].map(([k,label,icon])=>{
   const current=active===k?' aria-current="page"':''
   const txt=ico(glyph[icon]?icon:'search',20)+'<span>'+label+'</span>'
   return k==='more'?'<button type="button" id="moreNav45" aria-label="بیشتر">'+txt+'</button>':'<a href="#'+k+'"'+current+'>'+txt+'</a>'
  }).join('')
- $('moreNav45').onclick=()=>{scrollTo(0,0);$('menu').click()}
+ $('moreNav45').onclick=()=>$('menu').click()
  const nav=$('nav')
- nav.innerHTML='<a href="#home" '+(page==='home'?'aria-current="page"':'')+'>'+ico('home',18)+' خانه</a>'+divisions45.map(([title,items])=>'<div class="section45"><b>'+title+'</b>'+items.map(t=>'<a href="#'+t+'" '+(page===t?'aria-current="page"':'')+'>'+ico(t,17)+sections[t][0]+'</a>').join('')+'</div>').join('')
+ nav.innerHTML='<a href="#home" '+(page==='home'?'aria-current="page"':'')+'>'+ico('home',18)+' خانه</a>'+nav418()+'<a href="#explore">همهٔ بخش‌ها</a>'
+ nav.onclick=e=>{
+  const b=e.target.closest('button[aria-controls]')
+  if(!b){if(e.target.closest('a'))closeMenu();return}
+  const sub=$(b.getAttribute('aria-controls'))
+  sub.hidden=!sub.hidden;b.setAttribute('aria-expanded',String(!sub.hidden))
+ }
  document.body.classList.toggle('rail45',innerWidth>=1120&&readPref('rail45',true))
  $('menu').onclick=()=>{
   if(innerWidth<1120){nav.classList.toggle('open');$('menu').setAttribute('aria-expanded',nav.classList.contains('open'));if(nav.classList.contains('open'))nav.querySelector('a[aria-current],a')?.focus()}
@@ -79,8 +79,8 @@ function navigation45(){
  }
  $('menu').setAttribute('aria-expanded',document.body.classList.contains('rail45'))
 }
-features.explore=['کاوش','دسترسی به همهٔ بخش‌ها',features.tree[2],()=>{
- main.innerHTML='<div class="center"><h1>کاوش در اطلس</h1><a href="#search" class="searchLink45">'+ico('search')+'جست‌وجوی نام، اثر یا مکان</a>'+divisions45.map(([t,items])=>'<section class="exploreGroup45"><h2>'+t+'</h2><div>'+items.map(k=>'<a href="#'+k+'">'+ico(k,24)+'<span><b>'+sections[k][0]+'</b><small>'+(sections[k][1]||'')+'</small></span></a>').join('')+'</div></section>').join('')+'</div>'
+features.explore=['بخش‌های اطلس','فهرست موضوعی',features.tree[2],()=>{
+ main.innerHTML='<div class="center"><h1>بخش‌های اطلس</h1><a href="#search" class="searchLink45">'+ico('search')+'جست‌وجو در اطلس</a>'+nav418(true)+'</div>'
 }]
 function front45(){
  const hero=main.querySelector('.hero'),tr=main.querySelector('.journeys'),resume=$('forget')?.parentElement
@@ -124,10 +124,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۷ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۸ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

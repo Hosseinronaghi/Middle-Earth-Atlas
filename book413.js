@@ -14,7 +14,7 @@ const AtlasReader413=(()=>{
  const related=(i)=>A['l'+i]?'<a class="tr-btn" href="'+hash('l'+i)+'">'+A['l'+i].name+'</a>':profile(i)
  function nav(isW){return '<div class="tr-nav">'+(standalone?'':'<a href="#stories">داستان‌ها</a>')+'<a href="'+hash('lives')+'" '+(!isW?'aria-current="page"':'')+'>شخصیت‌ها</a><a href="'+hash('cosmos')+'" '+(isW?'aria-current="page"':'')+'>جهان‌شناسی</a></div>'}
  const badge=k=>world(k)?'<span class="tr-n">'+digits(k.slice(1))+'</span>':'<img alt="" loading="lazy" src="'+img(k)+'">'
- function tile(k,mask=false){const a=A[k];return '<a class="tr-tile" href="'+hash(k)+'">'+badge(k)+'<span><b>'+a.name+'</b><small>'+(mask?groups[a.g]:a.title)+'</small></span></a>'}
+ function tile(k,mask=false){const a=A[k];return '<a class="tr-tile" href="'+hash(k)+'">'+badge(k)+'<span><b>'+a.name+'</b><small>'+(mask?groups[a.g]:world(k)?a.title.split('.')[0]+'.':a.title)+'</small></span></a>'}
  function tree(){
   return '<section class="tr-tree"><h2>از آفریننده تا ساکنان آردا</h2><p>برای خواندن هر شاخه، روی نامش بزنید.</p><a href="#item/689/life">ارو ایلوواتار<small>آفریننده</small></a><i></i><div class="tr-fork"><div><a href="#cosmos/w1">آینور<small>ارواح برخاسته از اندیشهٔ ارو</small></a><i></i><div class="tr-fork"><a href="#cosmos/w2">والار<small>بزرگان آردا</small></a><a href="#cosmos/w3">مایار<small>یاران والار</small></a></div></div><div><a href="#cosmos/w5">فرزندان ارو<small>نخست‌زادگان و پیروان</small></a><i></i><div class="tr-fork"><a href="#cosmos/w5">الف‌ها<small>مقید به عمر جهان</small></a><a href="#cosmos/w5">آدمیان<small>گذرا در جهان</small></a></div></div></div><p>این نمودار نسبت گروه‌ها را نشان می‌دهد. همهٔ آینور وارد جهان نشدند. <a href="#item/101/life">دورف‌ها چگونه پذیرفته شدند؟ ←</a></p></section>'
  }
