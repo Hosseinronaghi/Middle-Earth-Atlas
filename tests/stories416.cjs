@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
 const text=f=>fs.readFileSync('web/'+f+'.js','utf8')
-const scripts=['tales413','library414','wars414','edition415','lore416','atlas416'].map(text).concat(text('atlas415').split('function exportReader415')[0])
+const scripts=['tales413','library414','wars414','edition415','lore416','atlas416'].map(text).concat(text('atlas415').replace('edit417()','').split('function exportReader415')[0])
 const {a,b,ws,sides415,places415,eventNotes415,qa415,fields416,scenes416,geography416,newLives416}=vm.runInNewContext(scripts.join('\n;')+'\n;({a:tales413,b:books413,ws:wars414,sides415,places415,eventNotes415,qa415,fields416,scenes416,geography416,newLives416})',{data:Array.from({length:1031},()=>['','name']),features:{},milestones:[]})
 const count=x=>Object.keys(x).length
 assert.equal(count(a),95)

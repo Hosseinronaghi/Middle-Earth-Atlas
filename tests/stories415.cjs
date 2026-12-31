@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'),vm=require('node:vm')
 const source=n=>fs.readFileSync('web/'+n+'.js','utf8')
-const {a,b,ws,campaigns415,sides415,places415,eventNotes415,qa415}=vm.runInNewContext(source('tales413')+'\n'+source('library414')+'\n'+source('wars414')+'\n'+source('edition415')+'\n'+source('atlas415').replace('edit416()','').split('function exportReader415')[0]+'\n;({a:tales413,b:books413,ws:wars414,campaigns415,sides415,places415,eventNotes415,qa415})',{data:Array.from({length:1031},()=>['','name']),features:{},milestones:[]})
+const {a,b,ws,campaigns415,sides415,places415,eventNotes415,qa415}=vm.runInNewContext(source('tales413')+'\n'+source('library414')+'\n'+source('wars414')+'\n'+source('edition415')+'\n'+source('atlas415').replace('edit416()','').replace('edit417()','').split('function exportReader415')[0]+'\n;({a:tales413,b:books413,ws:wars414,campaigns415,sides415,places415,eventNotes415,qa415})',{data:Array.from({length:1031},()=>['','name']),features:{},milestones:[]})
 assert.equal(Object.keys(a).length,80)
 let lives=0,worlds=0,words=0
 for(const [k,v]of Object.entries(a)){

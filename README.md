@@ -1,18 +1,18 @@
 <div dir="rtl">
 
-# اطلس سرزمین میانه ۴.۱۶
+# اطلس سرزمین میانه ۴.۱۷
 
 **[اطلس در دورین](https://durin.ir/)** · **[باز کردن اطلس در مرورگر](https://hosseinronaghi.github.io/Middle-Earth-Atlas/)** · [جهان‌شناسی](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#cosmos) · [شخصیت‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#people/full) · [جنگ‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#wars)
 
-[اندروید کامل](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.16.0/Middle-Earth-Atlas-4.16-Full.apk) · [دانلود ZIP وب](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.16.0/Middle-Earth-Atlas-4.16-Web.zip) · [تغییرات و محدودیت‌ها](RELEASE-4.16.md) · [راهنمای هاست](web/README.txt)
+[مرکز دریافت](https://durin.ir/#downloads) · [اندروید کامل](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.17.0/Middle-Earth-Atlas-4.17-Full.apk) · [دانلود ZIP وب](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.17.0/Middle-Earth-Atlas-4.17-Web.zip) · [تغییرات و محدودیت‌ها](RELEASE-4.17.md) · [راهنمای هاست](web/README.txt)
 
-از فهرست شخصیت‌ها یک نام را انتخاب کنید. سرگذشت مفصل ۶۵ شخصیت در بخش «زندگی» در همان شناسنامه خوانده می‌شود. در بخش جنگ‌ها نام هر فرد کنار نقش او به شناسنامه پیوند دارد.
+از فهرست شخصیت‌ها یک نام را انتخاب کنید. سرگذشت مفصل ۷۳ شخصیت در بخش «زندگی» در همان شناسنامه خوانده می‌شود. در بخش جنگ‌ها نام هر فرد کنار نقش او به شناسنامه پیوند دارد.
 
 - `#wars/rohirrim` برای جنگ هلم و وولف
 - `#cinema/rohirrim` برای انیمیشن سال ۲۰۲۴
 - `#wars/isengard` برای جنگ زمان تئودن
 - `#cosmos` برای فهرست جهان‌شناسی
-- `#people/full` برای فیلتر ۶۵ شناسنامهٔ مفصل
+- `#people/full` برای فیلتر ۷۳ شناسنامهٔ مفصل
 - `#item/2/life` برای زندگی گندالف در شناسنامه‌اش
 - `#cosmos/questions` برای جست‌وجوی پرسش‌های شخصیت‌ها و جهان‌شناسی
 
@@ -28,15 +28,15 @@
  
 ## Source and verification
 
-The web/ directory contains the PWA, Persian content, fonts and full-size media. Android uses the same sources, with JavaScript transformed for older WebViews and compatibility helpers added by android/prepare416.cjs. Android package `ir.raha.middleearthatlas.v43`, version code 41600.
+The web/ directory contains the PWA, Persian content, fonts and full-size media. Android uses the same sources, with JavaScript transformed for older WebViews and compatibility helpers added by android/prepare417.cjs. Android package `ir.raha.middleearthatlas.v43`, version code 41700.
 
 To restore the published signed APK and reproduce the web download, run from a clean checkout with Python 3, Node.js 22 and npm. No signing key is needed for verification.
 
 ```bash
 (cd android && npm ci --no-audit --no-fund --ignore-scripts)
-python3 release-tools/restore416.py Middle-Earth-Atlas-4.16-Full.apk
-python3 release-tools/web44.py Middle-Earth-Atlas-4.16-Web.zip
-sha256sum -c dist/v4.16.0/SHA256SUMS
+python3 release-tools/restore417.py Middle-Earth-Atlas-4.17-Full.apk
+python3 release-tools/web44.py Middle-Earth-Atlas-4.17-Web.zip
+sha256sum -c dist/v4.17.0/SHA256SUMS
 ```
 
 For a new Android build, install Node.js 22, npm, JDK, zip, Python 3, Android platform 35 and build-tools 35.0.0. Use your own keystore on a clean device. A different certificate cannot update the distributed app.
@@ -53,5 +53,5 @@ bash android/build.sh
 unset KEYPASS
 ```
 
-Run `node tests/stories416.cjs` to validate the stories and `python3 -m http.server 8104 --directory web` to browse locally. See the 4.16 workflow for the complete package comparison.
+Run `node tests/stories417.cjs` to validate the stories and `python3 -m http.server 8104 --directory web` to browse locally. See the 4.17 workflow for the complete package comparison.
 

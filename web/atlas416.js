@@ -67,7 +67,7 @@ function unify416(s){
 }
 function index416(){
  for(let i=0;i<data.length;i++){
-  const other=[...named416(i)]
+  const other=[...named416(i),...({891:['ولف','وُلف'],46:['ریوندال','ریون دل'],0:['گالادریال'],7:['سیردان','کیردان'],252:['داین پا آهنین'],102:['یاوانّا'],20:['رادگاست','راداگاست قهوه ای']}[i]||[])]
   if(data[i][0]==='مکان')other.push(...data[i][1].split('/'),...(typeof aliases[i]==='string'?[aliases[i]]:[]))
   if(other.length)names46[i]=unique415([...(names46[i]||[]),...other.map(clean)])
  }
@@ -206,6 +206,9 @@ function navigation416(){
    ['فئا','روح شخص که با مرگ از تن جدا می‌شود.','w5'],
    ['هروآ','پیکر مادی در اصطلاح نوشته‌های مربوط به تن و روح.','w5']
   ].filter(([key])=>tales413[sub].parts.some(p=>p[2].includes(key)))
+  const term=tales413[sub].term417
+  const duplicate=glossary.findIndex(g=>g[0]===term[0]);if(duplicate>=0)glossary.splice(duplicate,1)
+  glossary.unshift(term)
   if(glossary.length)toc.insertAdjacentHTML('afterend','<details class="tr-toc"><summary>واژه‌های این فصل</summary><dl>'+glossary.map(([word,info,k])=>'<dt><b>'+word+'</b></dt><dd>'+info+' '+(k===sub?'':a411('cosmos/'+k,'فصل '+num(+k.slice(1))+' ←'))+'</dd>').join('')+'</dl></details>')
   const a=tales413[sub],last=root.querySelector('#tr-p'+(a.parts.length-1))
   if(last){last.open=true;last.classList.add('analysis416')}
@@ -263,12 +266,12 @@ function finish416(){
  }
  if(page==='places'||page==='wars'){
   const isPlace=page==='places',body=main.querySelector(isPlace?'h1':'#warQ')
-  const ids=Object.keys(isPlace?geography416:fields416).map(Number)
-  if(body&&!protect())(isPlace?body:body.parentNode).insertAdjacentHTML('afterend','<details class="topics416"><summary>'+(isPlace?'۴۰ مکان با جغرافیا و تاریخ تازه':'۱۲ نبرد با شرح مرحله‌به‌مرحله')+'</summary><div class="flow">'+ids.map(linkId).join('')+'</div></details>')
+  const ids=isPlace?[437,380,497,512,507,490,505,511]:[998,999,973,976,1032,988,572,573]
+  if(body&&!protect())(isPlace?body:body.parentNode).insertAdjacentHTML('afterend','<details class="topics416"><summary>'+(isPlace?'منتخب اطلس · هشت مکان':'منتخب اطلس · هشت نبرد')+'</summary><div class="flow">'+ids.map(linkId).join('')+'</div></details>')
  }
  if(page==='people'&&$('full415')){
   const link=$('full415')
-  link.insertAdjacentHTML('afterend','<button type="button" id="fresh416" class="chip" aria-pressed="false">سرگذشت‌های تازه · ۱۵</button>')
+  link.insertAdjacentHTML('afterend','<button type="button" id="fresh416" class="chip" aria-pressed="false">سرگذشت‌های تازه · ۸</button>')
   const fresh=$('fresh416')
   fresh.onclick=()=>{fresh.setAttribute('aria-pressed',fresh.getAttribute('aria-pressed')==='true'?'false':'true');link.setAttribute('aria-pressed','false');show()}
   link.addEventListener('click',()=>{fresh.setAttribute('aria-pressed','false')},true)
