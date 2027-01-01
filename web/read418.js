@@ -124,9 +124,10 @@ const groups418=[
  ['جهان‌شناسی','cosmos',['cosmos/questions']],
  ['دانشنامه','world',['books','refs','quotes','archive']],
  ['سینما','cinema',['actors','artists']],
+ ['حلقه‌ها','rings',['rings/one','rings/three','rings/seven','rings/nine','rings/other']],
  ['کتابخانهٔ من','saved',['downloads','settings','road']]
 ]
-const names418={people:'همهٔ شخصیت‌ها',places:'مکان‌ها',time:'گاه‌شمار و رویدادها',world:'نژادها، اشیا و سلاح‌ها',cosmos:'فصل‌های جهان‌شناسی','cosmos/questions':'پرسش‌ها و پاسخ‌ها',cinema:'فیلم‌ها و سریال‌ها',saved:'نشان‌ها، یادداشت‌ها و تاریخچه',journeys:'همهٔ مسیرها',wars:'جنگ‌ها و نبردها'}
+const names418={'rings/one':'یگانه','rings/three':'سه حلقهٔ الف‌ها','rings/seven':'هفت حلقهٔ دورف‌ها','rings/nine':'نه حلقهٔ انسان‌ها','rings/other':'دیگر انگشترها',people:'همهٔ شخصیت‌ها',places:'مکان‌ها',time:'گاه‌شمار و رویدادها',world:'نژادها، اشیا و سلاح‌ها',cosmos:'فصل‌های جهان‌شناسی','cosmos/questions':'پرسش‌ها و پاسخ‌ها',cinema:'فیلم‌ها و سریال‌ها',saved:'نشان‌ها، یادداشت‌ها و تاریخچه',journeys:'همهٔ مسیرها',wars:'جنگ‌ها و نبردها'}
 function nav418(expanded=false){
  const active=location.hash.slice(1).split('/')[0]
  const link=(key,name)=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+ico(key.split('/')[0],19)+esc(name||names418[key]||sections[key][0])+'</a>'
@@ -153,7 +154,7 @@ function home418(){
  const paths=main.querySelector('.journeys')
  if(paths)paths.before(node418('h2','سفرها و نقشه‌ها'))
  const shortcuts=node418('div','','short418')
- shortcuts.innerHTML='<a href="#wars">جنگ‌ها و نبردها</a><a href="#journeys">همهٔ مسیرها</a><a href="#saved">کتابخانهٔ من</a>'
+ shortcuts.innerHTML='<a href="#rings">حلقه‌ها</a><a href="#wars">جنگ‌ها و نبردها</a><a href="#journeys">همهٔ مسیرها</a><a href="#saved">کتابخانهٔ من</a>'
  primary.after(shortcuts)
 }
 function node418(tag,text='',cls=''){

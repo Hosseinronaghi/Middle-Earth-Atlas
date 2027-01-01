@@ -1,5 +1,5 @@
 'use strict'
-importScripts('./assets.js?v=4200')
+importScripts('./assets.js?v=4210')
 const base=self.registration.scope,prefix='middle-earth-'+base+'-'
 const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||f==='img/48r.webp'||f==='thumb/48r.webp')
@@ -20,7 +20,7 @@ async function put(c,f){
    ? new Response(PAGES[f],{headers:{"Content-Type":"text/html;charset=utf-8"}})
    : Object.prototype.hasOwnProperty.call(bundledIcons,f)
    ? new Response(Uint8Array.from(atob(bundledIcons[f]),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png'}})
-   : await fetch(url,{cache:f.startsWith('atlas-420-')?'force-cache':'default',credentials:'same-origin'})
+   : await fetch(url,{cache:f.startsWith('atlas-421-')?'force-cache':'default',credentials:'same-origin'})
  if(!res.ok||res.redirected||res.status!==200)throw Error(f)
  const b=await res.clone().arrayBuffer()
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)
@@ -128,8 +128,8 @@ self.addEventListener('fetch',e=>{
   if(f.endsWith('.webp')){
    const other=f.startsWith('img/')?f.replace(/^img\//,'thumb/'):f.replace(/^thumb\//,'img/')
    const preview=await c.match(locate(other))
-   const fallback=preview||await c.match(locate('icon.svg'))
-   if(!fallback)return Response.error()
+   const fallback=preview
+   if(!fallback||f.startsWith('img/'))return new Response('',{status:503,headers:{'Cache-Control':'no-store','X-Atlas-Image':'absent'}})
    const headers=new Headers(fallback.headers)
    headers.set('X-Atlas-Image',preview?'preview':'absent')
    headers.set('Cache-Control','no-store')

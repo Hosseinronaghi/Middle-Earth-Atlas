@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.raha.middleearthatlas.v43" android:versionName="4.20.0" android:versionCode="42000">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.raha.middleearthatlas.v43" android:versionName="4.21.0" android:versionCode="42100">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
 <application android:label="Lord Of The Rings" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@drawable/atlas" android:supportsRtl="true" android:allowBackup="false" android:usesCleartextTraffic="false">
 <activity android:name="ir.raha.middleearthatlas.AtlasActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize">
