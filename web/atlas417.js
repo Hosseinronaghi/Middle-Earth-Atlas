@@ -83,7 +83,7 @@ function parallel417(e){
  }).join('')+'</details>'
 }
 const repository417='https://github.com/Hosseinronaghi/Middle-Earth-Atlas'
-const embedded417={v:'4.18',date:'2027-01-01',sizes:[283,285]}
+const embedded417={v:'4.19',date:'2027-01-01',sizes:[283,289]}
 let latest417=embedded417,loading417=false
 function linkSet417({v,date,sizes}){
  const tag='v'+v+'.0',url=repository417+'/releases/download/'+tag+'/Middle-Earth-Atlas-'+v
@@ -106,13 +106,13 @@ function bind417(){
   if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();if((await prompt.userChoice)?.outcome==='accepted')return}catch{}}
   const el=$('setup417');if(el){el.open=true;el.querySelector('summary').focus();el.scrollIntoView({block:'center'})}
  }
- if(localApp||!navigator.onLine||loading417||location.protocol==='file:')return
+ if(page==='home'||localApp||!navigator.onLine||loading417||location.protocol==='file:')return
  loading417=true
  // Only adopt releases with matching full Android and hosting artifacts.
  fetch('https://api.github.com/repos/Hosseinronaghi/Middle-Earth-Atlas/releases/latest',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).then(r=>{
   if(!r||r.prerelease||r.draft)return
   const v=/^v(\d+\.\d+)\.0$/.exec(r.tag_name)?.[1]
-  if(!v||v.split('.').map(Number).reduce((a,b)=>a*10000+b)<40018||!/^\d{4}-\d\d-\d\dT/.test(r.published_at))return
+  if(!v||v.split('.').map(Number).reduce((a,b)=>a*10000+b)<40019||!/^\d{4}-\d\d-\d\dT/.test(r.published_at))return
   const files=['Full.apk','Web.zip'].map(end=>r.assets.find(a=>a.name==='Middle-Earth-Atlas-'+v+'-'+end&&a.state==='uploaded'&&a.size>0))
   if(files.some(x=>!x))return
   latest417={v,date:r.published_at.slice(0,10),sizes:files.map(x=>Math.round(x.size/1e6))}

@@ -98,6 +98,7 @@ function front45(){
 }
 const actorMatch45=q=>{const x=clean(q);return x.length<2?[]:Object.keys(actors43).filter(k=>actors43[k].slice(0,2).some(v=>clean(v).includes(x)))}
 function route(){
+ clear419()
  const oldLife=location.hash.match(/^#stories\/l(\d+)$/)
  if(oldLife&&tales413['l'+oldLife[1]])history.replaceState(history.state,'','#item/'+oldLife[1]+'/life')
  if(location.hash==='#stories/lives')history.replaceState(history.state,'','#people/full')
@@ -124,10 +125,10 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();recover45(history.state?.snap)
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۸ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۹ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

@@ -1,9 +1,9 @@
 {
-  "name": "اطلس سرزمین میانه · ۴.۱۸",
+  "name": "اطلس سرزمین میانه · ۴.۱۹",
   "short_name": "سرزمین میانه",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#103e35",
@@ -25,23 +25,23 @@
   "shortcuts": [
     {
       "name": "شخصیت‌ها",
-      "url": "./index.html#people"
+      "url": "./#people"
     },
     {
       "name": "جهان‌شناسی",
-      "url": "./index.html#cosmos"
+      "url": "./#cosmos"
     },
     {
       "name": "گاه‌شمار",
-      "url": "./index.html#time"
+      "url": "./#time"
     },
     {
       "name": "نقشه‌ها",
-      "url": "./index.html#atlas"
+      "url": "./#atlas"
     },
     {
       "name": "نشان‌ها",
-      "url": "./index.html#saved"
+      "url": "./#saved"
     }
   ]
 }

@@ -221,13 +221,13 @@ function simplify418(root){
   const h=part.querySelector('summary,h2')
   h.querySelector('em,small')?.remove()
   if(part.matches('.tr-qa')){
-   part.open=true
+   part.open=false
    if(!faq){
     faq=node418('h2','پرسش‌ها و توضیحات بیشتر','faq418')
     part.before(faq)
    }
   }
-  list.push([part,h.textContent])
+  if(!part.matches('.tr-qa')||heading&&part===faq?.nextElementSibling)list.push([part,part.matches('.tr-qa')?'پرسش‌ها و توضیحات بیشتر':h.textContent])
   const save=part.querySelector('.save414')
   if(save){
    const title=h.textContent
@@ -280,7 +280,7 @@ function person418(root,i){
   else links.remove()
  }
  const badges=pad.querySelector('.badges45')
- const facts=facts418([['تبار',i===2||i===3||i===8||i===12||i===20||i===121||i===730?'مایار':bio[0]],['نام نخست',({2:'اولورین',13:'اسمیگول',112:'ملکور'})[i]],['جایگاه',skills418[i]?.[0]],['دوران',badges?.children[1]?.textContent],['روایت',badges?.children[2]?.textContent?.replace('روایت ','')]])
+ const facts=facts418([['تبار',i===2||i===3||i===8||i===12||i===20||i===121||i===730?'مایار':bio[0]],['نام نخست',({2:'اولورین',13:'اسمیگول',112:'ملکور'})[i]],['جایگاه',skills418[i]?.[0]||tales413['l'+i]?.role419],['دوران',badges?.children[1]?.textContent],['روایت',badges?.children[2]?.textContent?.replace('روایت ','')]])
  badges?.remove()
  pad.append(facts)
  if(details){
@@ -330,10 +330,10 @@ function person418(root,i){
  let abilities
  if(skills418[i]){
   abilities=node418('section','','wars418 powers418')
-  abilities.append(node418('h2','توانایی‌ها'),node418('p',skills418[i][1]))
+  abilities.append(node418('h2',contributions419[i]?'مهارت و نقش در داستان':'توانایی‌ها'),node418('p',skills418[i][1]))
   family.before(abilities)
  }
- const sections=[abilities,family,root.querySelector('.wars418'),screen,root.querySelector('.faqBox418'),refs].filter(Boolean)
+ const sections=[abilities,family,root.querySelector('.wars418:not(.powers418)'),screen,root.querySelector('.faqBox418'),refs].filter(Boolean)
  const toc=toc418(root,root.querySelector('article.card'),[[life,'سرگذشت'],...list.filter(([n])=>n.matches('.tr-part')),...sections.map(n=>[n,n.querySelector('h2').textContent])])
  if(reader)moveTools418(reader,toc)
 }
@@ -354,6 +354,11 @@ function war418(key){
   toc.remove()
   const parts=[...root.querySelectorAll(':scope>.tr-part')]
   parts[0].after(teams)
+  if(war419[key]){
+   const [q,body]=war419[key].split('|'),lesson=node418('section','','tr-part')
+   lesson.append(node418('h2',q),node418('p',body))
+   parts.at(-1).after(lesson)
+  }
   parts[0].querySelector('h2').textContent='جنگ چرا شروع شد؟'
   for(const h of root.querySelectorAll('.tr-part h2'))if(h.textContent==='جریان جنگ')h.textContent='در جنگ چه گذشت؟'
   toc418(root,facts,[...root.querySelectorAll(':scope>section')].map(s=>[s,s.querySelector('h2')?.textContent]))
@@ -379,6 +384,7 @@ function battle418(article,i,date){
  if(date)article.querySelector(':scope>p').after(brief)
  else article.querySelector('.card').after(brief)
  brief.after(section)
+ if(!date&&field419[i])section.append(node418('h3','چه چیزی مسیر نبرد را تغییر داد؟'),node418('p',field419[i]))
  const title=section.querySelector('h2')
  title.textContent='نبرد چرا شروع شد؟'
  const h=section.querySelectorAll(':scope>h3')
@@ -458,13 +464,16 @@ function makeGlossary418(){
  return {map,re}
 }
 function annotate418(root){
+ const seen=new WeakMap()
  const {map,re}=glossary418||(glossary418=makeGlossary418())
  const self=location.hash.split('/').slice(0,2).join('/')
  for(const p of root.querySelectorAll('p,.facts418 dd')){
   if(p.closest('.tr-source,.tools416,.related,.media42,.story,dialog,.portrayals43,.note46,.fronts415')||p.children.length)continue
   const s=p.textContent
   if(s.length<4)continue
-  const used=new Set(),f=document.createDocumentFragment()
+  const scope=p.closest('.tr-part,.tr-qa,.sheet,.part45,section')||root
+  if(!seen.has(scope))seen.set(scope,new Set())
+  const used=seen.get(scope),f=document.createDocumentFragment()
   let m,last=0
   re.lastIndex=0
   while((m=re.exec(s))&&used.size<3){
@@ -507,7 +516,7 @@ function finish418(){
  document.querySelector('dialog.preview418')?.close()
  if(page==='home'){
   home418()
-  $('q')?.addEventListener('input',search418)
+
  }
 
  if(page==='people'){

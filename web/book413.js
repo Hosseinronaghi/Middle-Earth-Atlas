@@ -13,7 +13,7 @@ const AtlasReader413=(()=>{
  const profile=i=>standalone?'':'<a class="tr-btn" href="#item/'+i+'">شناسنامهٔ '+(A['l'+i]?.name||names413[i])+' ←</a>'
  const related=(i)=>A['l'+i]?'<a class="tr-btn" href="'+hash('l'+i)+'">'+A['l'+i].name+'</a>':profile(i)
  function nav(isW){return '<div class="tr-nav">'+(standalone?'':'<a href="#stories">داستان‌ها</a>')+'<a href="'+hash('lives')+'" '+(!isW?'aria-current="page"':'')+'>شخصیت‌ها</a><a href="'+hash('cosmos')+'" '+(isW?'aria-current="page"':'')+'>جهان‌شناسی</a></div>'}
- const badge=k=>world(k)?'<span class="tr-n">'+digits(k.slice(1))+'</span>':'<img alt="" loading="lazy" src="'+img(k)+'">'
+ const badge=k=>world(k)?'<span class="tr-n">'+digits(worldOrder419.indexOf(k)+1)+'</span>':'<img alt="" loading="lazy" src="'+img(k)+'">'
  function tile(k,mask=false){const a=A[k];return '<a class="tr-tile" href="'+hash(k)+'">'+badge(k)+'<span><b>'+a.name+'</b><small>'+(mask?groups[a.g]:world(k)?a.title.split('.')[0]+'.':a.title)+'</small></span></a>'}
  function tree(){
   return '<section class="tr-tree"><h2>از آفریننده تا ساکنان آردا</h2><p>برای خواندن هر شاخه، روی نامش بزنید.</p><a href="#item/689/life">ارو ایلوواتار<small>آفریننده</small></a><i></i><div class="tr-fork"><div><a href="#cosmos/w1">آینور<small>ارواح برخاسته از اندیشهٔ ارو</small></a><i></i><div class="tr-fork"><a href="#cosmos/w2">والار<small>بزرگان آردا</small></a><a href="#cosmos/w3">مایار<small>یاران والار</small></a></div></div><div><a href="#cosmos/w5">فرزندان ارو<small>نخست‌زادگان و پیروان</small></a><i></i><div class="tr-fork"><a href="#cosmos/w5">الف‌ها<small>مقید به عمر جهان</small></a><a href="#cosmos/w5">آدمیان<small>گذرا در جهان</small></a></div></div></div><p>این نمودار نسبت گروه‌ها را نشان می‌دهد. همهٔ آینور وارد جهان نشدند. <a href="#item/101/life">دورف‌ها چگونه پذیرفته شدند؟ ←</a></p></section>'
@@ -30,8 +30,8 @@ const AtlasReader413=(()=>{
   return '<div class="tr-lens">'+rows.map(([n,t,b])=>'<a href="#item/'+n+'/life">'+badge('l'+n)+'<span><b>'+t+'</b><small>'+b+'</small></span></a>').join('')+'</div>'
  }
  function catalog(w,mask){
-  document.title=(w?'جهان‌شناسی':'داستان ۷۳ شخصیت')+' | اطلس سرزمین میانه'
-  main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۳۰ فصل':'۷۳ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
+  document.title=(w?'جهان‌شناسی':'داستان ۱۵۰ شخصیت')+' | اطلس سرزمین میانه'
+  main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۳۰ فصل':'۱۵۰ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
   const field=document.getElementById('tr-find'),cat=document.getElementById('tr-filter'),reset=document.getElementById('tr-reset')
   field.value=w?wq:state.text;if(cat)cat.value=String(state.cat)
   function draw(){
@@ -39,12 +39,12 @@ const AtlasReader413=(()=>{
    const ks=match(field.value,w?5:state.cat,mask)
    reset.hidden=!field.value&&(w||state.cat===6)
    document.getElementById('tr-stat').textContent=digits(ks.length)+(w?' فصل':' شخصیت')
-   document.getElementById('tr-list').innerHTML=ks.length?'<div class="tr-grid '+(w?'tr-wide':'')+'">'+ks.map(k=>tile(k,mask)).join('')+'</div>':'<p>با این عبارت نتیجه‌ای پیدا نشد. نام کوتاه‌تر یا املای دیگری را امتحان کنید.</p>'
+   document.getElementById('tr-list').innerHTML=ks.length?w?worlds419(ks,k=>tile(k,mask)):'<div class="tr-grid '+(w?'tr-wide':'')+'">'+ks.map(k=>tile(k,mask)).join('')+'</div>':'<p>با این عبارت نتیجه‌ای پیدا نشد. نام کوتاه‌تر یا املای دیگری را امتحان کنید.</p>'
   }
   field.oninput=draw;if(cat)cat.onchange=draw;reset.onclick=()=>{field.value='';if(cat)cat.value='6';draw();field.focus()};draw()
  }
  function read(k,mask,mount){
-  const a=A[k],w=world(k),i=+k.slice(1),cat=w?'cosmos':'lives',set=keys.filter(x=>world(x)===w),j=set.indexOf(k)
+  const a=A[k],w=world(k),i=+k.slice(1),cat=w?'cosmos':'lives',set=w?worldOrder419:keys.filter(x=>!world(x)),j=set.indexOf(k)
   const title=w?a.name:a.title
   if(mask){main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<section class="sheet"><h1>'+a.name+'</h1><p>جزئیات این روایت پایان داستان را فاش می‌کند.</p><button class="pill" data-action="unlock">نمایش داستان</button></section></div>';return}
   if(!mount)document.title=a.name+' | '+(w?'جهان‌شناسی':'سرگذشت')+' | اطلس'
@@ -89,7 +89,7 @@ const AtlasReader413=(()=>{
  function finish(){
   if(page==='people'||page==='stories'&&!main.querySelector('.tr-root')){
    const h=main.querySelector('h1')
-   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(location.hash==='#people/full')+'">دارای سرگذشت مفصل · ۷۳</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
+   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(location.hash==='#people/full')+'">دارای سرگذشت مفصل · ۱۵۰</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
    if(location.hash==='#people/full')show()
   }
   if(page==='atlas'&&innerWidth<=740&&document.getElementById('viewport')&&!main.querySelector('.map413')){
