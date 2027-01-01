@@ -102,8 +102,8 @@ function results(q,pg,work){
  if(!['stories','quotes'].includes(pg))for(let i of matches(q)){
   let [t,n,en,w]=data[i]
   if(pg==='people'&&group!=='روابط'){
-   if(!ids43.includes(i)||!accepts43(i))continue
-   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!newLives422.has(i))continue
+   if(!ids43.includes(i)||!accepts43(i)||!acceptEthics423(i))continue
+   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!newLives423.has(i))continue
    if($('full415')?.getAttribute('aria-pressed')==='true'&&!tales413['l'+i])continue
    if(work&&!roles43(i).some(r=>works[group43(r[1])]===work))continue
    if(group==='مشترک‌ها'&&new Set(roles43(i).map(r=>group43(r[1]))).size<2)continue
@@ -139,7 +139,7 @@ function show(){
  let n=24
  if(page!=='stories'&&list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
 }
-function reset(){$('fresh416')?.setAttribute('aria-pressed','false');$('full415')?.setAttribute('aria-pressed','false');clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
+function reset(){if($('direction423')){$('direction423').value='';history.replaceState({...history.state,ethic423:''},'')}$('fresh416')?.setAttribute('aria-pressed','false');$('full415')?.setAttribute('aria-pressed','false');clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
 function filters(){
  let options={people:['شخصیت‌ها','مشترک‌ها','روابط'],world:['','حلقه','گوهر','سلاح','اشیا','موجودات','نژاد','حکومت','نبرد','زبان و خط','تاریخ','تفاوت'],stories:['',...works],quotes:['',...works.slice(0,3)],archive:['','تصویرسازی',screenTitle43,'فیلم‌ها','سریال','تصویرگری',atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس','نمای چند سوژه','تصویر مرتبط','پوستر','نمای اثر','اقتباس','قاب قسمت‌ها','تبلیغاتی','منشأ نامطمئن','بازآفرینی پرجزئیات','کیفیت بالا','آرشیو قدیمی',]}[page]||[]
  $('filters').innerHTML=options.map(o=>'<button class="chip '+(o===group?'active':'')+'">'+(o||'همه')+'</button>').join('')

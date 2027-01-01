@@ -10,11 +10,18 @@ const kinNotes422={
  273:[['فرزندان',898]],898:[['پدر',273]],
  19:[['از نیاکان',958]],958:[['از نوادگان',19,897,896]],897:[['از نیاکان',958]],896:[['از نیاکان',958]],
  7:[['خویشاوند',151,152]],151:[['خویشاوند',7]],152:[['خویشاوند',7]],
- 369:[['خویشاوند',21]],21:[['خویشاوند',369]],
+ 369:[['خویشاوند',21]],21:[['سرپرست',1],['خویشاوند',369]],1:[['تحت سرپرستی',21]],
  932:[['خویشاوند',13]],13:[['خویشاوند',932]]
 }
 const namedKin422={
- 41:[['پدر در سریال','لارگو برندی‌فوت'],['خواهر در سریال','دیلی برندی‌فوت']],
+ 21:[['فرزندان','دخترانی هم داشتند. نام و تعداد دقیقشان را نمی‌دانیم.']],
+ 22:[['فرزندان','دخترانی هم داشتند. نام و تعداد دقیقشان را نمی‌دانیم.']],
+ 320:[['همسر','خانم مگوت'],['فرزندان','سر سفره دست‌کم دو پسر و سه دختر او حضور داشتند.']],
+ 321:[['پدر','سندی‌من، آسیابان هابیتون']],
+ 900:[['پدر','ایزومبراس سوم'],['برادر','فرومبراس دوم']],
+ 211:[['فرزندان','دو دختر بزرگ‌تر از تار سوریون که از پادشاهی گذشتند.']],
+ 212:[['خواهران','دو خواهر بزرگ‌تر که نامشان در تبار الروس نیامده است.']],
+ 41:[['مادر در سریال','رز برندی‌فوت'],['نامادری در سریال','ماریگلد برندی‌فوت'],['پدر در سریال','لارگو برندی‌فوت'],['خواهر در سریال','دیلی برندی‌فوت']],
  13:[['مادربزرگ','بزرگ خاندان اسمیگول که نامش در داستان نیامده است.']],
  345:[['پدر','گالمود']],
  933:[['برادر','گوایهیر']],
@@ -38,7 +45,11 @@ function familyRows422(id) {
   add('والدین',parents)
   add(mates42[id]?.size>1?'همسران':'همسر',mates42[id])
   add('فرزندان',children)
-  add('خواهر و برادر',sibs42[id])
+  for(const n of sibs42[id]||[]){
+   const shared=parents.filter(p=>bios[n][2].includes(p))
+   const half=shared.length===1&&parents.length===2&&bios[n][2].length===2
+   add(half?'خواهر و برادر ناتنی':'خواهر و برادر',[n])
+  }
   add('پدربزرگ و مادربزرگ',parents.flatMap(i=>bios[i][2]))
   add('نوه‌ها',children.flatMap(i=>bios[i][3]))
   for(const [person,role] of cross42[id]||[]){
@@ -60,6 +71,18 @@ function familyRows422(id) {
  if(id===1030){add('پدر در فیلم',[330]);add('برادران در فیلم',[331,332])}
  for(const [person,role] of adaptKin42[id]||[])add(role,[person])
  for(const [role,...ids] of kinNotes422[id]||[])add(role,ids)
+ if(!isScreen42(id)){
+  for(const mate of mates42[id]||[]){
+   add('پدر و مادر همسر',bios[mate][2])
+   add('خواهر و برادر همسر',sibs42[mate])
+  }
+  for(const c of children)add('همسر فرزند',mates42[c])
+  for(const n of sibs42[id]||[])add('همسر خواهر یا برادر',mates42[n])
+  for(const p of parents)for(const n of sibs42[p]||[]){
+   const term=gender(p)==='مرد'?(gender(n)==='مرد'?'عمو':'عمه'):(gender(n)==='مرد'?'دایی':'خاله')
+   for(const c of bios[n][3])add((gender(c)==='مرد'?'پسر':'دختر')+term,[c])
+  }
+ }
  return groups
 }
 function familyPanel422(i,pad,relations) {
@@ -74,7 +97,8 @@ function familyPanel422(i,pad,relations) {
  const existing=relations.querySelector('a[href^="#kinship/"]')
  if(existing){existing.textContent='بررسی نسبت ←';header.append(existing)}
  const rows=familyRows422(i)
- const list=node418('dl')
+ const list=node418('dl'),more=node418('dl'),extended=node418('details','','kinMore423')
+ const dest=label=>/^(پدر و مادر همسر|خواهر و برادر همسر|همسر فرزند|همسر خواهر)/.test(label)?more:/^(پدر |پدر$|والدین|مادر |مادر$|همسر|فرزند|نامادری|سرپرست|پسر در|دختر در)/.test(label)?list:more
  for(const [role,ids] of rows){
   const pair=node418('div'),dd=node418('dd')
   for(const id of ids){
@@ -82,17 +106,30 @@ function familyPanel422(i,pad,relations) {
    a.href='#item/'+id
    dd.append(a)
   }
-  if(role==='فرزندان'&&(i===21||i===22))dd.append(node418('span','نام دخترانشان در کتاب نیامده است.'))
+
   pair.append(node418('dt',role),dd)
-  list.append(pair)
+  dest(role).append(pair)
  }
  for(const [label,name] of namedKin422[i]||[]){
+  const current=[...dest(label).children].find(r=>r.firstChild.textContent===label)
+  if(current){current.lastChild.append(node418('span',name));continue}
   const pair=node418('div')
   pair.append(node418('dt',label),node418('dd',name))
-  list.append(pair)
+  dest(label).append(pair)
  }
  if(list.childElementCount)panel.append(list)
- else panel.append(node418('small','در اطلس هنوز نسبت خانوادگی مشخصی برای این شخصیت ثبت نشده است.'))
+ if(!more.childElementCount&&!list.childElementCount){
+  const reason=[2,3,8,12,20,689,730,731,732,740,741].includes(i)?'در روایت آفرینش، برای او پدر و مادر به معنای معمول خانواده‌های انسانی تعریف نشده است.':isScreen42(i)?'در این اقتباس نسبت مشخصی برای نمایش نداریم.':'در منابع بررسی‌شدهٔ اطلس اطلاعات کافی دربارهٔ خانوادهٔ او نداریم.'
+  panel.append(node418('small',reason))
+ }else{
+  const ref=({320:'یاران حلقه، میان‌بری از میان قارچ‌ها',321:'یاران حلقه، سایهٔ گذشته',41:'حلقه‌های قدرت، فصل نخست',211:'قصه‌های ناتمام، تبار الروس',212:'قصه‌های ناتمام، تبار الروس',6:'سیلماریلیون و مردمان سرزمین میانه، تبار گیل‌گالاد',21:'بازگشت شاه، پیوست الف، آراگورن و آرون',22:'بازگشت شاه، پیوست الف، آراگورن و آرون',900:'بازگشت شاه، پیوست ج، خاندان توک'})[i]
+  extended.append(node418('summary',more.childElementCount?'دیگر خویشاوندان و منابع':'شجره‌نامه و منابع'),more)
+  if(ref)extended.append(node418('small',ref))
+  const refs=tales413['l'+i]?.parts[0]?.[3]||[]
+  if(!ref&&refs.length)extended.append(node418('small','برای پیگیری زندگی و تبار او، '+refs.map(k=>books413[k]).join('، ')))
+  if(!ref&&!refs.length)extended.firstChild.textContent='پیوندهای خانوادگی'
+  if(more.childElementCount||ref||refs.length||familyIndex[i]?.size)panel.append(extended)
+ }
  if(i===6)panel.append(node418('small','این دو روایت دربارهٔ پدر گیل‌گالاد با هم اختلاف دارند. در شجره‌نامه آن‌ها را با هم ترکیب نکرده‌ایم.'))
  const moved=['پدر و مادر','همسر','فرزندان','خواهر و برادر','پدربزرگ و مادربزرگ','نوه‌ها','فقط در اقتباس']
  for(const dt of relations.querySelectorAll('dt')){
@@ -107,6 +144,7 @@ function compareFamily422(id,kind){
  const wanted=label=>{
   if(kind==='screen')return /سریال|فیلم/.test(label)
   if(/سریال|فیلم/.test(label))return false
+  if(/همسر فرزند|همسر خواهر|پدر و مادر همسر|خواهر و برادر همسر/.test(label))return !['parents','children'].includes(kind)
   if(kind==='parents')return /^(پدر|مادر)( |$)|والدین/.test(label)
   if(kind==='children')return /^(فرزندان|پسر در)/.test(label)
   return !/^(همسر|والدین|فرزندان|پسر در|(?:پدر|مادر)(?: |$))/.test(label)

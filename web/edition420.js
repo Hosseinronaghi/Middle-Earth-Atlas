@@ -138,23 +138,30 @@ function finish420(){
  }
 }
 const pending420=new Set()
+function apply423(key){
+ const group=window.life423?.[key]
+ if(!group)return
+ for(const [id,parts] of Object.entries(group))tales413[id].parts=parts
+ delete window.life423[key]
+ index419=answers420=undefined
+}
 function waiting420(routeKey){
- if(routeKey==='item'&&window.enrich420){
-  window.enrich420()
-  editStories422()
-  delete window.enrich420
-  index419=answers420=undefined
+ const pageKey=routeKey
+ if(routeKey==='item'){
+  const id=location.hash.split('/')[1]
+  if(!tales413['l'+id])return false
+  routeKey='life'+Math.floor(+id/100)
+  apply423(routeKey)
  }
- if(routeKey==='item'&&!updated420.has(+location.hash.split('/')[1])&&!tales413['l'+location.hash.split('/')[1]])return false
  if(!Object.prototype.hasOwnProperty.call(window.modules420||{},routeKey)||window.ready420[routeKey])return false
- main.innerHTML='<p role="status">در حال باز کردن '+(routeKey==='atlas'?'نقشه':routeKey==='item'?'شناسنامه':'سینما')+'…</p>'
+ main.innerHTML='<p role="status">در حال باز کردن '+(routeKey==='atlas'?'نقشه':pageKey==='item'?'شناسنامه':'سینما')+'…</p>'
  if(pending420.has(routeKey))return true
  pending420.add(routeKey)
  const script=document.createElement('script')
  script.src=window.modules420[routeKey]
  script.onload=script.onerror=()=>{
   pending420.delete(routeKey)
-  if(location.hash.slice(1).split('/')[0]!==routeKey)return
+  if(location.hash.slice(1).split('/')[0]!==pageKey)return
   if(window.ready420[routeKey])route()
   else{
    main.textContent='بارگذاری کامل نشد. '

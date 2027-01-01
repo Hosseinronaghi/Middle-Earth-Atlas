@@ -982,7 +982,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۲۲ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۲۳ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]
@@ -7583,6 +7583,7 @@ function saved414(all){
 function sequence414(steps){return '<ol class="trail414" aria-label="ترتیب خواندن">'+steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'}
 function lifeTime414(i){
  let events=[...new Set(forItem44.get(i)||[])].filter(n=>!(n in merged47)&&times44[n].a!==5&&times44[n].station414==null).sort(orderTimes44)
+ if(!events.length)return ''
  const parts=[['رویدادهای دارای تاریخ',events.filter(n=>times44[n].year>0)],['بدون سال قطعی',events.filter(n=>!times44[n].year)]]
  return '<details class="tr-toc"><summary>خط زمانی '+esc(data[i][1])+' · '+num(events.length)+' رویداد</summary>'+parts.map(([t,ns])=>ns.length?'<h3>'+t+'</h3>'+ns.map(n=>'<a class="line414" href="#time/e'+n+'"><small>'+esc(timeNames44[times44[n].a]+' · '+times44[n].y)+'</small>'+esc(times44[n].n)+' ←</a>').join(''):'').join('')+a411('time/i'+i,'همه در گاه‌شمار')+'</details>'
 }

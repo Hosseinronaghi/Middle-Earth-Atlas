@@ -1,5 +1,5 @@
 'use strict'
-importScripts('./assets.js?v=4220')
+importScripts('./assets.js?v=4230')
 const base=self.registration.scope,prefix='middle-earth-'+base+'-'
 const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||f==='img/48r.webp'||f==='thumb/48r.webp')
@@ -20,7 +20,7 @@ async function put(c,f){
    ? new Response(PAGES[f],{headers:{"Content-Type":"text/html;charset=utf-8"}})
    : Object.prototype.hasOwnProperty.call(bundledIcons,f)
    ? new Response(Uint8Array.from(atob(bundledIcons[f]),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png'}})
-   : await fetch(url,{cache:f.startsWith('atlas-422-')?'force-cache':'default',credentials:'same-origin'})
+   : await fetch(url,{cache:f.startsWith('atlas-423-')?'force-cache':'default',credentials:'same-origin'})
  if(!res.ok||res.redirected||res.status!==200)throw Error(f)
  const b=await res.clone().arrayBuffer()
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)

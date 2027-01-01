@@ -140,7 +140,7 @@ function nav418(expanded=false){
 function home418(){
  const primary=main.querySelector('.primary45')
  if(!primary)return
- primary.innerHTML=[...groups418.slice(0,2),groups418[6],['جنگ‌ها','wars'],...groups418.slice(2,6)].map(([name,k])=>'<a href="#'+k+'">'+ico(k,22)+name+'</a>').join('')
+ primary.innerHTML=[...groups418.slice(0,2),groups418[6],['جنگ‌ها','wars'],...groups418.slice(2,6),...groups418.slice(-2)].map(([name,k])=>'<a href="#'+k+'">'+ico(k,22)+name+'</a>').join('')
  main.querySelector('.exploreGroup45')?.remove()
  main.querySelector('.new48 .line a')?.remove()
  const dl=main.querySelector('.delivery417')
