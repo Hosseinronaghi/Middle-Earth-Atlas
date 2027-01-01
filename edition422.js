@@ -68,7 +68,7 @@ function intent422(raw,q,rows,push,safe){
  const strip=s=>s.replace(/(چهکسی|چهکسانی|کیستند|کیست|کیه|بودند|بود|هستند|هست|است|کیاست|کین|کیبود|چیه|چیست|دارند|داشتند|دارد|داشت|کیا)(بود|هست|است)?$/,'')
  const who=s=>ids43.find(i=>rows[i]?.key===s||names46[i]?.some(n=>clean(n)===s))
  const relation=k.match(/^(?:نسبت|رابطه)(.+?)(?:با)(.+)$/)
- const pair=k.match(/^(.+?)با(.+?)چهنسبتی/)
+ const pair=k.match(/^(.+?)چهنسبتیبا(.+)$/)||k.match(/^(.+?)با(.+?)چهنسبتی/)
  if(relation||pair){
   const [,a,b]=relation||pair
   const i=who(a),j=who(strip(b))
@@ -83,7 +83,7 @@ function intent422(raw,q,rows,push,safe){
   }
   return
  }
- const kin=k.match(/^(پدربزرگ|مادربزرگ|پدرومادر|پدر|مادر|همسران|همسر|دختران|پسران|فرزندان|فرزند|خواهران|برادران|خواهر|برادر|نوهها|نوه|خویشاوندان|خانواده|عمو|عمه|دایی|خاله)(.+)$/)
+ const kin=k.match(/^(سرپرست|پسرعمو|دخترعمو|پسرخاله|دخترخاله|پسردایی|دختردایی|پسرعمه|دخترعمه|پدربزرگ|مادربزرگ|پدرومادر|پدر|مادر|همسران|همسر|دختران|پسران|فرزندان|فرزند|خواهران|برادران|خواهر|برادر|نوهها|نوه|خویشاوندان|خانواده|عمو|عمه|دایی|خاله)(.+)$/)
  if(!kin)return
  const id=who(strip(kin[2]))
  if(id===undefined)return
@@ -92,6 +92,9 @@ function intent422(raw,q,rows,push,safe){
  const gender=/پدربزرگ|پسران|برادر/.test(term)?'مرد':/مادربزرگ|دختران|خواهر/.test(term)?'زن':null
  const members=[]
  for(const [role,list] of roles){
+  if(!all&&/همسر فرزند|همسر خواهر|همسر برادر|همسر خواهر یا برادر|پدر و مادر همسر|خواهر و برادر همسر/.test(role))continue
+  if(!all&&/^(خواهر|برادر)/.test(term)&&!/^(خواهر|برادر)/.test(role))continue
+  if(!all&&/^(عمو|عمه|دایی|خاله)$/.test(term)&&term!==role)continue
   if(!all&&!(/دختران|پسران/.test(term)&&role==="فرزندان")&&!(term==='پدرومادر'&&['پدر','مادر','والدین'].includes(role))&&!clean(role).includes(term.replace(/ان$/,'')))continue
   if((term==='پدر'||term==='مادر')&&role!==term&&!role.startsWith(term+' '))continue
   if(/خواهر|برادر/.test(term)&&role.includes('زاده'))continue
@@ -102,8 +105,8 @@ function intent422(raw,q,rows,push,safe){
   if(named.length)answer('item/'+id,data[id][1],named.map(([role,name])=>role+' '+name).join('، '),'خانواده و خویشاوندان')
   return
  }
- const single=members.length===1&&!all
- answer('item/'+(single?members[0][0]:id),single?data[members[0][0]][1]:data[id][1],members.map(([n,r])=>data[n][1]+' ('+r+')').join('، '),'خانوادهٔ '+data[id][1])
+ const single=members.length===1&&!all&&!named.length
+ answer('item/'+(single?members[0][0]:id),single?data[members[0][0]][1]:data[id][1],members.map(([n,r])=>data[n][1]+' ('+r+')').concat(named.map(x=>x[1])).join('، '),'خانوادهٔ '+data[id][1])
 }
 const atlasLinks422={
  'item/44':['چرا از موریا به اره‌بور رفتند؟','پس از بیداری بالروگ و کشته شدن دورین و پسرش، دورف‌ها خازاددوم را ترک کردند. تراین یکم در کوه تنها فرمانروایی تازه‌ای پایه گذاشت. بازگشت به موریا آرزوی نسل‌های بعد ماند.','item/239','item/52','wars/dwarves','rings/thror'],
@@ -133,7 +136,7 @@ function finish422(){
   if(family&&familyIndex[id]?.size){
    const links=node418('div','','tree422')
    for(const j of familyIndex[id])links.insertAdjacentHTML('beforeend',a411('tree/'+j+','+id,'شجره‌نامهٔ '+families[j][0]))
-   family.append(links)
+   const nest=family.querySelector('.kinMore423')||family;nest.append(links)
   }
  }
  if(!sub||!['item','wars','cosmos','cinema'].includes(page))return
