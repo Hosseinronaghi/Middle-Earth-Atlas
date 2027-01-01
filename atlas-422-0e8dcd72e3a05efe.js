@@ -109,7 +109,7 @@ function finish46(){
    before({target:diff})
    for(const b of bands){
     const label=b.textContent
-    const cat=/فیلم|سریال|پرتره|اقتباس|حلقه‌های|ارباب حلقه‌ها|هابیت/.test(label)?'تصاویر و اقتباس':/در کتاب|پیوندها/.test(label)?'خانواده و روابط':'شناسنامه'
+    const cat=label.includes("خانوادگی")?"خانواده و روابط":/فیلم|سریال|پرتره|اقتباس|حلقه‌های|ارباب حلقه‌ها|هابیت/.test(label)?'تصاویر و اقتباس':/در کتاب|پیوندها/.test(label)?'خانواده و روابط':'شناسنامه'
     if(group&&cat!==group)b.hidden=b.nextElementSibling.hidden=true
    }
    for(const b of bar.children)b.setAttribute('aria-pressed',b.value===group)
@@ -982,7 +982,7 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۲۱ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۲۲ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
   const id=+location.hash.split('/')[1]

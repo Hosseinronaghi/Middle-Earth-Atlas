@@ -79,7 +79,7 @@ function prepare421(){
   if(!extra.querySelector(':scope>:not(summary)'))extra.remove()
  }
  const life=root.querySelector('.bio415,.dossier')
- if(life&&newLives421.has(id)){
+ if(life&&(newLives421.has(id)||newLives422.has(id))){
   root.querySelector('.context48')?.remove()
   root.querySelector('.dossier>p')?.remove()
  }

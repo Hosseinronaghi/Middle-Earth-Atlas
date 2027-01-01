@@ -35,7 +35,7 @@ function compareFour(sub){
  const pick45=i=>{const a=ids.slice(),k=a.indexOf(i);if(k>=0)a[k]=ids[0];a[0]=i;return a.join(',')}
  const options=i=>data.map(([t,n,en],j)=>t==='شخصیت'?'<option value="'+j+'" '+(j===i?'selected':'')+'>'+n+' · '+en+'</option>':'').join('')
  const row=(n,func)=>'<div class="band">'+n+'</div><div class="duo">'+ids.map(i=>'<div>'+func(i)+'</div>').join('')+'</div>'
- main.innerHTML='<h1>مقایسهٔ شخصیت‌ها</h1><p class="muted">برای بزرگ‌نمایی، چهره را انتخاب کنید. خط تیره یعنی برای این اقتباس اطلاعاتی ثبت نشده است.</p><div class="flow picks">'+[0,1,2,3,9].map(i=>'<a class="chip" href="#compare/'+pick45(i)+'">'+data[i][1]+'</a>').join('')+(ids.length<4?'<button class="pill" id="addperson">افزودن شخصیت</button>':'')+(ids.length>2?'<a class="link" href="#compare/'+ids.slice(0,-1)+'">حذف نفر آخر</a>':'')+'</div><div class="compareScroll"><div class="matrix" style="--columns:'+ids.length+'"><div class="duo">'+ids.map((i,j)=>'<select aria-label="انتخاب شخصیت '+num(j+1)+'" id="c'+(j+1)+'">'+options(i)+'</select>').join('')+'</div>'+row('پرونده',i=>linkId(i)+'<small dir="ltr">'+data[i][2]+'</small>') +row('پرترهٔ اطلس · تصویرسازی با هوش مصنوعی',primaryRow)+works.slice(0,3).map((w,j)=>!ids.some(i=>roles43(i).some(r=>group43(r[1])===j))?'':row(w,i=>roles43(i).filter(r=>group43(r[1])===j).map(r=>frame43(i,r[2],roleLabel43(r))).join('')||'—')).join('')+row('ریشه و لقب',i=>roots43[i]||'—')+row('زادروز',i=>dateHint44(i,true))+row('مرگ یا سقوط',i=>dateHint44(i,false))+row('سن یا وضعیت',i=>duration43(i)||'نامشخص')+row('گاه‌شمار',i=>'<a class="link" href="#time/i'+i+'">رویدادها</a>')+row('روایت کتاب',i=>isScreen42(i)?'مختص اقتباس':notes42[i])+row('فیلم‌های جکسون',i=>screenText42(i,0))+row('حلقه‌های قدرت · فصل‌های ۱ تا ۳',i=>screenText42(i,1))+row('فصل‌ها و ضمیمه‌ها',i=>refButtons42(i)||'شخصیت اقتباسی')+row('والدین در کتاب',i=>listLinks42(bios[i][2])||'—')+row('همسر در کتاب',i=>listLinks42(mates42[i])||'—')+row('فرزندان در کتاب',i=>listLinks42(bios[i][3])||'—')+row('نقش و پیوندها',i=>data[i][4])+row('اشیای مهم',i=>gear[i]?.map(linkId).join(' ')||'—')+'</div></div>'
+ main.innerHTML='<h1>مقایسهٔ شخصیت‌ها</h1><p class="muted">برای بزرگ‌نمایی، چهره را انتخاب کنید. خط تیره یعنی برای این اقتباس اطلاعاتی ثبت نشده است.</p><div class="flow picks">'+[0,1,2,3,9].map(i=>'<a class="chip" href="#compare/'+pick45(i)+'">'+data[i][1]+'</a>').join('')+(ids.length<4?'<button class="pill" id="addperson">افزودن شخصیت</button>':'')+(ids.length>2?'<a class="link" href="#compare/'+ids.slice(0,-1)+'">حذف نفر آخر</a>':'')+'</div><div class="compareScroll"><div class="matrix" style="--columns:'+ids.length+'"><div class="duo">'+ids.map((i,j)=>'<select aria-label="انتخاب شخصیت '+num(j+1)+'" id="c'+(j+1)+'">'+options(i)+'</select>').join('')+'</div>'+row('پرونده',i=>linkId(i)+'<small dir="ltr">'+data[i][2]+'</small>') +row('پرترهٔ اطلس · تصویرسازی با هوش مصنوعی',primaryRow)+works.slice(0,3).map((w,j)=>!ids.some(i=>roles43(i).some(r=>group43(r[1])===j))?'':row(w,i=>roles43(i).filter(r=>group43(r[1])===j).map(r=>frame43(i,r[2],roleLabel43(r))).join('')||'—')).join('')+row('ریشه و لقب',i=>roots43[i]||'—')+row('زادروز',i=>dateHint44(i,true))+row('مرگ یا سقوط',i=>dateHint44(i,false))+row('سن یا وضعیت',i=>duration43(i)||'نامشخص')+row('گاه‌شمار',i=>'<a class="link" href="#time/i'+i+'">رویدادها</a>')+row('روایت کتاب',i=>isScreen42(i)?'مختص اقتباس':notes42[i])+row('فیلم‌های جکسون',i=>screenText42(i,0))+row('حلقه‌های قدرت · فصل‌های ۱ تا ۳',i=>screenText42(i,1))+row('فصل‌ها و ضمیمه‌ها',i=>refButtons42(i)||'شخصیت اقتباسی')+row('والدین در کتاب',i=>compareFamily422(i,'parents'))+row('همسر در کتاب',i=>listLinks42(mates42[i])||'—')+row('فرزندان در کتاب',i=>compareFamily422(i,'children'))+row('خویشاوندان در کتاب',i=>compareFamily422(i,'kin'))+row('پیوندهای خانوادگی در اقتباس',i=>compareFamily422(i,'screen'))+row('نقش و پیوندها',i=>data[i][4])+row('اشیای مهم',i=>gear[i]?.map(linkId).join(' ')||'—')+'</div></div>'
  const scroller=main.querySelector('.compareScroll')
  const hint=document.createElement('p');hint.className='moreCols45';hint.textContent='برای دیدن ستون‌های دیگر، جدول را به طرفین بکشید.';scroller.before(hint)
  scroller.tabIndex=0;scroller.setAttribute('role','region');scroller.setAttribute('aria-label','جدول مقایسه')
@@ -8535,8 +8535,26 @@ function offline44(){
 }
 if(!localApp&&typeof navigator.serviceWorker!=='undefined'){
  let controlled=!!navigator.serviceWorker.controller
+ let checked=Date.now()
+ const refresh422=()=>{
+  if(document.hidden||!navigator.onLine||Date.now()-checked<120000)return
+  checked=Date.now()
+  navigator.serviceWorker.getRegistration().then(reg=>reg&&reg.update()).catch(()=>{})
+ }
+ document.addEventListener('visibilitychange',refresh422)
+ window.addEventListener('online',()=>{checked=0;refresh422()})
+ window.addEventListener('focus',refresh422)
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(controlled&&!$('updateBanner44')){
+   if(page==='home'&&!document.hidden&&navigator.onLine&&!document.querySelector('dialog[open],textarea,[contenteditable=true],input:focus')&&!$('q')?.value&&scrollY<30){
+    try{
+     if(!sessionStorage.getItem('autoRefresh422')){
+      sessionStorage.setItem('autoRefresh422','1')
+      location.reload()
+      return
+     }
+    }catch(err){}
+   }
    document.body.insertAdjacentHTML('beforeend','<button id="updateBanner44" class="pill">نسخهٔ تازه آماده است · بازخوانی</button>')
    $('updateBanner44').onclick=()=>location.reload()
   }
@@ -8694,12 +8712,12 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();prepare421();recover45(history.state?.snap);finish420();finish421()
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();prepare421();recover45(history.state?.snap);finish420();finish421();finish422()
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۱ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۲ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }
 
 ;'use strict'

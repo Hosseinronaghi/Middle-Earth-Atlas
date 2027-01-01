@@ -109,7 +109,7 @@ function finish46(){
    before({target:diff})
    for(const b of bands){
     const label=b.textContent
-    const cat=/فیلم|سریال|پرتره|اقتباس|حلقه‌های|ارباب حلقه‌ها|هابیت/.test(label)?'تصاویر و اقتباس':/در کتاب|پیوندها/.test(label)?'خانواده و روابط':'شناسنامه'
+    const cat=label.includes("خانوادگی")?"خانواده و روابط":/فیلم|سریال|پرتره|اقتباس|حلقه‌های|ارباب حلقه‌ها|هابیت/.test(label)?'تصاویر و اقتباس':/در کتاب|پیوندها/.test(label)?'خانواده و روابط':'شناسنامه'
     if(group&&cat!==group)b.hidden=b.nextElementSibling.hidden=true
    }
    for(const b of bar.children)b.setAttribute('aria-pressed',b.value===group)

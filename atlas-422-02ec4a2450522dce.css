@@ -1236,3 +1236,25 @@ body.reader419{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .ringrefs421{padding-block:12px}
 @media(max-width:590px){.ring421{flex-direction:column;text-align:center;padding:12px;gap:8px}.ring421 b{width:44px;height:44px}.ring421 small{line-height:1.7}.ringGrid421{gap:9px}}
 
+.primary45{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:680px){.primary45{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#main .relatedRings421,.choices422,.path422,.tree422{margin-block:14px;gap:10px;display:flex;flex-wrap:wrap}
+#main .path422 a,.choices422 a,.tree422 a,.relatedRings421 a{min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;white-space:normal}
+.path422 p,.rings421 p{line-height:2.1}
+#main .path422 p,#main .path422 h2{flex-basis:100%;margin:0}
+#main .rings421 li{padding-block:6px}
+body #updateBanner44{right:50%;transform:translateX(50%);left:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:92vw;width:max-content;white-space:normal;z-index:150}
+
+#main .family422{margin-block:14px;padding-block:12px;border-block:1px solid var(--line);text-align:start}
+#main .familyHead422{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#main .familyHead422 h2{margin:0;color:var(--ink);font-size:1.04rem;line-height:1.9}
+#main .familyHead422 a{display:inline-flex;min-height:44px;align-items:center;font-size:.84rem;padding:0 6px;background:none;border:0;color:var(--accent)}
+#main .family422 dl{margin:4px 0 0;padding:0;display:block}
+#main .family422 dl>div{display:grid;grid-template-columns:clamp(72px,23%,130px) minmax(0,1fr);align-items:baseline;column-gap:10px;padding-block:5px}
+#main .family422 dt{color:var(--mid);font-size:.89rem;line-height:1.85;overflow-wrap:anywhere}
+#main .family422 dd{display:flex;gap:7px;flex-wrap:wrap;margin:0;min-width:0;align-items:baseline}
+#main .family422 dd a{display:inline-flex;align-items:center;min-height:44px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:.93rem;font-weight:600;color:var(--accent);line-height:1.65;padding:5px 11px;max-width:100%;overflow-wrap:anywhere}
+#main .family422 dd a:hover,#main .family422 dd a:focus-visible{text-decoration:underline}
+#main .family422 small,#main .family422 dd span{font-size:.86rem;color:var(--mid);line-height:1.9}
+@media(max-width:350px){#main .family422 dl>div{grid-template-columns:1fr;gap:4px}}
+

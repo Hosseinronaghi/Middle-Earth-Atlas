@@ -140,7 +140,7 @@ function nav418(expanded=false){
 function home418(){
  const primary=main.querySelector('.primary45')
  if(!primary)return
- primary.innerHTML=groups418.slice(0,6).map(([name,k])=>'<a href="#'+k+'">'+ico(k,22)+name+'</a>').join('')
+ primary.innerHTML=[...groups418.slice(0,2),groups418[6],['جنگ‌ها','wars'],...groups418.slice(2,6)].map(([name,k])=>'<a href="#'+k+'">'+ico(k,22)+name+'</a>').join('')
  main.querySelector('.exploreGroup45')?.remove()
  main.querySelector('.new48 .line a')?.remove()
  const dl=main.querySelector('.delivery417')
@@ -154,7 +154,7 @@ function home418(){
  const paths=main.querySelector('.journeys')
  if(paths)paths.before(node418('h2','سفرها و نقشه‌ها'))
  const shortcuts=node418('div','','short418')
- shortcuts.innerHTML='<a href="#rings">حلقه‌ها</a><a href="#wars">جنگ‌ها و نبردها</a><a href="#journeys">همهٔ مسیرها</a><a href="#saved">کتابخانهٔ من</a>'
+ shortcuts.innerHTML='<a href="#journeys">همهٔ مسیرها</a><a href="#saved">کتابخانهٔ من</a>'
  primary.after(shortcuts)
 }
 function node418(tag,text='',cls=''){
@@ -269,8 +269,9 @@ function person418(root,i){
  root.querySelector('.tabs45')?.remove()
  parts.forEach((el,j)=>{
   el.querySelector('.body47').hidden=false
-  el.querySelector('h2').textContent=['سرگذشت '+data[i][1],'خانواده و روابط','در فیلم‌ها و سریال‌ها','منابع و مطالب مرتبط'][j]
+  el.querySelector('h2').textContent=['سرگذشت '+data[i][1],'خاندان‌ها و دیگر روابط','در فیلم‌ها و سریال‌ها','منابع و مطالب مرتبط'][j]
  })
+ const relatives=familyPanel422(i,pad,family)
  const details=pad.querySelector('.quick416')
  const tools=pad.querySelector('.tools416')
  const wars=pad.querySelector('.related416')
@@ -335,7 +336,7 @@ function person418(root,i){
   family.before(abilities)
  }
  const sections=[abilities,family,root.querySelector('.wars418:not(.powers418)'),screen,root.querySelector('.faqBox418'),refs].filter(Boolean)
- const toc=toc418(root,root.querySelector('article.card'),[[life,'سرگذشت'],...list.filter(([n])=>n.matches('.tr-part')),...sections.map(n=>[n,n.querySelector('h2').textContent])])
+ const toc=toc418(root,root.querySelector('article.card'),[[relatives,'خانواده و خویشاوندان'],[life,'سرگذشت'],...list.filter(([n])=>n.matches('.tr-part')),...sections.map(n=>[n,n.querySelector('h2').textContent])])
  if(reader)moveTools418(reader,toc)
 }
 const theatres418={

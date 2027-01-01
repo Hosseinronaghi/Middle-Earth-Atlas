@@ -83,7 +83,7 @@ function parallel417(e){
  }).join('')+'</details>'
 }
 const repository417='https://github.com/Hosseinronaghi/Middle-Earth-Atlas'
-const embedded417={v:'4.21',date:'2027-01-01',sizes:[283,289]}
+const embedded417={v:'4.22',date:'2027-01-01',sizes:[283,289]}
 let latest417=embedded417,loading417=false
 function linkSet417({v,date,sizes}){
  const tag='v'+v+'.0',url=repository417+'/releases/download/'+tag+'/Middle-Earth-Atlas-'+v
@@ -112,7 +112,7 @@ function bind417(){
  fetch('https://api.github.com/repos/Hosseinronaghi/Middle-Earth-Atlas/releases/latest',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).then(r=>{
   if(!r||r.prerelease||r.draft)return
   const v=/^v(\d+\.\d+)\.0$/.exec(r.tag_name)?.[1]
-  if(!v||v.split('.').map(Number).reduce((a,b)=>a*10000+b)<40020||!/^\d{4}-\d\d-\d\dT/.test(r.published_at))return
+  if(!v||v.split('.').map(Number).reduce((a,b)=>a*10000+b)<40022||!/^\d{4}-\d\d-\d\dT/.test(r.published_at))return
   const files=['Full.apk','Web.zip'].map(end=>r.assets.find(a=>a.name==='Middle-Earth-Atlas-'+v+'-'+end&&a.state==='uploaded'&&a.size>0))
   if(files.some(x=>!x))return
   latest417={v,date:r.published_at.slice(0,10),sizes:files.map(x=>Math.round(x.size/1e6))}
