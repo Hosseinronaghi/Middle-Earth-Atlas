@@ -197,7 +197,7 @@ function simplify418(root){
  if(heading){
   const nav=root.querySelector('.tr-nav')
   nav.replaceChildren(Object.assign(node418('a','جهان‌شناسی'),{href:'#cosmos'}))
-  nav.append(node418('span','فصل '+num(+location.hash.split('/')[1].slice(1))+' از ۳۰'))
+  nav.append(node418('span','فصل '+num(+location.hash.split('/')[1].slice(1))+' از ۴۵'))
   heading.replaceWith(heading.querySelector('h1'))
  }
  const first=$('tr-p0')

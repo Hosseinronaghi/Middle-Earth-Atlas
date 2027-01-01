@@ -119,7 +119,7 @@ milestones.push(['۴.۱۹.۰','خواندن و جست‌وجو','۱۵۰ سرگذ
 const aliases419={
  گاندولف:'گندالف',گاندالف:'گندالف',گندلف:'گندالف',سائرون:'سائورون',سایرون:'سائورون',گالادریل:'گالادریل',الاروند:'الروند',هلمزدیپ:'درهٔ هلم',جنگروهیروم:'جنگ روهیریم',حلقهقدرت:'حلقه‌های قدرت'
 }
-const topic419=(text)=>clean(text).replace(/[؟?!.،]/g,'').replace(/^(?:سرگذشت|زندگینامه|داستان|تاریخچه)(?=.{3})/,'').replace(/(کیست|کیبود|کیه|کیبودند|کیستند|چیست|چیه|چهبود|کجاست|کجابود|چهکسیاست|چهکسیبود)$/,'')
+const topic419=(text)=>clean(text).replace(/[؟?!.،]/g,'').replace(/^(?:سرگذشت|زندگینامه|داستان|تاریخچه)(?=.{3})/,'').replace(/(کیست|کیبود|کهبود|کیه|کیبودند|کیستند|چیست|چیه|چهبود|کجاست|کجابود|چهکسیاست|چهکسیبود)$/,'')
 let index419
 function entries419(){
  if(index419)return index419
@@ -140,10 +140,15 @@ function find419(raw,instant=false){
  const original=topic419(raw),q=clean(Object.prototype.hasOwnProperty.call(aliases419,original)?aliases419[original]:original)
  if(!q)return []
  const safe=protect(),rows=entries419(),ranked=[],out=new Map()
+ if(!safe){
+  const directAnswer=exact420(rows,raw)
+  if(directAnswer)return [directAnswer]
+ }
  function push(r,score=0){
   if(!r||!r.url||!r.label||safe&&r.masked)return
   ranked.push({...r,score})
  }
+ intent420(raw,q,rows,push)
  const direct=(i,bonus=0)=>push(rows[i],500-bonus)
  const world=i=>push(rows.find(r=>r.url==='cosmos/w'+i),515)
  if(q.includes('حلقه')&&q.includes('تام'))world(21)
@@ -195,7 +200,7 @@ function find419(raw,instant=false){
   if(instant&&out.size===5)break
  }
  const found=[...out.values()]
- if(/(?:کیست|کیه|چیست|چیه|کجاست|کی بود|چه کسی بود)[؟?\s]*$/.test(raw)){
+ if(/(?:کیست|کیه|چیست|چیه|کجاست|کی بود|که بود|چه کسی بود)[؟?\s]*$/.test(raw)){
   const exact=found.filter(x=>x.score>=340||x.group==='جهان‌شناسی')
   if(exact.length)return exact
  }
@@ -206,7 +211,7 @@ function result419(r,first){
  link.href='#'+r.url
  if(r.step){link.dataset.resume414=r.step[0];link.dataset.step414=r.step[1]}
  link.append(node418('small',r.group),node418('strong',r.label))
- if(first&&!protect()&&r.body)link.append(node418('span',String(r.body).replace(/\. .*/,'.')))
+ if(first&&!protect()&&r.body)link.append(node418('span',String(r.body).replace(/^([^.]*\. [^.]*\.).*$/,'$1')))
  return link
 }
 function instant419(){
@@ -227,6 +232,7 @@ function instant419(){
 function search419(){
  const q=$('q').value.trim(),hits=find419(q),box=$('results'),filters=$('filters')
  box.className='found419';filters.replaceChildren();$('loadMore')?.remove()
+ filters.dataset.selected=''
  if(!q){
   $('count').textContent='جست‌وجو با نام یا پرسش'
   box.innerHTML=['گندالف کیست؟','چرا حلقه را به تام ندادند؟','هلمز دیپ','تورین'].map(q=>a411('search/'+encodeURIComponent(q),q)).join('')
@@ -245,7 +251,8 @@ function search419(){
   filters.append(button)
  }
  const draw=g=>{
-  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.value===g))
+  filters.dataset.selected=g
+  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.hasAttribute("value")&&b.value===g))
   const list=g?hits.filter(r=>r.group===g):hits
   box.replaceChildren()
   $('count').textContent=num(list.length)+' نتیجه'
@@ -331,7 +338,7 @@ for(const i of placeIds44){
  const lead=prose419(data[i][4]).trim().replace(/([^؟!.])$/,'$1.')
  placeText419[i]=lands419[i]||[lead,first&&!lead.includes(first)?first:''].filter(Boolean).join(' ')
 }
-function clear419(){document.body.classList.remove('focus419','reader419');$('rail419')?.parentElement.remove()}
+function clear419(){document.querySelector(".readerToggle420")?.remove();document.body.classList.remove('focus419','reader419');$('rail419')?.parentElement.remove()}
 const field419={
 86:'دروازهٔ کوه گلوگاه نبرد بود. وقتی تورین دیوار سنگی را شکست، مدافعان ناگهان نیروی تازه‌ای در مرکز میدان دیدند. حلقهٔ محافظان بولگ جلوی پیشروی آن‌ها را گرفت.',
 564:'سپاه فئانور از اردو در کنار دریاچه به تعقیب دشمن رفت. سرعت تعقیب سرانجام فرمانده را از نیروی پشتیبانش جدا کرد.',
@@ -469,6 +476,7 @@ function path419(t){
   const [i,what]=t.steps[k],st=t.stations[k]
   slot.innerHTML='<small>'+num(k+1)+' از '+num(t.steps.length)+' · '+esc(st.date415||t.year)+'</small><h3>'+a411('item/'+i,data[i][1],'link')+'</h3><p>'+esc(what)+'</p><p>'+esc(placeText419[i]||data[i][4])+'</p>'
   map.href='#'+tourUrl411(t,k)
+  for(const a of main.querySelectorAll('a[href^="#atlas/"]'))if(a.textContent.trim()==='نمایش روی نقشه')a.href=map.href
   back.disabled=k===0;forward.disabled=k===t.steps.length-1
   const jump=n=>{update412({[t.key]:n,['best-'+t.id]:Math.max(n,shelf411['best-'+t.id]||0),'recent-0':t.id});draw(n)}
   back.onclick=()=>jump(k-1);forward.onclick=()=>jump(k+1)
@@ -541,6 +549,7 @@ function reading419(){
  const change=on=>{
   const y=root.getBoundingClientRect().top
   document.body.classList.toggle('focus419',on)
+  if(!on){container.classList.remove('open420');tools.setAttribute('aria-expanded','false');label.textContent='مطالعه'}
   focus.textContent=on?'خروج از مطالعه':'مطالعه'
   focus.setAttribute('aria-pressed',String(on))
   if(y<0)window.scrollBy(0,root.getBoundingClientRect().top-y)
@@ -560,6 +569,15 @@ function reading419(){
  }
  rail.append(focus,start,bar)
  const container=node418('div','','readingBar419')
+ const tools=node418('button','ابزار مطالعه','readerToggle420')
+ tools.setAttribute('aria-expanded','false')
+ tools.setAttribute('aria-controls','rail419')
+
+ tools.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>'+'<span>مطالعه</span>'
+ tools.setAttribute('aria-label','ابزار مطالعه')
+ const label=tools.querySelector('span')
+ tools.onclick=()=>{const on=container.classList.toggle('open420');tools.setAttribute('aria-expanded',String(on));label.textContent=on?'بستن':'مطالعه'}
+ document.querySelector('.dock45')?.append(tools)
  document.body.append(container);container.append(rail)
  document.body.classList.add('reader419')
  progress419()
@@ -608,7 +626,7 @@ function finish419(){
  if(page==='cosmos'&&worldOrder419.includes(sub)){
   const group=clusters419.find(([,ids])=>ids.includes(+sub.slice(1)))
   const n=main.querySelector('.tr-nav span')
-  if(n)n.textContent=group[0]+' · '+num(worldOrder419.indexOf(sub)+1)+' از ۳۰'
+  if(n)n.textContent=group[0]+' · '+num(worldOrder419.indexOf(sub)+1)+' از ۴۵'
  }
  reading419()
 }

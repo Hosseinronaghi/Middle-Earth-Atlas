@@ -213,7 +213,9 @@ function datePanel44(i){
  if(i===36)notes.push('نسبت پدر و پسری با دورین سوم در سریال روایت می‌شود. اطلاعات تاریخی کتاب جدا نمایش داده شده است.')
  if(b[4]?.includes('درختان'))notes.push('تبدیل سال‌های درختان به سال خورشیدی در روایت‌های مختلف یکسان نیست.')
  const url=evidence44[i]?tg44(evidence44[i]):i===1025?tg44('Barahir_(Steward_of_Gondor)'):i>=1021&&i<=1028?roles43(i)[0]?.[4]:(i>=1017&&i<=1020)||roles43(i).some(r=>r[1].includes('8'))?s3source44:''
- return '<div class="fact44"><small>'+yearType+'</small><div class="dates44"><div><b>زادروز</b>'+dateHint44(i,true)+'</div><div><b>'+endLabel44(i)+'</b>'+dateHint44(i,false)+'</div></div>'+notes.map(n=>'<p>'+n+'</p>').join('')+(url?ext(url,'مرجع تکمیلی'):'')+'</div>'
+ const dates=[4,5].filter(n=>b[n]).map(n=>'<div><b>'+(n===4?'زادروز':endLabel44(i))+'</b>'+dateHint44(i,n===4)+'</div>').join('')
+ if(!dates&&!notes.length&&!url)return ''
+ return '<div class="fact44">'+(dates?'<small>'+yearType+'</small><div class="dates44">'+dates+'</div>':'')+notes.map(n=>'<p>'+n+'</p>').join('')+(url?ext(url,'مرجع تکمیلی'):'')+'</div>'
 }
 const reigns44=[
  [2,32,442,202,48],[2,3255,3319,39,48],[2,3320,3441,5,434],

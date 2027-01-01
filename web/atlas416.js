@@ -209,7 +209,7 @@ function navigation416(){
   const term=tales413[sub].term417
   const duplicate=glossary.findIndex(g=>g[0]===term[0]);if(duplicate>=0)glossary.splice(duplicate,1)
   glossary.unshift(term)
-  if(glossary.length)toc.insertAdjacentHTML('afterend','<details class="tr-toc"><summary>واژه‌های این فصل</summary><dl>'+glossary.map(([word,info,k])=>'<dt><b>'+word+'</b></dt><dd>'+info+' '+(k===sub?'':a411('cosmos/'+k,'فصل '+num(+k.slice(1))+' ←'))+'</dd>').join('')+'</dl></details>')
+  if(glossary.length)toc.insertAdjacentHTML('afterend','<details class="tr-toc"><summary>واژه‌های این فصل</summary><dl>'+glossary.map(([word,info,k])=>'<dt><b>'+word+'</b></dt><dd>'+info+' '+(k===sub?'':a411('cosmos/'+k,'فصل '+num(worldOrder419.indexOf(k)+1)+' ←'))+'</dd>').join('')+'</dl></details>')
   const a=tales413[sub],last=root.querySelector('#tr-p'+(a.parts.length-1))
   if(last){last.open=true;last.classList.add('analysis416')}
  }
@@ -271,7 +271,7 @@ function finish416(){
  }
  if(page==='people'&&$('full415')){
   const link=$('full415')
-  link.insertAdjacentHTML('afterend','<button type="button" id="fresh416" class="chip" aria-pressed="false">سرگذشت‌های تازه · ۸</button>')
+  link.insertAdjacentHTML('afterend','<button type="button" id="fresh416" class="chip" aria-pressed="false">بازنویسی‌های این نسخه · ۷۷</button>')
   const fresh=$('fresh416')
   fresh.onclick=()=>{fresh.setAttribute('aria-pressed',fresh.getAttribute('aria-pressed')==='true'?'false':'true');link.setAttribute('aria-pressed','false');show()}
   link.addEventListener('click',()=>{fresh.setAttribute('aria-pressed','false')},true)

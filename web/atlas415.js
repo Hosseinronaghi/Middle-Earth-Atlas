@@ -84,11 +84,12 @@ const qa415=Object.entries(tales413).flatMap(([k,a])=>a.parts.flatMap(([kind,tit
 function questionsLink415(){return '<div class="flow">'+a411('cosmos/questions','رازها و پرسش‌های آردا · '+num(qa415.length)+' پرسش ←')+'</div>'}
 function questions415(){
  document.title='رازها و پرسش‌های آردا | اطلس'
- main.innerHTML='<div class="tr-root tr-read"><div class="flow">'+a411('cosmos','۳۰ فصل جهان‌شناسی')+a411('people','شخصیت‌ها')+'</div><h1>رازها و پرسش‌های آردا</h1>'+(protect()?'<button data-action="unlock" class="pill">نمایش پرسش‌ها و پاسخ‌ها</button>':'<div class="tr-bar"><input id="ask415" type="search" placeholder="نام یا پرسش" aria-label="جست‌وجوی پرسش"><select id="type415" aria-label="نوع پرسش"><option value="">همه</option><option value="w">جهان‌شناسی</option><option value="l">شخصیت‌ها</option></select></div><p id="total415" aria-live="polite"></p><div id="answers415"></div>')+'</div>'
+ main.innerHTML='<div class="tr-root tr-read"><div class="flow">'+a411('cosmos','۴۵ فصل جهان‌شناسی')+a411('people','شخصیت‌ها')+'</div><h1>رازها و پرسش‌های آردا</h1>'+(protect()?'<button data-action="unlock" class="pill">نمایش پرسش‌ها و پاسخ‌ها</button>':'<div class="tr-bar"><input id="ask415" type="search" placeholder="نام یا بخشی از پرسش" aria-label="جست‌وجوی پرسش"><select id="type415" aria-label="نوع پرسش"><option value="">همه</option><option value="w">جهان‌شناسی</option><option value="l">شخصیت‌ها</option>'+clusters419.map(([label],i)=>'<option value="c'+i+'">'+label+'</option>').join('')+' </select></div><p id="total415" aria-live="polite"></p><div id="answers415"></div>')+'</div>'
  if(protect())return
  function draw(){
   const q=warFind414($('ask415').value)
-  const list=qa415.filter(x=>x.k.startsWith($('type415').value)&&warFind414([x.title,x.body,tales413[x.k].name,tales413[x.k].en].join(' ')).includes(q))
+  const type=$('type415').value
+  const list=qa415.filter(x=>(type.startsWith('c')?x.k.startsWith('w')&&clusters419[+type.slice(1)][1].includes(+x.k.slice(1)):x.k.startsWith(type))&&warFind414([x.title,x.body,tales413[x.k].name,tales413[x.k].en].join(' ')).includes(q))
   $('total415').textContent=num(list.length)+' پاسخ'
   $('answers415').innerHTML=list.map(x=>'<details class="tr-qa"><summary><small>'+esc(tales413[x.k].name)+'</small>'+esc(x.title)+'</summary><p>'+esc(x.body)+'</p><small>'+x.refs.map(k=>esc(books413[k])).join(' · ')+'</small><div>'+remember414(x.k,x.n,'در متن بخوانید ←')+'</div></details>').join('')||'عبارت کوتاه‌تری را جست‌وجو کنید.'
  }

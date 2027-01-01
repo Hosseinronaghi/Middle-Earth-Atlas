@@ -8292,7 +8292,9 @@ function datePanel44(i){
  if(i===36)notes.push('نسبت پدر و پسری با دورین سوم در سریال روایت می‌شود. اطلاعات تاریخی کتاب جدا نمایش داده شده است.')
  if(b[4]?.includes('درختان'))notes.push('تبدیل سال‌های درختان به سال خورشیدی در روایت‌های مختلف یکسان نیست.')
  const url=evidence44[i]?tg44(evidence44[i]):i===1025?tg44('Barahir_(Steward_of_Gondor)'):i>=1021&&i<=1028?roles43(i)[0]?.[4]:(i>=1017&&i<=1020)||roles43(i).some(r=>r[1].includes('8'))?s3source44:''
- return '<div class="fact44"><small>'+yearType+'</small><div class="dates44"><div><b>زادروز</b>'+dateHint44(i,true)+'</div><div><b>'+endLabel44(i)+'</b>'+dateHint44(i,false)+'</div></div>'+notes.map(n=>'<p>'+n+'</p>').join('')+(url?ext(url,'مرجع تکمیلی'):'')+'</div>'
+ const dates=[4,5].filter(n=>b[n]).map(n=>'<div><b>'+(n===4?'زادروز':endLabel44(i))+'</b>'+dateHint44(i,n===4)+'</div>').join('')
+ if(!dates&&!notes.length&&!url)return ''
+ return '<div class="fact44">'+(dates?'<small>'+yearType+'</small><div class="dates44">'+dates+'</div>':'')+notes.map(n=>'<p>'+n+'</p>').join('')+(url?ext(url,'مرجع تکمیلی'):'')+'</div>'
 }
 const reigns44=[
  [2,32,442,202,48],[2,3255,3319,39,48],[2,3320,3441,5,434],
@@ -8563,7 +8565,7 @@ function memo45(link){
   if(e.id==='folderName43'||e.type==='file')continue
   fields[e.id]=e.type==='checkbox'?e.checked:e.value
  }
- const snap={fresh:$('fresh416')?.getAttribute('aria-pressed'),full:$('full415')?.getAttribute('aria-pressed'),folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
+ const snap={limits:Array.from(main.querySelectorAll(lists420),e=>+e.dataset.limit||16),searchGroup:$('filters')?.dataset.selected||'',fresh:$('fresh416')?.getAttribute('aria-pressed'),full:$('full415')?.getAttribute('aria-pressed'),folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
  try{history.replaceState({...history.state,snap},'')}catch{}
 }
 function recover45(s){
@@ -8583,7 +8585,11 @@ function recover45(s){
  if($('results')){
   if($('refined43'))$('refined43').textContent=Object.keys(refined43).length?num(Object.keys(refined43).length)+' انتخاب':''
   show()
-  for(let n=24;n<s.n&&$('loadMore');n+=24)$('loadMore').click()
+  if(page==='search'&&s.searchGroup){
+   const b=[...$('filters').querySelectorAll('button')].find(x=>x.value===s.searchGroup)
+   if(b){if(b.hidden)$('filters').firstElementChild.click();b.click()}
+  }
+  for(let n=24;n<(page==="search"?s.n-1:s.n)&&$('loadMore');n+=24)$('loadMore').click()
  }else{
   for(const k of ['actorQuery','findRef','when','findFamily45','notes45','q','lookup411','warQ','tr-find','ask415'])$(k)?.dispatchEvent(new Event('input'))
   for(let n=0;n<100&&$('more44')&&!$('more44').hidden&&$('chron').childElementCount<s.nt;n++)$('more44').click()
@@ -8654,14 +8660,15 @@ function front45(){
 }
 const actorMatch45=q=>{const x=clean(q);return x.length<2?[]:Object.keys(actors43).filter(k=>actors43[k].slice(0,2).some(v=>clean(v).includes(x)))}
 function route(){
- clear419()
+ watch420?.disconnect();clear419()
  const oldLife=location.hash.match(/^#stories\/l(\d+)$/)
  if(oldLife&&tales413['l'+oldLife[1]])history.replaceState(history.state,'','#item/'+oldLife[1]+'/life')
  if(location.hash==='#stories/lives')history.replaceState(history.state,'','#people/full')
  // Keep links saved with the 4.13 reader usable without adding an extra history entry.
- const oldChapter=location.hash.match(/^#stories\/(cosmos|w(?:30|[12][0-9]|[1-9]))$/)
+ const oldChapter=location.hash.match(/^#stories\/(cosmos|w(?:4[0-5]|[123][0-9]|[1-9]))$/)
  if(oldChapter)history.replaceState(history.state,'',oldChapter[1]==='cosmos'?'#cosmos':'#cosmos/'+oldChapter[1])
  main.classList.remove('front45','cardpage45')
+ if(waiting420(location.hash.slice(1).split('/')[0]))return
  clearRead414();draw45()
  navigation45()
  if(main.querySelector('[data-action="unlock"]'))return
@@ -8681,12 +8688,12 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();recover45(history.state?.snap)
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();recover45(history.state?.snap);finish420()
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۱۹ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۰ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }
 
 ;'use strict'

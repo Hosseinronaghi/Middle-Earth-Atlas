@@ -1,4 +1,334 @@
 ;'use strict'
+for(const [i,x] of data.entries())if(!names413[i])names413[i]=x[1]
+milestones.push(['۴.۱۵.۰','روایت‌های پیوستهٔ آردا','۳۰ فصل، پرسش‌های مستند، سرگذشت‌ها و میدان‌های جنگ','cosmos'])
+Object.assign(books413,refs415)
+const list415=s=>s.split(' ').map(Number)
+const unique415=a=>[...new Set(a)]
+const work415=(kind,heading,body,ref)=>[kind,heading,body,Array.isArray(ref)?ref:ref.split(' ')]
+const ids415=(a,k)=>a.ids=unique415([...a.ids,...k])
+const origin415=(k,id)=>k+'-'+id
+// Preserve paragraph anchors that older readers stored as numeric positions.
+for(const [k,a] of Object.entries(tales413)){
+ a.anchors=a.parts.map((_,n)=>origin415(k,n))
+ a.origins=[]
+}
+extended415.forEach(([h,t,src,map,r],j)=>{
+ const a=tales413['w'+(j+1)]
+ a.parts.push(work415(1,h,t,src));a.anchors.push('w'+(j+1)+'-case')
+ a.map415=+map;a.route415=+r
+})
+world415.forEach(([name,title,en,ids,links,refs,...p],j)=>{
+ const k='w'+(21+j),[map415,route415]=list415(links)
+ const a=tales413[k]={name,title,en,g:5,ids:list415(ids),parts:[],map415,route415,anchors:[],origins:[],path:[p[0],p[2],p[4]],other:en}
+ for(let n=0;n<p.length;n+=2){
+  a.parts.push(work415(n<6?0:1,p[n],p[n+1],refs))
+  a.anchors.push(k+'-scene'+n/2)
+ }
+})
+// Narrative cuts link a person's decisions to other witnesses. Preserve the original source
+// notes of each passage and explicitly name the source of a shared scene.
+const studies415={
+ 689:[22,11,29],112:[22,25,29],98:[23,9,2],99:[4,16,2],100:[1,6,15],101:[22,15,11],121:[13,12,16],730:[23,9,24],3:[23,17,27],2:[24,21,27],
+ 113:[16,19,26],114:[13,8,19],115:[13,14,19],151:[28,16,13],116:[16,26,19],117:[26,16,14],120:[19,29,8],119:[19,29,20],158:[16,14,6],118:[16,14,6],
+ 202:[14,18,5],39:[18,23,5],5:[27,18,6],4:[17,18,27],6:[20,17,18],34:[17,22,28],7:[13,24,30],0:[20,17,16],1:[14,21,30],22:[14,26,30],
+ 16:[15,12,28],18:[6,15,9],9:[20,17,30],13:[17,19,21],10:[21,17,30],24:[16,17,30],25:[21,19,30],26:[27,24,30],11:[28,15,30],23:[15,28,30],
+ 8:[12,24,26],12:[24,22,27],21:[27,14,30],27:[17,27,19],28:[17,27,30],32:[27,19,5],29:[19,28,30],30:[19,5,30],31:[19,30,28],950:[17,19,8]
+}
+const cuts415={}
+for(const [id,[h,t,src,h2,t2,src2]]of Object.entries(lives415)){
+ const k='l'+id,a=tales413[k],last=a.parts.findIndex(p=>p[0]!==0)
+ const core=a.parts.slice(1,last-1),remaining=a.parts.slice(last)
+ const parts=[work415(0,h,t,src),...core,work415(0,h2,t2,src2)]
+ const anchors=[k+'-opening',...a.anchors.slice(1,last-1),k+'-closing']
+ a.legacy=[anchors[0],...anchors.slice(1,-1),anchors.at(-1),...a.anchors.slice(last)]
+ a.parts=parts.concat(remaining);a.anchors=anchors.concat(a.anchors.slice(last))
+ const [question,body,refs]=turns415[id]
+ a.parts.push(work415(1,question,body,refs));a.anchors.push(k+'-turn')
+ a.coreCount=a.parts.length
+ a.title=h+' · '+h2
+ cuts415[k]=parts.map((p,j)=>[p,anchors[j]])
+ for(const ch of studies415[id])ids415(tales413['w'+ch],[+id])
+}
+for(const [id,ch]of Object.entries(studies415)){
+ const k='l'+id,a=tales413[k]
+ // Two reading modes: close biography or the full interleaved account.
+ const names=a.readAlong.filter(n=>n[0]==='l')
+ const sources=unique415([...names,...ch.map(n=>'w'+n),...a.readAlong])
+ const add=(key,p,ref)=>{
+  a.origins[a.parts.length]=key
+  a.anchors.push(k+'-via-'+ref)
+  a.parts.push([0,p[1],p[2],p[3]])
+ }
+ for(const key of sources){
+  if(key[0]==='l'){
+   const options=cuts415[key],match=options.filter(([p])=>p[2].includes(a.name.split(' ')[0]))
+   const take=match.length>=2?match:options
+   for(const [p,ref] of take.slice(0,3))add(key,p,ref)
+  }else{
+   const v=tales413[key]
+   for(const [j,p]of v.parts.entries())if(!p[0])add(key,p,v.anchors[j])
+  }
+  if(a.parts.reduce((n,p)=>n+p[2].trim().split(/\s+/).length,0)>=1550)break
+ }
+}
+function sourceLink415(k){
+ return '<a class="via415" href="'+href414(k)+'">'+(k[0]==='l'?'روایت موازی · ':'زمینهٔ جهان‌شناختی · ')+esc(tales413[k].name)+' ←</a>'
+}
+function links415(a){
+ const m=a.map415,r=tours411[a.route415],events=unique415(a.ids.flatMap(i=>forItem44.get(i)||[])).filter(n=>!times44[n].station414&&times44[n].a<5&&!(n in merged47)&&times44[n].ids.filter(i=>a.ids.includes(i)).length>=2).sort(orderTimes44)
+ return flow411(a411('atlas/'+m+',-1','نقشهٔ '+charts[m].title)+route416(a)+a411('time','گاه‌شمار'),'کاوش فصل')+(events.length?'<details class="tr-toc"><summary>رخدادهای مشترک شخصیت‌های فصل</summary>'+events.slice(0,10).map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join('')+'</details>':'')
+}
+edit416()
+edit417()
+const qa415=Object.entries(tales413).flatMap(([k,a])=>a.parts.flatMap(([kind,title,body,refs],n)=>kind===1?[{k,n,title,body,refs}]:[]))
+function questionsLink415(){return '<div class="flow">'+a411('cosmos/questions','رازها و پرسش‌های آردا · '+num(qa415.length)+' پرسش ←')+'</div>'}
+function questions415(){
+ document.title='رازها و پرسش‌های آردا | اطلس'
+ main.innerHTML='<div class="tr-root tr-read"><div class="flow">'+a411('cosmos','۴۵ فصل جهان‌شناسی')+a411('people','شخصیت‌ها')+'</div><h1>رازها و پرسش‌های آردا</h1>'+(protect()?'<button data-action="unlock" class="pill">نمایش پرسش‌ها و پاسخ‌ها</button>':'<div class="tr-bar"><input id="ask415" type="search" placeholder="نام یا بخشی از پرسش" aria-label="جست‌وجوی پرسش"><select id="type415" aria-label="نوع پرسش"><option value="">همه</option><option value="w">جهان‌شناسی</option><option value="l">شخصیت‌ها</option>'+clusters419.map(([label],i)=>'<option value="c'+i+'">'+label+'</option>').join('')+' </select></div><p id="total415" aria-live="polite"></p><div id="answers415"></div>')+'</div>'
+ if(protect())return
+ function draw(){
+  const q=warFind414($('ask415').value)
+  const type=$('type415').value
+  const list=qa415.filter(x=>(type.startsWith('c')?x.k.startsWith('w')&&clusters419[+type.slice(1)][1].includes(+x.k.slice(1)):x.k.startsWith(type))&&warFind414([x.title,x.body,tales413[x.k].name,tales413[x.k].en].join(' ')).includes(q))
+  $('total415').textContent=num(list.length)+' پاسخ'
+  $('answers415').innerHTML=list.map(x=>'<details class="tr-qa"><summary><small>'+esc(tales413[x.k].name)+'</small>'+esc(x.title)+'</summary><p>'+esc(x.body)+'</p><small>'+x.refs.map(k=>esc(books413[k])).join(' · ')+'</small><div>'+remember414(x.k,x.n,'در متن بخوانید ←')+'</div></details>').join('')||'عبارت کوتاه‌تری را جست‌وجو کنید.'
+ }
+ $('ask415').oninput=$('type415').onchange=draw;draw()
+}
+function exportReader415(){
+ const {size,height,pos,marks,last}=settings414
+ const anchors={}
+ for(const k of Object.keys(tales413)){
+  const a=tales413[k].anchors,p=pos[k],m=marks[k]||[]
+  if(a[p]||m.length)anchors[k]={pos:a[p]||null,marks:m.map(n=>a[n]).filter(Boolean)}
+ }
+ return {edition:417,size,height,pos,marks,last,anchors}
+}
+function validReader415(x){
+ const dict=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
+ const valid=(k,n)=>Number.isInteger(n)&&n>=0&&n<tales413[k].parts.length
+ return dict(x)&&[415,416,417].includes(x.edition)&&[16,18,20,22,24].includes(x.size)&&[1.8,2.15,2.5].includes(x.height)&&(!x.last||Object.prototype.hasOwnProperty.call(tales413,x.last))&&['pos','marks','anchors'].every(t=>dict(x[t])&&Object.keys(x[t]).every(k=>Object.prototype.hasOwnProperty.call(tales413,k)))&&Object.entries(x.pos).every(([k,n])=>valid(k,n))&&Object.entries(x.marks).every(([k,v])=>Array.isArray(v)&&v.length<=tales413[k].parts.length&&v.every(n=>valid(k,n)))&&Object.entries(x.anchors).every(([k,v])=>dict(v)&&(!v.pos||tales413[k].anchors.includes(v.pos))&&Array.isArray(v.marks)&&v.marks.every(z=>tales413[k].anchors.includes(z)))
+}
+function migrate415(){
+ const s=settings414
+ for(const [k,a]of Object.entries(tales413)){
+  const saved=s.anchors?.[k]
+  const old=n=>s.edition===417?n:s.edition===415&&a.pre416?a.anchors.indexOf(a.pre416[n]):!s.edition&&a.legacy?a.anchors.indexOf(a.legacy[n]):a.anchors.indexOf(a.before417[n])
+  const n=saved?.pos?a.anchors.indexOf(saved.pos):old(s.pos[k])
+  if(Number.isInteger(n)&&a.parts[n])s.pos[k]=n;else delete s.pos[k]
+  s.marks[k]=unique415((Array.isArray(saved?.marks)?saved.marks.map(z=>a.anchors.indexOf(z)):Array.isArray(s.marks[k])?s.marks[k].map(old):[]).filter(x=>Number.isInteger(x)&&x>=0&&a.parts[x]))
+ }
+ s.edition=417
+}
+migrate415()
+const warEvent415={}
+function event415(slug,y,n,ids,src,year=0){
+ const w=wars414.find(w=>w[0]===slug)
+ const pos=times44.length
+ addTime44(w[1],y,n,ids,'جنگ‌ها',src,year)
+ Object.assign(times44[pos],{kind48:year?'exact':'unknown',wars415:slug})
+ ;(warEvent415[slug]??=[]).push(pos)
+}
+for(const w of wars414)w[8]=unique415(w[8].concat(front415[w[0]][1]))
+for(const [key,src,year] of [['first','S1',0],['lamps','S1',0],['powers','S3',0],['pharazon','AK',0],['west','AK',3319]]){
+ const w=wars414.find(w=>w[0]===key)
+ event415(key,w[3],w[2]+' · '+w[7],w[8],src,year)
+}
+const newBattles415=[
+ ['osgiliath-3018','حمله به اوزگیلیات','Sauron’s attack on Osgiliath','۲۰ ژوئن ۳۰۱۸',3018,491,'موردور و نگهبانان گوندور','برای گذر از آندوین، شکستن مراقبت گوندور بر پل‌ها اهمیت داشت. هم‌زمان با جست‌وجوی حلقه، حملهٔ آشکار به رود نگاه مدافعان را به جبهه‌ای گسترده کشاند.','در جانب شرقی شهر دفاع درهم شکست. آن سوی رود هنوز در دست گوندور بود. بورومیر و فارامیر در گروهی بودند که تا واپسین لحظه از پل دفاع کردند. وقتی پل را شکستند تنها چهار تن توانستند با شنا خود را به کرانهٔ دیگر برسانند.','گوندور عبور آزادانه از پل را متوقف کرد ولی دفاع از شهر دوپاره در بهار بعد با قایق‌هایی که دشمن آماده کرده بود آزموده شد. این همان درگیری است که بورومیر در شورای الروند به یاد می‌آورد.',[27,28,3,55],'پب ی۲.۲ شکار','B2',4],
+ ['sarn-ford','شکستن نگهبانی گدار سارن','Black Riders at Sarn Ford','۲۲ سپتامبر ۳۰۱۸',3018,633,'تکاوران شمال و سواران سیاه','برای پاسداری از شایر، گروهی از تکاوران در گدار جنوبی برندی‌واین نگهبانی می‌دادند. هابیت‌های درون مرزها شناخت اندکی از این نگهبانی دور از خانه داشتند.','پیشقراولان دشمن با مقاومت روبه‌رو شدند. با گرد آمدن نیروی سواران سیاه نگهبانی فرو پاشید. بخشی از تکاوران به شمال رفتند تا خبر را برسانند. گذشتن شبانه برای مهاجمان راه‌های ورود از جنوب را گشود.','فردای آن روز فرودو بگ‌اند را ترک کرد. گدار سارن در اریادور را نباید با سارن آتراد در تاریخ دوریات یکی دانست. در این واقعه هدف تعقیب کسی بود که دشمن هنوز از محل دقیقش خبر نداشت.',[950,10,51],'پب شکار','B2',3],
+ ['osgiliath-3019','دفاع فارامیر از اوزگیلیات','Faramir’s defence of Osgiliath','۱۲ مارس ۳۰۱۹',3019,491,'سپاه مورگول و مدافعان فارامیر','راه نزدیک شدن به میناس تیریت از دشت به نگه داشتن گذرگاه‌ها بستگی داشت. در شورای شهر بر سر بهای دفاع دور از دیوارها اختلاف بود. فارامیر مسئولیت بازگشت به خط مقدم را پذیرفت.','قایق‌هایی که برای گذر آماده شده بودند به سپاه شرق امکان دادند هم‌زمان در چند نقطه به کرانه برسد. مهاجمان تنها به بقایای پل وابسته نبودند. فارامیر عقب نشست و در راه راماس و دشت، صف‌های گوندور زیر فشار تعقیب و هراس نزگول قرار گرفتند.','زخمی شدن فارامیر در مرحلهٔ عقب‌نشینی و رسیدن او به شهر از لحظهٔ سقوط گذرگاه جداست. در روایت سینمایی، حملهٔ سواره در ویرانه‌ها تصویر متفاوتی از این تصمیم به دست می‌دهد.',[28,32,2,55,950],'پب ب۵.۴','E4',4]
+]
+for(const [slug,name,en,y,year,place,side,c,m,o,party,refs,src,map]of newBattles415){
+ const i=data.length
+ data.push(['نبرد',name,en,'دوران ۳',m]);battles414.push(i)
+ const ids=[i,place,...party]
+ refs42[i]=[src];names413[i]=name;aliases[i]=place===491?'اوسگیلیات اوزگیلیات Osgiliath':'Sarn Ford گدار سارن'
+ front415[slug]=[map,party,'ادامهٔ خط نبرد',slug==='sarn-ford'?'برای دیدن مرحلهٔ بعد، مسیر جست‌وجوی حامل تا گدار بروینن را دنبال کنید.':'تفاوت موقعیت دو ساحل را روی نقشهٔ گوندور و در دو گزارش جداگانهٔ نبرد شهر دنبال کنید.']
+ wars414.push([slug,3,name,y,side,c,m,o,ids,refs])
+ for(const key of ['ring',place===491?'south':'riders'])wars414.find(w=>w[0]===key)[8].push(i)
+ event415(slug,y,name+' · '+m,ids,src,year)
+}
+const namedRoutes415={ring:[0,2,3,6,7,8,9,10,11,20,22,26,28,29,30,31,39],south:[3,8,9,30],rohirrim:[49],isengard:[6,7],lammoth:[17],orcs:[11],west:[38,41],alliance:[19],wrath:[16],oath:[17,48],erebor:[1,23],gladden:[34],riders:[26],'sarn-ford':[24,26],'osgiliath-3018':[30],'osgiliath-3019':[30,9]}
+function relatedWars415(key,ids,age){
+ const extra=namedRoutes415[key]||[]
+ return tours411.filter(r=>extra.includes(r.id)||(r.age===age&&r.places.some(i=>ids.includes(i))&&r.party.some(i=>ids.includes(i))))
+}
+function warMap415(w){
+ const slug=w[0],m=front415[slug][0],ids=w[8]
+ const maps=unique415([m,...charts.flatMap((c,j)=>c.points.some(([i])=>ids.includes(i)&&data[i][0]==='مکان')?[j]:[])])
+ let lines=maps.map(n=>a411('atlas/'+n+',-1',charts[n].title)).join('')
+ const others={ring:['south','north','isengard','shire','sarn-ford','osgiliath-3018','osgiliath-3019'],south:['osgiliath-3018','osgiliath-3019'],riders:['sarn-ford'],'sarn-ford':['riders','ring'],'osgiliath-3018':['osgiliath-3019','south'],'osgiliath-3019':['osgiliath-3018','south']}
+ return flow411(lines,'نقشه‌های مرتبط')+flow411((others[slug]||[]).map(s=>a411('wars/'+s,wars414.find(u=>u[0]===s)[2])).join(''),'پرونده‌های پیوسته')
+}
+function warTimes415(w){
+ const [slug,age,,,,,,,ids]=w
+ const numbers=times44.flatMap((e,n)=>e.a===age&&!(n in merged47)&&!e.station414&&(e.wars415===slug||e.ids.some(i=>ids.includes(i)&&data[i][0]==='نبرد')||slug==='rohirrim'&&e.year>=2754&&e.year<=2759&&e.ids.some(i=>ids.includes(i)))?[n]:[]).sort(orderTimes44)
+ return flow411(numbers.map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join(''),'در گاه‌شمار')
+}
+const dates415={
+ 0:['۲۳ سپتامبر ۳۰۱۸','۲۹ سپتامبر ۳۰۱۸','۲۵ اکتبر ۳۰۱۸','۱۳ تا ۱۵ ژانویهٔ ۳۰۱۹','۱۵ ژانویه تا ۱۶ فوریهٔ ۳۰۱۹','۲۶ فوریهٔ ۳۰۱۹','۱ و ۲ مارس ۳۰۱۹','۵ مارس ۳۰۱۹','۷ مارس ۳۰۱۹','۱۳ تا ۱۵ مارس ۳۰۱۹','۲۵ مارس ۳۰۱۹'],
+ 20:['۵ اکتبر','۶ اکتبر','۲۸ اکتبر','۳۰ اکتبر','۳ نوامبر','۳ نوامبر'],
+ 24:['۲۳ سپتامبر','۲۳ سپتامبر','۲۴ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر'],
+ 27:['۲۵ دسامبر ۳۰۱۸','','۱۱ و ۱۲ ژانویهٔ ۳۰۱۹','۱۱ و ۱۲ ژانویهٔ ۳۰۱۹','۱۳ ژانویهٔ ۳۰۱۹','۱۳ تا ۱۵ ژانویهٔ ۳۰۱۹','۱۵ ژانویهٔ ۳۰۱۹','۱۵ ژانویهٔ ۳۰۱۹','۱۷ ژانویهٔ ۳۰۱۹'],
+ 28:['۲۹ فوریه','۱ و ۲ مارس','۵ مارس','۶ مارس','۷ و ۸ مارس','۱۰ مارس','۱۰ تا ۱۲ مارس','۱۳ مارس'],
+ 29:['۵ مارس','۶ مارس','','','۹ مارس','','','۹ مارس'],
+ 30:['۸ مارس','','','۱۰ مارس','۱۰ مارس','۱۲ مارس','۱۳ مارس','۱۳ مارس','۱۵ مارس'],
+ 31:['۷ مارس','۸ مارس','۸ مارس','','۱۱ مارس','','۱۳ مارس','۱۵ مارس'],
+ 2:['۲۳ سپتامبر','۲۵ سپتامبر','۲۵ سپتامبر','۲۶ سپتامبر','۲۸ سپتامبر','۲۹ سپتامبر','۶ اکتبر','','۲۰ اکتبر'],
+ 3:['۶ مارس','۷ مارس','۸ مارس','۸ مارس','۱۳ مارس','۱۵ مارس','۱۵ مارس','۲۵ مارس'],
+ 6:['۲۶ فوریه','۳۰ فوریه','۱ مارس','۲ مارس','۳ و ۴ مارس','۵ مارس'],
+ 7:['۲۶ فوریه','','۲۹ فوریه','۲۹ فوریه','','۳ مارس'],
+ 8:['۱۰ مارس','','','','۱۴ مارس','۱۵ مارس','۱۵ مارس'],
+ 9:['۱۸ مارس','','','','۲۵ مارس'],
+ 10:['۱۵ مارس','','','','۲۵ مارس','۲۵ مارس'],
+ 11:['۱۳ ژانویه','۱۳ ژانویه','۱۳ ژانویه','','۱۵ ژانویه','۱۵ ژانویه','۱۵ ژانویه','۱۵ ژانویه','۱۵ ژانویه','۱۵ ژانویه'],
+ 12:['۱۵ ژانویه','۱۵ ژانویه','','','۲۵ ژانویه'],
+ 21:['۲۱ سپتامبر','۲۲ سپتامبر','','۲۹ سپتامبر'],
+ 22:['۱۶ فوریه','۱۶ فوریه','۲۵ فوریه','۲۵ فوریه','۲۶ فوریه','۲۶ فوریه'],
+ 25:['۲۶ سپتامبر','۲۶ سپتامبر','۲۶ سپتامبر','۲۶ تا ۲۸ سپتامبر','۲۸ سپتامبر','۲۹ سپتامبر','۲۹ سپتامبر'],
+ 26:['۳۰ سپتامبر','۳۰ سپتامبر','','','۶ اکتبر','۱۳ اکتبر','','۲۰ اکتبر','۲۰ اکتبر'],
+ 39:['۳۰ اکتبر','','','','۳ نوامبر','','۳ نوامبر']
+}
+const routeTime415={}
+for(const r of tours411){
+ for(const [j,s]of r.stations.entries()){
+  const e=times44[s.record414],stamp=dates415[r.id]?.[j]
+  if(stamp){
+   const value=stamp+([0,27].includes(r.id)?'':' '+r.year)
+   e.year=value.includes('۳۰۱۸')?3018:r.id===21?3021:3019
+   e.y=value;e.kind48=/ (تا|و) /.test(stamp)?'range':'exact'
+   e.note48='سال‌شمار پیوست ب · تاریخ به تقویم متن است. ماه فوریه در این تقویم سی روز دارد.'
+   s.date415=value
+  }
+  if(e.a===5)continue
+  const years=(r.year.match(/[۰-۹]+/g)||[]).map(x=>Number(x.replace(/[۰-۹]/g,v=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(v))))
+  if(!years.length)continue
+  const y=years[0],z=years.at(-1)
+  const candidates=(forItem44.get(s.place)||[]).filter(n=>{
+   const v=times44[n]
+   return v&&!v.station414&&v.a===r.age&&v.year&&v.year>=y&&v.year<=z&&v.ids.some(i=>s.party.includes(i))&&!(n in merged47)&&!s.ev.includes(n)
+  })
+  s.related415=unique415(candidates).slice(0,3)
+ }
+}
+function routeNotes415(r){
+ const lines=r.stations.map((s,j)=>{
+  const date=s.date415||times44[s.record414].y
+  const other=(s.related415||[]).map(n=>a411('time/e'+n,times44[n].y+' · '+times44[n].n)).join('')
+  const label=s.date415?date+' · '+times44[s.record414].date416.accuracy:'ایستگاه '+num(j+1)+' · '+(r.age===5?'اقتباس':'ترتیب سفر')+' · '+r.year
+  return '<li>'+a411(tourUrl411(r,j),data[s.place][1])+' '+a411('time/e'+s.record414,label)+'<p>'+esc(s.note)+'</p>'+(other?flow411(other,'هم‌زمان در همین مکان'):'')+'</li>'
+ })
+ return '<details class="sheet more415"><summary>تقویم و شواهد مسیر · '+num(lines.length)+' ایستگاه</summary><p>تاریخ روزها از پیوست ب است. در نبود روز مشخص، بازهٔ سفر یا ترتیب روایت آمده است. رخدادهای هم‌زمان ممکن است موضوع دیگری داشته باشند.</p><ol>'+lines.join('')+'</ol></details>'
+}
+function finish415(){
+ const sub=location.hash.split('/')[1]||''
+ if(page==='item'&&tales413['l'+sub]&&!protect())AtlasReader413.embed(+sub)
+ if(page==='people'){
+  const btn=main.querySelector('#full415')
+  if(btn)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true');show()}
+ }
+ if(!protect())context415(sub)
+ if(page==='journeys'&&/^\d+$/.test(sub)&&tours411[+sub]&&!protect())main.querySelector('.steps411')?.insertAdjacentHTML('beforebegin',routeNotes415(tours411[+sub]))
+ if(page==='cinema'&&/^ep\d+$/.test(sub)&&!protect()){
+  const n=+sub.slice(2),lens=epLens414[n-1]
+  if(lens){
+   const direct=tours411.filter(r=>r.episodes.includes(n))
+   const r=tours411[lens[1]],links=direct.length?direct:[r]
+   main.querySelector('h1')?.insertAdjacentHTML('afterend',flow411(journeyLinks411(links),direct.length?'مسیر مستند این قسمت':'برای مقایسه · مسیر پیشنهادی'))
+  }
+ }
+ if(page==='cosmos'&&sub==='w21'&&!protect())main.querySelector('.tr-heading')?.insertAdjacentHTML('afterend',flow411(linkId(43)+linkId(899)+linkId(448),'در جنگل کهن'))
+ if(page==='item'&&tales413['l'+sub]&&!protect()){
+  const a=tales413['l'+sub],n=a.coreCount,p=main.querySelector('#tr-p'+n)
+  const count=parts=>num(parts.reduce((s,x)=>s+x[2].trim().split(/\s+/).length,0))
+  if(p){
+   const box=document.createElement('details');box.className='sheet more415 parallel415'
+   box.innerHTML='<summary>روایت‌های مرتبط و زمینهٔ جهان‌شناختی · '+num(a.parts.length-n)+' بند</summary>'
+   p.before(box)
+   for(let j=n;j<a.parts.length;j++)box.append($('tr-p'+j))
+   main.querySelector('.bio415 .tr-sub')?.insertAdjacentHTML('afterend','<small class="stats415">روایت و پرسش‌ها · '+count(a.parts.slice(0,n))+' واژه　|　با روایت‌های موازی · '+count(a.parts)+' واژه</small>')
+  }
+ }
+}
+
+function roster415(key){
+ return sides415[key].flatMap(([,people])=>people.map(([i])=>i).filter(i=>i!=null))
+}
+for(const w of wars414){
+ const id=w[0]
+ w[8]=unique415([...w[8],...roster415(id),...Object.values(eventNotes415).flatMap(([key,members])=>key===id?members:[])])
+}
+for(const [j,b]of newBattles415.entries())battles[1031+j]=['۳ · '+b[3],b[5],b[6]]
+function order415(key){
+ return '<section class="fronts415"><h2>طرف‌های درگیر و نقش‌ها</h2><div>'+sides415[key].map(([team,members])=>'<section><h3>'+team+'</h3>'+members.map(([i,role])=>i==null?'<p>'+role+'</p>':'<a href="#item/'+i+'"><b>'+data[i][1]+' ←</b><span>'+role+'</span></a>').join('')+'</section>').join('')+'</div></section>'
+}
+function battleNote415(i){
+ if(fields416[i])return field416(i)
+ const [key,people,p]=eventNotes415[i],w=wars414.find(x=>x[0]===key)
+ return '<section class="sheet more415 battle415"><h2>سیر نبرد و پیامد آن</h2><p>'+p+'</p>'+flow411(people.map(linkId).join(''),'چهره‌های این رویداد')+a411('wars/'+key,'شرح جنگ و منابع · '+w[2]+' ←')+'</section>'
+}
+const detailsById415=new Map()
+for(const [k,e]of times44.entries()){
+ if(k in merged47)continue
+ for(const i of e.ids){
+  if(!detailsById415.has(i))detailsById415.set(i,[])
+  detailsById415.get(i).push(k)
+ }
+}
+function eventsAt415(i){
+ const list=unique415(detailsById415.get(i)||[]).filter(k=>times44[k].a!==5).sort(orderTimes44)
+ if(!list.length)return ''
+ const rows=list.map(k=>{
+  const e=times44[k]
+  return '<li>'+a411('time/e'+k,(timeNames44[e.a]||'')+' · '+e.y+' ←')+'<div>'+esc(e.n)+'</div></li>'
+ }).join('')
+ return '<details class="sheet more415" '+(list.length<=3?'open':'')+'><summary>رویدادها و گذر مسافران · '+num(list.length)+'</summary><ol>'+rows+'</ol></details>'
+}
+function context415(sub){
+ if(page==='item'){
+  const i=+sub,head=main.querySelector('.center>.card')
+  if(!head||!data[i])return
+  const kind=data[i][0],info=places415[i]
+  let add=''
+  if(info){
+   const [title,p,links,src]=info
+   add='<section class="sheet more415 geo415"><h2>'+title+'</h2><p>'+(info[4]?p.slice(0,-info[4].length)+'</p><p>'+info[4]:p)+'</p>'+flow411(links.map(linkId).join(''))+'<small>مأخذ · '+src+'</small></section>'
+  }
+  if(kind==='مکان'){
+   const linked=Object.keys(eventNotes415).map(Number).filter(n=>battles[n]?.[1]===i)
+   if(linked.length)add+=flow411(linked.map(linkId).join(''),'نبردهای این مکان')
+   const routes=tours411.filter(r=>r.stations.some(s=>s.place===i))
+   if(routes.length)add+=flow411(journeyLinks411(routes),'مسیرهای گذر از اینجا')
+   add+=eventsAt415(i)
+  }
+  if(kind==='شخصیت'){
+   const battles=Object.keys(eventNotes415).filter(n=>eventNotes415[n][1].includes(i))
+   if(battles.length)main.querySelector('.card .pad')?.insertAdjacentHTML('beforeend',flow411(battles.map(linkId).join(''),'نبردهای مرتبط'))
+  }
+  if(eventNotes415[i]){
+   const b=main.querySelector('.battle')
+   if(b)head.after(b)
+   ;(b||head).insertAdjacentHTML('afterend',battleNote415(i)+eventsAt415(i))
+  }else if(add)head.insertAdjacentHTML('afterend',add)
+ }else if(page==='time'&&/^e\d+$/.test(sub)){
+  const n=+sub.slice(1),e=times44[n],target=main.querySelector('#chron article')
+  if(!e||!target)return
+  const battle=e.ids.find(i=>eventNotes415[i])
+  if(battle!=null)target.insertAdjacentHTML('beforeend',battleNote415(battle))
+  else if(e.wars415){
+   const w=wars414.find(u=>u[0]===e.wars415)
+   target.insertAdjacentHTML('beforeend','<p>'+w[5]+'</p><p>'+w[6]+'</p>'+a411('wars/'+e.wars415,'پروندهٔ جنگ ←'))
+  }
+  const loc=e.ids.find(i=>places415[i])
+  if(loc!=null)target.insertAdjacentHTML('beforeend','<details class="more415"><summary>جغرافیای رویداد · '+data[loc][1]+'</summary><p>'+places415[loc][1]+'</p>'+linkId(loc)+'</details>')
+  const same=unique415(e.ids.flatMap(i=>detailsById415.get(i)||[])).filter(j=>times44[j].a===e.a&&times44[j].year&&e.year&&!times44[j].station414).sort(orderTimes44)
+  const pos=same.indexOf(n)
+  if(pos>=0)target.insertAdjacentHTML('beforeend',flow411([pos-1,pos+1].filter(j=>same[j]!=null).map(j=>a411('time/e'+same[j],(j<pos?'پیشین':'بعدی')+' · '+times44[same[j]].y+' · '+times44[same[j]].n.split(' · ')[0].slice(0,90))).join(''),'در همین دوران و با مدخل مشترک'))
+ }
+}
+
+;'use strict'
 // Editorial leads are deliberately separate from source paragraphs and their stable anchors.
 const chapters418 = [
  ['جهان تالکین چطور آفریده شد؟','ارو ایلوواتار نخست آینور را آفرید. آن‌ها با هم آواز خواندند و ارو به آن‌ها نشان داد که موسیقی‌شان اگر به شکل جهانی درآید، چه سیمایی خواهد داشت. سپس به آن جهان هستی بخشید.'],
@@ -197,7 +527,7 @@ function simplify418(root){
  if(heading){
   const nav=root.querySelector('.tr-nav')
   nav.replaceChildren(Object.assign(node418('a','جهان‌شناسی'),{href:'#cosmos'}))
-  nav.append(node418('span','فصل '+num(+location.hash.split('/')[1].slice(1))+' از ۳۰'))
+  nav.append(node418('span','فصل '+num(+location.hash.split('/')[1].slice(1))+' از ۴۵'))
   heading.replaceWith(heading.querySelector('h1'))
  }
  const first=$('tr-p0')
@@ -800,7 +1130,7 @@ milestones.push(['۴.۱۹.۰','خواندن و جست‌وجو','۱۵۰ سرگذ
 const aliases419={
  گاندولف:'گندالف',گاندالف:'گندالف',گندلف:'گندالف',سائرون:'سائورون',سایرون:'سائورون',گالادریل:'گالادریل',الاروند:'الروند',هلمزدیپ:'درهٔ هلم',جنگروهیروم:'جنگ روهیریم',حلقهقدرت:'حلقه‌های قدرت'
 }
-const topic419=(text)=>clean(text).replace(/[؟?!.،]/g,'').replace(/^(?:سرگذشت|زندگینامه|داستان|تاریخچه)(?=.{3})/,'').replace(/(کیست|کیبود|کیه|کیبودند|کیستند|چیست|چیه|چهبود|کجاست|کجابود|چهکسیاست|چهکسیبود)$/,'')
+const topic419=(text)=>clean(text).replace(/[؟?!.،]/g,'').replace(/^(?:سرگذشت|زندگینامه|داستان|تاریخچه)(?=.{3})/,'').replace(/(کیست|کیبود|کهبود|کیه|کیبودند|کیستند|چیست|چیه|چهبود|کجاست|کجابود|چهکسیاست|چهکسیبود)$/,'')
 let index419
 function entries419(){
  if(index419)return index419
@@ -821,10 +1151,15 @@ function find419(raw,instant=false){
  const original=topic419(raw),q=clean(Object.prototype.hasOwnProperty.call(aliases419,original)?aliases419[original]:original)
  if(!q)return []
  const safe=protect(),rows=entries419(),ranked=[],out=new Map()
+ if(!safe){
+  const directAnswer=exact420(rows,raw)
+  if(directAnswer)return [directAnswer]
+ }
  function push(r,score=0){
   if(!r||!r.url||!r.label||safe&&r.masked)return
   ranked.push({...r,score})
  }
+ intent420(raw,q,rows,push)
  const direct=(i,bonus=0)=>push(rows[i],500-bonus)
  const world=i=>push(rows.find(r=>r.url==='cosmos/w'+i),515)
  if(q.includes('حلقه')&&q.includes('تام'))world(21)
@@ -876,7 +1211,7 @@ function find419(raw,instant=false){
   if(instant&&out.size===5)break
  }
  const found=[...out.values()]
- if(/(?:کیست|کیه|چیست|چیه|کجاست|کی بود|چه کسی بود)[؟?\s]*$/.test(raw)){
+ if(/(?:کیست|کیه|چیست|چیه|کجاست|کی بود|که بود|چه کسی بود)[؟?\s]*$/.test(raw)){
   const exact=found.filter(x=>x.score>=340||x.group==='جهان‌شناسی')
   if(exact.length)return exact
  }
@@ -887,7 +1222,7 @@ function result419(r,first){
  link.href='#'+r.url
  if(r.step){link.dataset.resume414=r.step[0];link.dataset.step414=r.step[1]}
  link.append(node418('small',r.group),node418('strong',r.label))
- if(first&&!protect()&&r.body)link.append(node418('span',String(r.body).replace(/\. .*/,'.')))
+ if(first&&!protect()&&r.body)link.append(node418('span',String(r.body).replace(/^([^.]*\. [^.]*\.).*$/,'$1')))
  return link
 }
 function instant419(){
@@ -908,6 +1243,7 @@ function instant419(){
 function search419(){
  const q=$('q').value.trim(),hits=find419(q),box=$('results'),filters=$('filters')
  box.className='found419';filters.replaceChildren();$('loadMore')?.remove()
+ filters.dataset.selected=''
  if(!q){
   $('count').textContent='جست‌وجو با نام یا پرسش'
   box.innerHTML=['گندالف کیست؟','چرا حلقه را به تام ندادند؟','هلمز دیپ','تورین'].map(q=>a411('search/'+encodeURIComponent(q),q)).join('')
@@ -926,7 +1262,8 @@ function search419(){
   filters.append(button)
  }
  const draw=g=>{
-  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.value===g))
+  filters.dataset.selected=g
+  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.hasAttribute("value")&&b.value===g))
   const list=g?hits.filter(r=>r.group===g):hits
   box.replaceChildren()
   $('count').textContent=num(list.length)+' نتیجه'
@@ -1012,7 +1349,7 @@ for(const i of placeIds44){
  const lead=prose419(data[i][4]).trim().replace(/([^؟!.])$/,'$1.')
  placeText419[i]=lands419[i]||[lead,first&&!lead.includes(first)?first:''].filter(Boolean).join(' ')
 }
-function clear419(){document.body.classList.remove('focus419','reader419');$('rail419')?.parentElement.remove()}
+function clear419(){document.querySelector(".readerToggle420")?.remove();document.body.classList.remove('focus419','reader419');$('rail419')?.parentElement.remove()}
 const field419={
 86:'دروازهٔ کوه گلوگاه نبرد بود. وقتی تورین دیوار سنگی را شکست، مدافعان ناگهان نیروی تازه‌ای در مرکز میدان دیدند. حلقهٔ محافظان بولگ جلوی پیشروی آن‌ها را گرفت.',
 564:'سپاه فئانور از اردو در کنار دریاچه به تعقیب دشمن رفت. سرعت تعقیب سرانجام فرمانده را از نیروی پشتیبانش جدا کرد.',
@@ -1150,6 +1487,7 @@ function path419(t){
   const [i,what]=t.steps[k],st=t.stations[k]
   slot.innerHTML='<small>'+num(k+1)+' از '+num(t.steps.length)+' · '+esc(st.date415||t.year)+'</small><h3>'+a411('item/'+i,data[i][1],'link')+'</h3><p>'+esc(what)+'</p><p>'+esc(placeText419[i]||data[i][4])+'</p>'
   map.href='#'+tourUrl411(t,k)
+  for(const a of main.querySelectorAll('a[href^="#atlas/"]'))if(a.textContent.trim()==='نمایش روی نقشه')a.href=map.href
   back.disabled=k===0;forward.disabled=k===t.steps.length-1
   const jump=n=>{update412({[t.key]:n,['best-'+t.id]:Math.max(n,shelf411['best-'+t.id]||0),'recent-0':t.id});draw(n)}
   back.onclick=()=>jump(k-1);forward.onclick=()=>jump(k+1)
@@ -1222,6 +1560,7 @@ function reading419(){
  const change=on=>{
   const y=root.getBoundingClientRect().top
   document.body.classList.toggle('focus419',on)
+  if(!on){container.classList.remove('open420');tools.setAttribute('aria-expanded','false');label.textContent='مطالعه'}
   focus.textContent=on?'خروج از مطالعه':'مطالعه'
   focus.setAttribute('aria-pressed',String(on))
   if(y<0)window.scrollBy(0,root.getBoundingClientRect().top-y)
@@ -1241,6 +1580,15 @@ function reading419(){
  }
  rail.append(focus,start,bar)
  const container=node418('div','','readingBar419')
+ const tools=node418('button','ابزار مطالعه','readerToggle420')
+ tools.setAttribute('aria-expanded','false')
+ tools.setAttribute('aria-controls','rail419')
+
+ tools.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>'+'<span>مطالعه</span>'
+ tools.setAttribute('aria-label','ابزار مطالعه')
+ const label=tools.querySelector('span')
+ tools.onclick=()=>{const on=container.classList.toggle('open420');tools.setAttribute('aria-expanded',String(on));label.textContent=on?'بستن':'مطالعه'}
+ document.querySelector('.dock45')?.append(tools)
  document.body.append(container);container.append(rail)
  document.body.classList.add('reader419')
  progress419()
@@ -1289,7 +1637,7 @@ function finish419(){
  if(page==='cosmos'&&worldOrder419.includes(sub)){
   const group=clusters419.find(([,ids])=>ids.includes(+sub.slice(1)))
   const n=main.querySelector('.tr-nav span')
-  if(n)n.textContent=group[0]+' · '+num(worldOrder419.indexOf(sub)+1)+' از ۳۰'
+  if(n)n.textContent=group[0]+' · '+num(worldOrder419.indexOf(sub)+1)+' از ۴۵'
  }
  reading419()
 }
@@ -1374,339 +1722,4 @@ const contributions419={
 922:'هالدیر برای خبر گرفتن از بیرون لورین سفر می‌کرد و زبان مشترک را آموخته بود. به همین دلیل گفت‌وگو با مسافران به عهدهٔ او افتاد.'
 }
 for(const [id,body] of Object.entries(contributions419))skills418[id]=[tales413['l'+id].role419,body]
-
-;'use strict'
-const AtlasReader413=(()=>{
- const A=tales413, keys=Object.keys(A), standalone=!!document.getElementById('readerOnly413')
- const groups=['آینور و جادوگران','بلریاند','نومه‌نور و الف‌ها','هابیت‌ها و اره‌بور','جنگ حلقه','جهان‌شناسی']
- const norm=s=>unify416(String(s).normalize('NFKD').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u064b-\u065f\u0300-\u036fـ‌’-]/g,'').replace(/گاندالف/g,'گندالف').replace(/سا[یئ]رون|سارون|سایورون|ساورون/g,'ساورون').replace(/ایونوه|ایونه|ایونوئه/g,'ایونوه'))
- const digits=n=>Number(n).toLocaleString('fa-IR')
- const hash=k=>!standalone&&k==='lives'?'#people':!standalone&&/^l[0-9]+$/.test(k)?href414(k):!standalone&&k==='cosmos'?'#cosmos':!standalone&&k.startsWith('w')?'#cosmos/'+k:'#stories/'+k, world=k=>k.startsWith('w')
- const txt=(a,m)=>norm([a.name,a.en,a.other,m?'':[a.title,...a.parts.slice(0,a.coreCount||a.parts.length).flatMap(p=>p.slice(1,3))]].join(' '))
- const index=Object.fromEntries(keys.map(k=>[k,txt(A[k],false)]))
- const match=(q,g,mask=false)=>keys.filter(k=>g===-1||A[k].g===g||g===6&&!world(k)).filter(k=>!q||(mask?txt(A[k],true):index[k]).includes(norm(q))).sort((a,b)=>score(b,q)-score(a,q))
- function score(k,q){if(!q)return 0;let a=A[k],n=norm(q);return [a.name,a.en].some(t=>norm(t)===n)?5:txt(a,true).includes(n)?4:norm(a.title).includes(n)?3:a.parts.some(p=>norm(p[1]).includes(n))?2:1}
- const img=k=>standalone?thumbs413[k]:'thumb/face'+k.slice(1)+'.webp'
- const profile=i=>standalone?'':'<a class="tr-btn" href="#item/'+i+'">شناسنامهٔ '+(A['l'+i]?.name||names413[i])+' ←</a>'
- const related=(i)=>A['l'+i]?'<a class="tr-btn" href="'+hash('l'+i)+'">'+A['l'+i].name+'</a>':profile(i)
- function nav(isW){return '<div class="tr-nav">'+(standalone?'':'<a href="#stories">داستان‌ها</a>')+'<a href="'+hash('lives')+'" '+(!isW?'aria-current="page"':'')+'>شخصیت‌ها</a><a href="'+hash('cosmos')+'" '+(isW?'aria-current="page"':'')+'>جهان‌شناسی</a></div>'}
- const badge=k=>world(k)?'<span class="tr-n">'+digits(worldOrder419.indexOf(k)+1)+'</span>':'<img alt="" loading="lazy" src="'+img(k)+'">'
- function tile(k,mask=false){const a=A[k];return '<a class="tr-tile" href="'+hash(k)+'">'+badge(k)+'<span><b>'+a.name+'</b><small>'+(mask?groups[a.g]:world(k)?a.title.split('.')[0]+'.':a.title)+'</small></span></a>'}
- function tree(){
-  return '<section class="tr-tree"><h2>از آفریننده تا ساکنان آردا</h2><p>برای خواندن هر شاخه، روی نامش بزنید.</p><a href="#item/689/life">ارو ایلوواتار<small>آفریننده</small></a><i></i><div class="tr-fork"><div><a href="#cosmos/w1">آینور<small>ارواح برخاسته از اندیشهٔ ارو</small></a><i></i><div class="tr-fork"><a href="#cosmos/w2">والار<small>بزرگان آردا</small></a><a href="#cosmos/w3">مایار<small>یاران والار</small></a></div></div><div><a href="#cosmos/w5">فرزندان ارو<small>نخست‌زادگان و پیروان</small></a><i></i><div class="tr-fork"><a href="#cosmos/w5">الف‌ها<small>مقید به عمر جهان</small></a><a href="#cosmos/w5">آدمیان<small>گذرا در جهان</small></a></div></div></div><p>این نمودار نسبت گروه‌ها را نشان می‌دهد. همهٔ آینور وارد جهان نشدند. <a href="#item/101/life">دورف‌ها چگونه پذیرفته شدند؟ ←</a></p></section>'
- }
- let state={text:'',cat:6},wq=''
- function lens(k){
-  if(!['w2','w3','w8','w9'].includes(k))return ''
-  const rows={
-   w2:[[98,'فرمانروایی','مانوه برگزیدهٔ ارو برای ادارهٔ آرداست.'],[112,'موهبت آغازین','ملکور سهم بزرگی از هنرهای دیگر آینور داشت.'],[100,'دامنهٔ عمل','اولمو از راه آب‌ها حتی به دوردست‌ها می‌رسید.']],
-   w3:[[730,'نبرد با سلاح','از ائونوه در والاکوئنتا به‌ویژه در کار با سلاح یاد شده است.'],[121,'دفاع','حصار ملیان قرن‌ها از دوریات حفاظت کرد.'],[3,'صنعت و فریب','سائورون با آموزش فن ساخت حلقه‌ها در ارگیون اعتماد به دست آورد.']],
-   w8:[[112,'دوران اول','مورگوت در انگباند فرمان می‌راند.'],[3,'دوران دوم','سائورون مرکز قدرت خود را در موردور بنا کرد.'],[950,'دوران سوم','سرکردهٔ نزگول از آنگمار تا پله‌نور فرماندهی کرد.']],
-   w9:[[730,'پیام‌آور مانوه','جنگ خشم و فراخواندن سائورون به داوری'],[2,'جادوگر خاکستری','بیدار کردن امید و همراهی با مردمان آزاد'],[12,'جادوگر سفید','از پژوهش دربارهٔ دشمن تا تقلید از او']]
-  }[k]
-  return '<div class="tr-lens">'+rows.map(([n,t,b])=>'<a href="#item/'+n+'/life">'+badge('l'+n)+'<span><b>'+t+'</b><small>'+b+'</small></span></a>').join('')+'</div>'
- }
- function catalog(w,mask){
-  document.title=(w?'جهان‌شناسی':'داستان ۱۵۰ شخصیت')+' | اطلس سرزمین میانه'
-  main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۳۰ فصل':'۱۵۰ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
-  const field=document.getElementById('tr-find'),cat=document.getElementById('tr-filter'),reset=document.getElementById('tr-reset')
-  field.value=w?wq:state.text;if(cat)cat.value=String(state.cat)
-  function draw(){
-   if(w)wq=field.value;else state={text:field.value,cat:+cat.value}
-   const ks=match(field.value,w?5:state.cat,mask)
-   reset.hidden=!field.value&&(w||state.cat===6)
-   document.getElementById('tr-stat').textContent=digits(ks.length)+(w?' فصل':' شخصیت')
-   document.getElementById('tr-list').innerHTML=ks.length?w?worlds419(ks,k=>tile(k,mask)):'<div class="tr-grid '+(w?'tr-wide':'')+'">'+ks.map(k=>tile(k,mask)).join('')+'</div>':'<p>با این عبارت نتیجه‌ای پیدا نشد. نام کوتاه‌تر یا املای دیگری را امتحان کنید.</p>'
-  }
-  field.oninput=draw;if(cat)cat.onchange=draw;reset.onclick=()=>{field.value='';if(cat)cat.value='6';draw();field.focus()};draw()
- }
- function read(k,mask,mount){
-  const a=A[k],w=world(k),i=+k.slice(1),cat=w?'cosmos':'lives',set=w?worldOrder419:keys.filter(x=>!world(x)),j=set.indexOf(k)
-  const title=w?a.name:a.title
-  if(mask){main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<section class="sheet"><h1>'+a.name+'</h1><p>جزئیات این روایت پایان داستان را فاش می‌کند.</p><button class="pill" data-action="unlock">نمایش داستان</button></section></div>';return}
-  if(!mount)document.title=a.name+' | '+(w?'جهان‌شناسی':'سرگذشت')+' | اطلس'
-  const allRefs=new Set(a.parts.flatMap(p=>p[3])), pages=keys.filter(x=>world(x)&&A[x].ids.includes(i))
-  const parts=a.parts.map(([type,t,b,r],n)=>{
-   let paragraph=(a.origins?.[n]?sourceLink415(a.origins[n]):'')+'<p>'+b+'</p><details class="tr-source"><summary>مآخذ این بخش · '+digits(r.length)+'</summary><ul>'+r.map(v=>'<li>'+books413[v]+'</li>').join('')+'</ul></details>'
-   return type?'<details class="tr-qa" id="tr-p'+n+'"><summary><small>'+(type===1?'پرسش و پاسخ':type===3?'از نزدیک':(a.mode416||'تحلیل و حدود شواهد'))+'</small>'+t+'</summary>'+paragraph+'</details>':'<section class="tr-part" id="tr-p'+n+'"><h2><em>'+digits(n+1)+'</em>'+t+'</h2>'+paragraph+'</section>'
-  }).join('')
-  let rel=a.ids.map(related).join('')
-  const step=(delta)=>{let b=set[j+delta];return b?'<a class="tr-btn" href="'+hash(b)+'">'+(delta<0?'قبلی · '+A[b].name:'بعدی · '+A[b].name+' ←')+'</a>':''}
-  const cross=w?'':pages.length?pages.map(x=>'<a class="tr-btn" href="'+hash(x)+'">'+A[x].name+'</a>').join(''):'<a class="tr-btn" href="#cosmos">همهٔ فصل‌های جهان‌شناسی</a>'
-  const container=mount||main
-  container.innerHTML='<article class="tr-root tr-read">'+nav(w)+'<div class="tr-heading">'+badge(k)+'<div><small>'+groups[a.g]+'　/　'+digits(j+1)+' از '+digits(set.length)+'</small><h1>'+a.name+'</h1>'+(w?'':'<bdi dir="ltr">'+a.en+'</bdi>')+'</div></div><p class="tr-sub">'+(w?a.title:title)+'</p><div class="tr-links">'+(w?'':profile(i))+'<a href="'+hash(cat)+'" class="tr-btn">فهرست '+(w?'فصل‌ها':'شخصیت‌ها')+'</a><button type="button" class="tr-btn" id="tr-open" aria-pressed="false">باز کردن پاسخ‌ها</button></div><details class="tr-toc"><summary>در این '+(w?'فصل':'سرگذشت')+' · '+digits(a.parts.length)+' بخش و '+digits(allRefs.size)+' مأخذ</summary>'+a.parts.map((p,n)=>'<button data-idx="'+n+'">'+p[1]+'</button>').join('')+'</details>'+(k==='w1'?tree():lens(k))+parts+(rel?'<h2>'+(k==='w2'?'والار، ملکور و سرگذشت‌های مرتبط':'بیشتر بخوانید')+'</h2><div class="tr-links">'+rel+'</div>':'')+(cross?'<h2>در جهان‌شناسی</h2><div class="tr-links">'+cross+'</div>':'')+'<div class="tr-links tr-bottom">'+step(-1)+step(1)+'</div></article>'
-  if(mount){
-   const article=mount.firstElementChild
-   article.classList.add('bio415')
-   article.querySelector('.tr-nav').remove()
-   article.querySelector('.tr-heading').outerHTML='<h2>سرگذشت '+a.name+'</h2>'
-   const links=article.querySelector('.tr-links')
-   for(const a of links.querySelectorAll('a'))a.remove()
-   const bot=article.querySelector('.tr-bottom')
-   if(bot)bot.remove()
-   const back=document.createElement('button')
-   back.className='tr-btn';back.textContent='بازگشت به بالای شناسنامه ↑'
-   back.onclick=()=>main.querySelector('.entryTitle').scrollIntoView({block:'center'})
-   article.append(back)
-  }
-  if(!standalone)reading414(k,a)
-  const btn=document.getElementById('tr-open'), questions=[...container.querySelectorAll('.tr-qa')]
-  btn.hidden=!questions.length
-  const refresh=()=>{const all=questions.every(d=>d.open);btn.textContent=all?'بستن پاسخ‌ها':'باز کردن پاسخ‌ها';btn.setAttribute('aria-pressed',String(all))}
-  questions.forEach(d=>d.ontoggle=refresh)
-  btn.onclick=()=>{const on=questions.some(d=>!d.open);questions.forEach(d=>d.open=on);refresh()}
-  container.querySelector('.tr-toc').onclick=e=>{let n=e.target.dataset.idx;if(n==null)return;const d=document.getElementById('tr-p'+n);if(d.closest('.parallel415'))d.closest('.parallel415').open=true;if(d.tagName==='DETAILS')d.open=true;e.target.closest('details').open=false;d.tabIndex=-1;d.focus({preventScroll:true});d.scrollIntoView({block:'start'})}
- }
- function route(sub,mask=false){
-  if(sub==='cosmos'||sub==='lives')catalog(sub==='cosmos',mask)
-  else if(Object.prototype.hasOwnProperty.call(A,sub))read(sub,mask)
-  else return false
-  return true
- }
- function finish(){
-  if(page==='people'||page==='stories'&&!main.querySelector('.tr-root')){
-   const h=main.querySelector('h1')
-   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(location.hash==='#people/full')+'">دارای سرگذشت مفصل · ۱۵۰</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
-   if(location.hash==='#people/full')show()
-  }
-  if(page==='atlas'&&innerWidth<=740&&document.getElementById('viewport')&&!main.querySelector('.map413')){
-   const vp=document.getElementById('viewport'),setup=document.createElement('details')
-   setup.className='map413';setup.innerHTML='<summary>انتخاب مسیر و ابزار نقشه</summary>'
-   const nodes=main.querySelectorAll('.maplinks411,#regionPick,.mapTools,.mapOpts45')
-   vp.before(setup);nodes.forEach(el=>{if(!el.contains(setup))setup.append(el)})
-  }
-  if(page==='item'&&!protect()){
-   const id=+location.hash.split('/')[1]
-   if(data[id]?.[0]==='مکان'){
-    const links=episodes47.flatMap((e,j)=>e.ids.includes(id)?[a411('cinema/ep'+(j+1),'فصل '+num(e.s+1)+' · قسمت '+num(e.j+1))]:[])
-    if(links.length)(main.querySelector('.center')||main).insertAdjacentHTML('beforeend',flow411(links.join(''),'این مکان در حلقه‌های قدرت'))
-   }
-  }
-  if(page==='item'){
-   const i=+location.hash.split('/')[1],k='l'+i,a=A[k],pages=keys.filter(x=>world(x)&&A[x].ids.includes(i))
-   const pad=main.querySelector('.card .pad'),target=pad?.querySelector('.entryTitle')||pad?.querySelector('h1')
-   if(!pad||(!a&&!pages.length))return
-   let h='<div class="tr-links tr-direct">'+(a&&!protect()?'<button id="biolink415" class="tr-btn">سرگذشت در همین صفحه ↓</button>':'')+'<a class="tr-btn" href="'+hash(i===43?'w21':pages[0]||'cosmos')+'">جهان‌شناسی</a></div>'
-   if(target)target.insertAdjacentHTML('afterend',h);else pad.insertAdjacentHTML('afterbegin',h)
-  }
- }
- function lookup(q,pg,mask){
-  if(!q||!['search','stories'].includes(pg))return []
-  const wh=typeof wars414==='undefined'?[]:wars414.filter(w=>warHit414(w,q))
-  const wl=wh.length?[flow411(wh.map(w=>a411('wars/'+w[0],w[2])).join(''),'جنگ‌ها')]:[]
-  const hits=match(q,-1,mask);if(!hits.length)return wl
-  return [...wl,'<details class="tr-hits" '+(hits.length<=3?'open':'')+'><summary>سرگذشت و جهان‌شناسی · '+digits(hits.length)+' مدخل</summary><div class="tr-links">'+hits.map(k=>'<a class="tr-btn" href="'+hash(k)+'">'+A[k].name+'</a>').join('')+'</div></details>']
- }
- function embed(i){
-  const target=main.querySelector('#body410-0')||main.querySelector('.part45')
-  if(!target||target.querySelector('.bio415'))return
-  const slot=document.createElement('div')
-  target.prepend(slot)
-  read('l'+i,false,slot)
-  const open=()=>{
-   if(target.hidden)target.previousElementSibling.querySelector('.fold47')?.click()
-   slot.firstElementChild.scrollIntoView({block:'start'})
-  }
-  main.querySelector('#biolink415')?.addEventListener('click',open)
-  if(location.hash.endsWith('/life'))requestAnimationFrame(()=>{if(slot.isConnected)open()})
- }
- return {route,finish,lookup,embed}
-})()
-
-if(typeof features!=='undefined'){
- features.cosmos=['جهان‌شناسی','۳۰ فصل از آفرینش تا پایان دوران‌ها','M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2',sub=>{
-   if(sub==='questions'){questions415();return}
-   AtlasReader413.route(/^w(?:[1-9]|[12][0-9]|30)$/.test(sub||'')?sub:'cosmos',protect())
- }]
-}
-
-;'use strict'
-const $=id=>document.getElementById(id), main=$('main'),box=$('box'),num=n=>n.toLocaleString('fa-IR'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const glyph={home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',menu:'M3 6h18M3 12h18M3 18h18',
-search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
-sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
-moon:'M20 15A9 9 0 0 1 9 3a9.4 9.4 0 1 0 11 12Z',
-people:'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2M18 4q5 3 0 7m1 3q3 1 3 5',
-places:'M2 19l7-13 5 9 3-5 5 9H2ZM6 12l3 1 2-2m6-7v2M15 5h4',
-stories:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
-world:'M16 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M22 14a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
-quotes:'M3 13q0-7 7-9v3q-4 2-4 5h4v7H3ZM14 13q0-7 7-9v3q-4 2-4 5h4v7h-7Z',
-archive:'M3 4H21V20H3ZM3 17l6-6 5 5 3-3 4 4M18 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
-close:'M6 6l12 12M18 6L6 18',next:'M15 5l-7 7 7 7',prev:'M9 5l7 7-7 7'}
-const ico=(i,z=21)=>'<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyph[i]+'"/></svg>'
-const sections={home:['خانه'],people:['شخصیت‌ها','چهره‌ها و نسبت‌ها'],places:['مکان‌ها','نقشه و قلمروها'],stories:['داستان‌ها','ترتیب وقایع و ارتباط‌ها'],world:['دانشنامه','حلقه‌ها، اشیا و تاریخ'],quotes:['نقل‌قول‌ها','دیالوگ‌ها و ترجمه‌ها'],archive:['گالری','همهٔ تصاویر و منابع']}
-for(let [k,f] of Object.entries(features)){sections[k]=f.slice(0,2);glyph[k]=f[2]}
-const titles=Object.keys(sections),keys=Object.keys(photos).sort((a,b)=>(parseInt(a)||0)-(parseInt(b)||0)),works=['حلقه‌های قدرت','هابیت','ارباب حلقه‌ها','شکار گالوم']
-const rel={61:['61l','61r'],62:['62r','62s'],73:['73x','73a'],74:['74x','74a'],85:['5l','6l'],88:['5r','4r','21l'],89:['1l','22l'],90:['17h','11h'],91:['14h','23l'],92:['9h','10l'],93:['2r','2h'],94:['48r','4l'],95:['11h','11l'],97:['0r','0l']}
-const byId=i=>profileImages[i]||extraPhotos[i]||rel[i]||['r','h','l','x'].map(t=>i+t).filter(k=>photos[k]), name=k=>picTitle(k),titleOf=i=>stories[i][0].split(' · ').slice(0,2).join(' · ')
-const focal={'0h':32,'0l':30,'1h':23,'1r':43,'2h':62,'3h':49,'4r':69,'5r':69,'7l':69,'8r':56,'9l':43,'10h':43,'11h':60,'12h':58,'13h':70,'13l':40,'14h':31,'15h':40,'17h':64,'19h':33,'20h':72,'24l':53,'25l':43,'26l':36,'28l':30,'30l':62,'33l':49,'33r':43,'35r':51,'37r':65,'38r':65,'41r':72}
-const img=(k,alt='',eager=false)=>'<img style="--x:'+(focal[k]||50)+'%" '+(eager?'':'loading="lazy"')+' decoding="async" src="'+(eager?'img/':'thumb/')+k+'.webp" alt="'+esc(alt||name(k))+'">'
-const ext=(url,txt)=>'<a class="link" rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+txt+' <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>'
-const clean=s=>unify416(String(s).normalize('NFKD').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).replace(/\s+(XII|XI|IX|VIII|VII|VI|IV|V|III|II|X|I)(?=\s|$|\()/gi,(_,n)=>String(['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].indexOf(n.toUpperCase()))).replace(/[\u0300-\u036f\u064B-\u065f]/g,'').replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\s‌’'ـ-]/g,'').toLowerCase().replace(/اسپیگل/g,'اسمیگل').replace(/گاندالف/g,'گندالف').replace(/سایرون|سارون/g,'ساورون'))
-function theme(n){document.documentElement.dataset.theme=n;let dark=n==='dark';$('mode').innerHTML=ico(dark?'sun':'moon');$('mode').title=dark?'حالت روز':'حالت شب';$('mode').setAttribute('aria-label',$('mode').title)}
-theme(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))
-$('mode').onclick=()=>{let n=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(n);try{localStorage.atlasTheme=n}catch{}}
-$('find').innerHTML=ico('search')
-let archiveList=[];let page='',group='',slides=[],at=0
-const searchbar='<label class="searchbar">'+ico('search')+'<input type="search" id="q" autocomplete="off" placeholder="نام فارسی یا انگلیسی را بنویسید" aria-label="جست‌وجو"></label>'
-const anchor=i=>'#item/'+i
-function home(){
- main.innerHTML='<section class="hero">'+img('48r','نومه‌نور',true)+'<h1>اطلس سرزمین میانه</h1><p>از بیداری الف‌ها تا پایان سفر حلقه</p><form id="start" style="width:min(430px,100%)">'+searchbar+'</form></section><div class="journeys"><a href="#atlas/0,0,0">'+img('51l')+'<span><small>مسیر اول · از شایر تا کوه هلاکت</small><strong>سفر فرودو و سم</strong></span>'+ico('next')+'</a><a href="#atlas/0,1,0">'+img('52h')+'<span><small>مسیر دوم · از شایر تا اره‌بور</small><strong>بیلبو و دورف‌ها</strong></span>'+ico('next')+'</a><a href="#atlas/6,-1">'+ico('atlas',34)+'<span><small>'+num(charts.length)+' نقشه و '+num(trips.length)+' مسیر</small><strong>همهٔ سرزمین‌ها</strong></span>'+ico('next')+'</a></div><div class="line"><h2>کاوش در اطلس</h2></div><div class="grid paths">'+['people','actors','network','compare','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(k=>'<a class="tile" href="#'+k+'"><span>'+ico(k,29)+'</span><div><h3>'+sections[k][0]+'</h3><small>'+sections[k][1]+'</small></div><b>'+ico('next',16)+'</b></a>').join('')+'</div><div class="line"><h2>یک شخصیت، چند چهره</h2><a href="#people/shared" class="link">همهٔ مشترک‌ها ←</a></div><div class="grid">'+[0,1,3].map(i=>'<a class="sample" href="'+anchor(i)+'">'+img(i+'r')+'<span><b>'+data[i][1]+'</b><small dir="ltr">'+data[i][2]+'</small></span>'+img(i+'l')+'</a>').join('')+'</div><div id="instant"></div>'
- document.querySelector('.journeys').insertAdjacentHTML('afterend','<a class="faceIntro" href="#archive/portraits"><div><small>نگارخانهٔ اطلس</small><strong>چهره‌های اطلس</strong><span>' + num(atlasKeys.length) + ' پرترهٔ ساخته‌شده با هوش مصنوعی ←</span></div><div class="medallions">'+[209,134,233].map(i=>img(portraitKey(i))).join('')+'</div></a>')
- document.querySelector('.faceIntro').insertAdjacentHTML('beforebegin','<a class="views42" href="#archive/views">'+img('land'+land42[1])+'<div><small>مناظر اطلس</small><strong>چشم‌اندازهای سرزمین میانه</strong><span>' + num(keys.filter(isView).length) + ' تصویرسازی با هوش مصنوعی ←</span></div></a>')
- document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۱۲</small><strong>چهره‌ها و نقش‌ها</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
- home44();resumeBox();$('start').onsubmit=e=>{e.preventDefault();location.hash='search/'+encodeURIComponent($('q').value)}
- let suggest=$('instant');$('start').after(suggest)
- $('q').oninput=()=>{let q=clean($('q').value);suggest.replaceChildren();if(!q)return
- suggest.innerHTML=matches(q).slice(0,4).map(i=>'<a href="'+anchor(i)+'">'+data[i][1]+' · '+data[i][2]+(twins46[i]?' · '+twins46[i]:'')+'</a>').join('')+'<button class="link" id="more">جست‌وجو در همهٔ بخش‌ها ←</button>'
- $('more').onclick=()=>$('start').requestSubmit()}
-}
-function photoButtons(i,full=false){
- const a=byId(i).slice(0,3)
- return '<div class="pics '+(isFace(a[0])?'faceCover'+(full?' fullFace':''):a.length>1?'multi':'')+'">'+a.map(k=>'<button onclick="openPic(\''+k+'\','+i+')" aria-label="'+esc((i>=88&&i<=92)||i===85?name(k):(isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':k.startsWith('v')?photos[k][0]:photos[k][3])+ ' · بزرگ‌نمایی '+esc(name(k))+'">'+img(k,'',full)+'<span>'+esc((i>=88&&i<=92)||i===85?name(k):(isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':k.startsWith('v')?photos[k][0]:photos[k][3])+'</span></button>').join('')+'</div>'
-}
-function card(i,full=false){
- let [type,n,en,tags,p]=data[i]
- return '<article class="card">'+(byId(i).length?photoButtons(i,full):seal(i))+'<div class="pad">'+saveButton("i"+i)+(full?'<h1 class="entryTitle">'+n+'</h1>':'<h3><a href="'+anchor(i)+'">'+n+'</a></h3>')+'<small dir="ltr">'+en+'</small>'+(full?'':hint46(i))+hidden('<p>'+p+'</p>')+(full?'<div class="tag">'+tags.replace(/،\s*/g,'، ')+'</div>':'<a class="link" href="'+anchor(i)+'">مشاهده ←</a>')+'</div></article>'
-}
-const matches=q=>{
- if(!q)return quick.map((x,i)=>i)
- q=clean(q);const groups=[[],[],[],[],[],[]]
- for(let i=0;i<quick.length;i++){
-  const alt=names46[i]||[];if(!quick[i].includes(q)&&!alt.some(n=>n.includes(q)))continue
-  const a=clean(data[i][1]),b=clean(data[i][2])
-  const rank=(a===q||b===q)?0:alt.includes(q)?1:(a.startsWith(q)||b.startsWith(q))?2:alt.some(n=>n.startsWith(q))?3:(a.includes(q)||b.includes(q))?4:5
-  groups[rank].push(i)
- }
- const norm=s=>s.trim().toLowerCase().replace(/[ي]/g,'ی').replace(/ك/g,'ک').replace(/[‌ ]/g,'')
- const raw=$('q')?.value||''
- if(raw&&clean(raw)===q){
-  const exact=i=>data[i].slice(1,3).some(x=>norm(x)===norm(raw))
-  groups[0].sort((a,b)=>Number(exact(b))-Number(exact(a)))
- }
- return groups.flat()
-}
-function story(i,opened=false){
- let [t,en,p,a,pics,links]=stories[i]
- return '<details class="story" id="s'+i+'" '+(opened?'open':'')+'><summary>'+img(pics[0])+'<div><small>'+t.split(' · ')[0]+' · '+t.split(' · ').slice(2).join(' · ')+'</small><h3>'+t.split(' · ')[1]+'</h3></div></summary><div class="pad"><small dir="ltr">'+en+'</small><p>'+p+'</p><aside>'+a+'</aside><div class="flow">'+pics.map(k=>'<a class="chip" href="'+anchor(k==='hunt'?13:parseInt(k))+'">'+(k==='hunt'?'اسمیگل':name(k))+'</a>').join('')+'</div><div class="flow">'+links.map(([n,h])=>ext(h,n)).join('')+'</div>'+(i<9?'<a href="#stories/'+(i+1)+'">ادامه · '+titleOf(i+1)+' ←</a>':'')+'</div></details>'
-}
-function quote(j){
- let [i,n,fa,en,s]=quotes[j],key=filmKey(n,i<3?0:i<6?1:2),k=photos[key]?key:null
- return '<article class="quote">'+saveButton("q"+j)+'<div class="person">'+(k?img(k):ico('quotes',36))+'<div><b>'+(n<0?'فینرود':'<a href="'+anchor(n)+'">'+data[n][1]+'</a>')+'</b><br><small>'+titleOf(i)+'</small></div></div>'+hidden('<blockquote>«'+fa+'»</blockquote><div class="en">'+en+'</div>')+'<div class="line"><a href="#stories/'+i+'" class="link">داستان اثر</a>'+ext(sources[s],'متن مرجع')+'</div></article>'
-}
-function review(k){
- let p=photos[k]
- return '<article class="archive card '+(isFace(k)?'faceCard':'')+'"><button onclick="openPic(\''+k+'\')">'+img(k)+'</button><div class="pad">'+saveButton("p"+k)+'<h3>'+name(k)+'</h3><small>'+esc(k.startsWith('v')||p[4]==='TMDB'?p[0]:p[3]||name(k))+'</small><br><small>'+((isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':esc(p[4])+' · '+kind(k))+'</small>'+credit45(k)+linksFor(k)+'<div>'+((isFace(k)||isView(k))?'':ext(p[2],'منبع عکس'))+'</div></div></article>'
-}
-function openPic(k,i,selection){
- slides=selection?[...new Set(selection)]:i===undefined?(page==='archive'?archiveList.slice():[k]):[...new Set([...byId(i),...(featured43[i]||[]),...(photoIndex[i]||[]).filter(x=>!duplicate49.has(x))])];if(!slides.includes(k))slides=[k];at=slides.indexOf(k);light();box.showModal()
-}
-function light(step=0){
- box.scrollTop=0;at=(at+step+slides.length)%slides.length;let k=slides[at],p=photos[k]
- $('inside').innerHTML='<div class="line"><strong>'+name(k)+'</strong><button class="icon" autofocus onclick="box.close()" aria-label="بستن">'+ico('close')+'</button></div>' +img(k,name(k),true)+detailPortrait46(k)+(credits43[k]?'<div class="caption43">'+credits43[k].map(([i,r])=>linkId(i)+roleLabel43(r)).join('<br>')+'</div>':'')+'<div class="line"><button class="icon" aria-label="قبلی" '+(slides.length===1?'disabled':'')+' onclick="light(-1)">'+ico('prev')+'</button><b>'+(p[3]||name(k))+' · '+num(at+1)+' از '+num(slides.length)+'</b><button class="icon" aria-label="بعدی" '+(slides.length===1?'disabled':'')+' onclick="light(1)">'+ico('next')+'</button></div><div class="pad"><small>'+((isFace(k)||isView(k))?'تصویرسازی با هوش مصنوعی':esc(p[4])+' · '+kind(k))+'</small>'+linksFor(k)+'<div class="flow">'+((isFace(k)||isView(k))?'':ext(p[2],'منبع عکس'))+'<a class="link" id="file47" download href="img/'+k+'.webp">ذخیرهٔ تصویر <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a>' +(isFace(k)?faceReference(k):provenance(k))+(p[5]?ext(p[5],'مرجع مقایسه'):'')+'</div></div>'
- download47(k)
-}
-let firstTouch=null
-box.addEventListener('touchstart',e=>{firstTouch=e.touches.length===1&&e.target.tagName==='IMG'?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true})
-box.addEventListener('touchend',e=>{if(!firstTouch||!e.changedTouches.length)return;let [x,y]=firstTouch;firstTouch=null;let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy))light(dx>0?1:-1)},{passive:true})
-box.onclick=e=>{if(e.target===box)box.close()};box.onkeydown=e=>{if(!$('inside').querySelector('img')||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')light(-1);if(e.key==='ArrowLeft')light(1)}
-const performerTerms413=new Map()
-for(const [fa,en] of [...Object.values(actors43),...talents412.map(([en,fa])=>[fa,en])]){
- if(!en||!fa)continue
- performerTerms413.set(clean(fa),clean(en))
-}
-function results(q,pg,work){
- if(pg==='search')q=performerTerms413.get(q)||q
- let out=[],leading410=0
- if(pg==='archive')return (archiveList=(group===atlasMark||group.startsWith('برداشت از')?atlasKeys:keys).filter(k=>chooseCategory(k,group)&&(!$('origin')?.value||photos[k][4]===$('origin').value)&&(!work||photos[k][0]===work)&&mediaTerms[k].includes(q))).map(k=>()=>review(k))
- if(!['stories','quotes'].includes(pg))for(let i of matches(q)){
-  let [t,n,en,w]=data[i]
-  if(pg==='people'&&group!=='روابط'){
-   if(!ids43.includes(i)||!accepts43(i))continue
-   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!persons417[i])continue
-   if($('full415')?.getAttribute('aria-pressed')==='true'&&!tales413['l'+i])continue
-   if(work&&!roles43(i).some(r=>works[group43(r[1])]===work))continue
-   if(group==='مشترک‌ها'&&new Set(roles43(i).map(r=>group43(r[1]))).size<2)continue
-  }else if(work&&!w.split('،').includes(work))continue
-  if(pg==='people'&&group==='روابط'&&t!=='روابط')continue
-  if(pg==='world'&&(['شخصیت','روابط','مکان'].includes(t)||group&&group!==t))continue
-  if(pg==='places'&&t!=='مکان')continue
-  if(pg==='search'&&q&&(clean(n)===q||clean(en)===q||names46[i]?.includes(q)))leading410++
-  out.push(()=>card(i))
- }
- if(pg==='stories'||pg==='search'&&q)stories.forEach((s,i)=>{if((clean(s.slice(0,4).join(' ')).includes(q)||pg==='stories'&&workMatch411(films411[storyFilm411[i]],q))&&(!group||(i===6?group==='شکار گالوم':s[0].startsWith(group))))out.push(story(i))})
- if(pg==='quotes'||pg==='search'&&q)quotes.forEach((r,j)=>{if(clean([r[2],r[3],data[r[1]]?.[1]||'فینرود',titleOf(r[0])].join(' ')).includes(q)&&(!group||titleOf(r[0]).startsWith(group)))out.push(quote(j))})
- if(q&&['stories','search'].includes(pg)&&protect()&&episodeCode410(q))return [a411('cinema/ep'+episodeCode410(q),'حلقه‌های قدرت · جزئیات قسمت برای جلوگیری از افشای داستان پنهان شده است.')]
- if(pg==='search'&&q&&!episodeCode410(q))out.splice(leading410,0,...suggest411(q))
- if(!group&&q&&!episodeCode410(q))out.splice(leading410,0,...AtlasReader413.lookup(q,pg,protect()))
- const eps=episodeResults47(q,pg)
- if(!eps.length)return out
- if(episodeCode410(q))return eps
- if(pg==='stories')return [...out,...eps]
- const count=eps.length
- const panel='<details class="sheet group410"><summary>قسمت‌های مرتبط · '+num(count)+'</summary>'+eps.join('')+'</details>'
- const first=Math.max(1,leading410)
- return out.length?[...out.slice(0,first),panel,...out.slice(first)]:eps
-}
-const renderRange=(a,start)=>a.slice(start,start+24).map(x=>typeof x==='function'?x():x).join('')
-function show(){
- if(page==='search')return search419()
- if(page==='people')sync46()
- let list=results(clean($('q').value),page,$('work')?.value)
- $('count').textContent=num(list.length)+' نتیجه'
- $('results').innerHTML=(page==='stories'?list.join(''):renderRange(list,0))||'<p class="empty">نتیجه‌ای پیدا نشد. <button class="link" onclick="reset()">پاک کردن فیلترها</button></p>'
- afterResults47(list);if(!list.length)suggest417();if(page==='archive')galleryState45();decorate();$('loadMore')?.remove()
- let n=24
- if(page!=='stories'&&list.length>n){let btn=document.createElement('button');btn.className='pill';btn.id='loadMore';btn.textContent='نمایش بیشتر';$('results').after(btn);btn.onclick=()=>{ $('results').insertAdjacentHTML('beforeend',renderRange(list,n));n+=24;if(n>=list.length)btn.remove()}}
-}
-function reset(){$('fresh416')?.setAttribute('aria-pressed','false');$('full415')?.setAttribute('aria-pressed','false');clear43();group=page==='people'?'شخصیت‌ها':'';$('q').value='';if($('work'))$('work').value='';if($('origin'))$('origin').value='';filters();show()}
-function filters(){
- let options={people:['شخصیت‌ها','مشترک‌ها','روابط'],world:['','حلقه','گوهر','سلاح','اشیا','موجودات','نژاد','حکومت','نبرد','زبان و خط','تاریخ','تفاوت'],stories:['',...works],quotes:['',...works.slice(0,3)],archive:['','تصویرسازی',screenTitle43,'فیلم‌ها','سریال','تصویرگری',atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس','نمای چند سوژه','تصویر مرتبط','پوستر','نمای اثر','اقتباس','قاب قسمت‌ها','تبلیغاتی','منشأ نامطمئن','بازآفرینی پرجزئیات','کیفیت بالا','آرشیو قدیمی',]}[page]||[]
- $('filters').innerHTML=options.map(o=>'<button class="chip '+(o===group?'active':'')+'">'+(o||'همه')+'</button>').join('')
- Array.from($('filters').children).forEach((b,i)=>b.onclick=()=>{group=options[i];if(page==='archive'&&[atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس'].includes(group)){$('work').value='';$('origin').value=''}filters();show()})
- if(page==='archive')galleryFilters45();if(page==='people')$('filters').children[1].textContent='مشترک بین آثار'
-}
-function detail(i){
- remember43(i);lastRead=[i,...lastRead.filter(n=>n!==i)].slice(0,12);savePref('recent',lastRead)
- let links=new Set(),chapters=[];if([2,10,13,17,21].includes(i))chapters.push(6)
- for(let [k,v] of Object.entries(rel))if(v.some(s=>parseInt(s)===i)||+k===i){links.add(+k);v.forEach(s=>links.add(parseInt(s)))}
- stories.forEach((s,j)=>{if(s[4].some(k=>parseInt(k)===i)||(i<98&&s.slice(2,4).join(' ').includes(data[i][1].split(' / ')[0])))!chapters.includes(j)&&chapters.push(j)})
- links.delete(i)
- main.innerHTML='<div class="center"><div class="line" style="margin-top:0"><button class="link" onclick="goBack()">بازگشت</button><small>'+data[i][0]+'</small></div>'+card(i,true)+entry43(i)+'<div class="flow picks">'+(data[i][0]==='شخصیت'?'<a class="pill" href="#compare/'+i+','+(i===1?0:1)+'">مقایسه</a>':'')+familyLinks(i)+mapLinks(i)+readingLinks(i)+'</div>'+dossier(i)+loreView(i)+panelPhotos(i)+(links.size?'<div class="line"><h2>پیوندهای مرتبط</h2></div><div class="flow">'+[...links].map(x=>'<a class="chip" href="'+anchor(x)+'">'+data[x][1]+'</a>').join('')+'</div>':'')+(chapters.length?'<div class="line"><h2>در داستان‌ها</h2></div>'+chapters.map(j=>story(j)).join(''):'')+quotes.map((q,j)=>q[1]===i?quote(j):'').join('')+'</div>'
-}
-function goBack(){if(history.state?.inside)history.back();else location.hash='home'}
-function arrange45(){
- for(const dd of main.querySelectorAll('.dossier dd')){
-  if(dd.children.length>1&&Array.from(dd.childNodes).every(n=>n.nodeType===3?!n.textContent.trim():n.matches?.('a.chip')))dd.classList.add('lattice45')
- }
-}
-function draw45(){
- main.classList.remove('comparing45')
- closeMenu();if(!/^#atlas(?:\/|$)/.test(location.hash))main.classList.remove("fullmap");if(box.open)box.close()
- let [k,sub]=location.hash.slice(1).split('/');let sameMap=page==='atlas'&&k==='atlas',oldY=scrollY;page=titles.includes(k)||['item','search'].includes(k)?k:'home'
- $('nav').innerHTML=['home','people','actors','atlas','compare','network','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(t=>'<a class="'+(page===t?'active':'')+'" href="#'+t+'">'+sections[t][0]+'</a>').join('')
-
- scrollTo(0,0);document.title=(sections[page]?.[0]||'جست‌وجو')+' | اطلس سرزمین میانه'
- pageMeta();if(unlocked!==page)unlocked=''
- reveal=unlocked===page
- if(page!=='atlas'){travelling=-1;clearTimeout(playTimer)}if(guardPage())return
- if(page==='stories'&&AtlasReader413.route(sub,protect()))return
- if(page==='home')return home()
- if(features[page]){features[page][3](sub);if(page==='books'&&sub!==undefined&&!protect()){let d=main.querySelectorAll('details')[+sub];if(d){d.open=true;d.scrollIntoView()}}if(page==='settings')readerSettings();if(sameMap)scrollTo(0,Math.min(oldY,$('viewport')?.getBoundingClientRect().top||0));return}
- if(page==='item'){return data[+sub]?(detail(+sub),arrange45()):home()}
- group=page==='people'?(sub==='shared'?'مشترک‌ها':'شخصیت‌ها'):page==='archive'&&sub==='portraits'?atlasMark:page==='archive'&&sub==='views'?viewMark:''
- let hint={quotes:'برگردان فارسی ۱۰۰ گزیدهٔ کوتاه از گفت‌وگوها · ترجمهٔ مستقل اطلس',stories:'به ترتیب رویدادها · با باز کردن هر بخش، داستان فاش می‌شود.',archive:'پرتره‌ها و مناظر اطلس با هوش مصنوعی ساخته شده‌اند. برای مشاهدهٔ جزئیات، تصویر را باز کنید. تصاویر معرفی شامل پوستر و ترکیب‌های تبلیغاتی‌اند. برچسب منبع، زمان سکانس یا هویت همهٔ چهره‌ها را تأیید نمی‌کند.',people:'پرتره‌ها تصویرسازی با هوش مصنوعی هستند. برای مشاهدهٔ تصاویر مرتبط و مقایسه، پرونده را باز کنید.'}
- main.innerHTML='<h1>'+(sections[page]?.[0]||'جست‌وجو')+'</h1><p class="muted">'+(hint[page]||'')+'</p>'+(page==='places'?'<a class="pill" href="#atlas">نقشهٔ سرزمین‌ها و مسیر سفرها ←</a> <a class="link" href="#archive/views">مناظر اطلس</a>' :'')+'<div class="actions">'+searchbar+(page==='archive'?'<select id="work" aria-label="گالری فیلم"><option value="">همهٔ تصاویر</option>'+[...new Set(keys.filter(k=>!!stills43[k]||k.startsWith('v')||collection[k]?.[4]==='TMDB').map(k=>photos[k][0]))].map(n=>'<option>'+n+'</option>').join('')+'</select>':['people','places'].includes(page)?'<select id="work" aria-label="اثر"><option value="">همهٔ آثار</option>'+(page==='people'?works.slice(0,3):[...new Set([...works.slice(0,3),...data.filter(x=>x[0]==='مکان'&&!x[3].includes('،')).map(x=>x[3])])]).map(x=>'<option>'+x+'</option>').join('')+'</select>':'')+'</div><div id="filters" class="flow"></div><p class="muted count" id="count" aria-live="polite"></p><div id="results" class="'+(page==='stories'?'center':'grid '+(page==='archive'?'archive':''))+'"></div>'
- if(page==='archive'){
-  $('work').insertAdjacentHTML('afterend','<select id="origin" aria-label="منبع تصویر"><option value="">همهٔ منابع</option>'+[...new Set(keys.map(k=>photos[k][4]))].sort((a,b)=>a.localeCompare(b,'fa')).map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>')
-  $('origin').onchange=show
-  $('work').parentNode.classList.add('archiveControls')
- }
- if(page==='archive'&&sub){try{const work=decodeURIComponent(sub);if(Array.from($('work').options).some(o=>o.value===work))$('work').value=work}catch{}}
- if(page==='search'){try{$('q').value=decodeURIComponent(sub||'')}catch{}$('q').focus({preventScroll:true})}
- $('q').oninput=show;if($('work'))$('work').onchange=()=>{if(page==='archive'&&$('work').value&&[atlasMark,viewMark,'برداشت از کتاب','برداشت از اقتباس'].includes(group)){group='';filters()}show()};filterPanel43();filters();show();afterPage.forEach(fn=>fn())
- if(!protect()&&page==='stories'&&sub&&$('s'+sub)){$('s'+sub).open=true;$('s'+sub).scrollIntoView()}
-}
-document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(el)actions[el.dataset.action]?.(el)})
-reindex();buildIndexes();boot();migrate411();init45();index416();timeIndex416();calendar417();init416();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()
 
