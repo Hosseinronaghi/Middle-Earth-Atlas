@@ -89,8 +89,8 @@ const AtlasReader413=(()=>{
  function finish(){
   if(page==='people'||page==='stories'&&!main.querySelector('.tr-root')){
    const h=main.querySelector('h1')
-   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(location.hash==='#people/full')+'">با سرگذشت چندبخشی · ۴۵۰</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
-   if(location.hash==='#people/full')show()
+   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(atlasRoute.hash==='#people/full')+'">با سرگذشت چندبخشی · ۴۵۰</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
+   if(atlasRoute.hash==='#people/full')show()
   }
   if(page==='atlas'&&innerWidth<=740&&document.getElementById('viewport')&&!main.querySelector('.map413')){
    const vp=document.getElementById('viewport'),setup=document.createElement('details')
@@ -99,14 +99,14 @@ const AtlasReader413=(()=>{
    vp.before(setup);nodes.forEach(el=>{if(!el.contains(setup))setup.append(el)})
   }
   if(page==='item'&&!protect()){
-   const id=+location.hash.split('/')[1]
+   const id=+atlasRoute.hash.split('/')[1]
    if(data[id]?.[0]==='مکان'){
     const links=episodes47.flatMap((e,j)=>e.ids.includes(id)?[a411('cinema/ep'+(j+1),'فصل '+num(e.s+1)+' · قسمت '+num(e.j+1))]:[])
     if(links.length)(main.querySelector('.center')||main).insertAdjacentHTML('beforeend',flow411(links.join(''),'این مکان در حلقه‌های قدرت'))
    }
   }
   if(page==='item'){
-   const i=+location.hash.split('/')[1],k='l'+i,a=A[k],pages=keys.filter(x=>world(x)&&A[x].ids.includes(i))
+   const i=+atlasRoute.hash.split('/')[1],k='l'+i,a=A[k],pages=keys.filter(x=>world(x)&&A[x].ids.includes(i))
    const pad=main.querySelector('.card .pad'),target=pad?.querySelector('.entryTitle')||pad?.querySelector('h1')
    if(!pad||(!a&&!pages.length))return
    let h='<div class="tr-links tr-direct">'+(a&&!protect()?'<button id="biolink415" class="tr-btn">سرگذشت در همین صفحه ↓</button>':'')+'<a class="tr-btn" href="'+hash(i===43?'w21':pages[0]||'cosmos')+'">جهان‌شناسی</a></div>'
@@ -131,7 +131,7 @@ const AtlasReader413=(()=>{
    slot.firstElementChild.scrollIntoView({block:'start'})
   }
   main.querySelector('#biolink415')?.addEventListener('click',open)
-  if(location.hash.endsWith('/life'))requestAnimationFrame(()=>{if(slot.isConnected)open()})
+  if(atlasRoute.hash.endsWith('/life'))requestAnimationFrame(()=>{if(slot.isConnected)open()})
  }
  return {route,finish,lookup,embed}
 })()

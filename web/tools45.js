@@ -95,16 +95,16 @@ function map45(m,t,k,trip,current,chart,svg){
   const steps=trip.steps
   aside.querySelector('h2').insertAdjacentHTML('afterend','<div class="tour45"><strong>از '+geoName(steps[0][0],m)+' تا '+geoName(steps.at(-1)[0],m)+'</strong><small>ایستگاه '+num(k+1)+' از '+num(steps.length)+'</small></div>')
  }
- const [, , , ,era,year]=location.hash.split('/')[1]?.split(',').map(Number)||[]
+ const [, , , ,era,year]=atlasRoute.hash.split('/')[1]?.split(',').map(Number)||[]
  if(!(era>=1&&era<=4&&Number.isInteger(year)&&year>=0&&year<10000))return
- const category=Number(location.hash.split(',')[6])||0,eventId=Number(location.hash.split(',')[7]),ext=','+era+','+year+','+category+(Number.isInteger(eventId)?','+eventId:'')
+ const category=Number(atlasRoute.hash.split(',')[6])||0,eventId=Number(atlasRoute.hash.split(',')[7]),ext=','+era+','+year+','+category+(Number.isInteger(eventId)?','+eventId:'')
  for(const a of main.querySelectorAll('.waypoints a,.mark')){const f=a.getAttribute('href');if(f&&f.split(',').length===4)a.setAttribute('href',f+ext)}
  const events=times44.filter((e,k)=>!(k in merged47)&&e.year===year&&e.a===era&&e.ids.includes(current))
  const rulers=reigns44.filter(([a,b,d,i,p])=>a===era&&b<=year&&year<=d&&p===current)
  aside.insertAdjacentHTML('afterbegin','<section class="note45"><a class="link" href="#time/'+ext.slice(1)+'">'+timeNames44[era]+' · '+asFa(String(year))+' در گاه‌شمار ←</a>'+(rulers.length?'<p>فرمانروایی و کارگزاری · '+rulers.map(x=>Number.isInteger(x[3])?linkId(x[3]):esc(x[3])).join('، ')+'</p>':'')+events.slice(0,3).map(e=>'<p>'+esc(e.n)+'</p>').join('')+'</section>')
 }
 function land45(){
- const i=+location.hash.split('/')[1]
+ const i=+atlasRoute.hash.split('/')[1]
  if(page!=='item'||data[i]?.[0]!=='مکان')return
  const first=main.querySelector('.card');if(!first)return
  const n=times44.filter((e,k)=>!(k in merged47)&&e.ids.includes(i)).length
@@ -141,7 +141,7 @@ function askRestore45(s){
 const validRead45=h=>/^#(books|refs)\/[a-zA-Z0-9_-]{1,24}$/.test(h)
 function book45(){
  const last=readPref('reading45','')
- if(validRead45(location.hash))savePref('reading45',location.hash)
+ if(validRead45(atlasRoute.hash))savePref('reading45',atlasRoute.hash)
  else if(validRead45(last))main.querySelector('h1')?.insertAdjacentHTML('afterend','<a class="pill" href="'+last+'">ادامهٔ آخرین مطالعه</a>')
  if(page==='books')main.querySelectorAll('details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open)savePref('reading45','#books/'+i)}))
 }

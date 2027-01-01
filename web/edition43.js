@@ -96,7 +96,7 @@ const connections43=i=>Object.keys(edges43[i]||{})
 function network43(sub){
  const i=+sub,root=edges43[i]?i:2
  main.innerHTML='<div class="center"><h1>شبکهٔ ارتباط‌ها</h1><div class="flow"><select id="root43" aria-label="مرکز شبکه">'+Object.keys(edges43).sort((a,b)=>data[a][1].localeCompare(data[b][1],'fa')).map(n=>'<option value="'+n+'" '+(+n===root?'selected':'')+'>'+data[n][1]+'</option>').join('')+'</select></div><div class="flow picks" id="groups43"></div><div id="nodes43"></div></div>'
- $('root43').onchange=e=>location.hash='network/'+e.target.value
+ $('root43').onchange=e=>atlasRoute.hash='network/'+e.target.value
  const render=t=>{
  const groups=connections43(root)
  $('groups43').innerHTML=['',...groups].map((x,j)=>'<button class="chip '+(x===t?'active':'')+'" data-g="'+j+'">'+(x||'همه')+'</button>').join('')

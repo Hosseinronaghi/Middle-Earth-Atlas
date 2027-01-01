@@ -135,7 +135,7 @@ function tools417(){
  bar.append(toggle,group);open(false)
  bar.before($('resume414'))
  if(page==='item'){
-  const id=location.hash.split('/')[1],a=tales413['l'+id]
+  const id=atlasRoute.hash.split('/')[1],a=tales413['l'+id]
   if(!a)return
   const words=a.parts.slice(0,a.coreCount).reduce((s,p)=>s+(p[0]===0?p[2].trim().split(/\s+/).length:0),0)
   root.querySelector('.stats415')?.remove()
@@ -161,7 +161,7 @@ function finish417(){
  if($('release417'))bind417()
  if(protect())return
  if(page==='item'){
-  const i=+location.hash.split('/')[1]
+  const i=+atlasRoute.hash.split('/')[1]
   if(data[i]?.[0]==='شخصیت'&&bios[i]&&!bios[i].slice(4,6).some(Boolean)){
    const note=bios[i][0]==='آینور'?'برای آینور، آغاز هستی و زمان ورود به آردا با تولد جسمانی تفاوت دارد.':(forItem44.get(i)||[]).every(n=>times44[n].a===5)?'این شناسنامه بر پایهٔ اقتباس است. سال نمایش اثر، تاریخ تولد شخصیت نیست.':'برای تولد و مرگ در این شناسنامه تاریخ مستقلی ثبت نشده است.'
    main.querySelector('.dates44,.quick416,.part45')?.insertAdjacentHTML('beforeend','<small class="note417">'+note+'</small>')
@@ -175,7 +175,7 @@ function finish417(){
   }
  }
  if(page==='time'){
-  const n=/^#time\/e(\d+)$/.exec(location.hash)?.[1]
+  const n=/^#time\/e(\d+)$/.exec(atlasRoute.hash)?.[1]
   if(times44[n])main.querySelector('#chron article')?.insertAdjacentHTML('beforeend',parallel417(times44[n]))
  }
  tools417()

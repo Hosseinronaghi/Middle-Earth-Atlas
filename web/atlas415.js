@@ -222,7 +222,7 @@ function routeNotes415(r){
  return '<details class="sheet more415"><summary>تقویم و شواهد مسیر · '+num(lines.length)+' ایستگاه</summary><p>تاریخ روزها از پیوست ب است. در نبود روز مشخص، بازهٔ سفر یا ترتیب روایت آمده است. رخدادهای هم‌زمان ممکن است موضوع دیگری داشته باشند.</p><ol>'+lines.join('')+'</ol></details>'
 }
 function finish415(){
- const sub=location.hash.split('/')[1]||''
+ const sub=atlasRoute.hash.split('/')[1]||''
  if(page==='item'&&tales413['l'+sub]&&!protect())AtlasReader413.embed(+sub)
  if(page==='people'){
   const btn=main.querySelector('#full415')

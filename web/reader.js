@@ -49,7 +49,7 @@ function readerSettings(){
  offline44()
 }
 function pageMeta(){
- const [s,t]=location.hash.slice(1).split('/'),[i,j,k]=String(t??'').split(',').map(Number)
+ const [s,t]=atlasRoute.hash.slice(1).split('/'),[i,j,k]=String(t??'').split(',').map(Number)
  const r=s==='item'&&data[i],c=s==='atlas'&&charts[t===undefined?6:i],trip=c&&trips[j]?.map===i&&trips[j]
  let title=sections[s]?.[0]||'اطلس سرزمین میانه',desc=sections[s]?.[1]||'راهنمای فارسی شخصیت‌ها، نقشه‌ها، خاندان‌ها و تاریخ جهان تالکین'
  if(r){title=r[1]+' ('+r[2]+')';desc=r[0]+' · '+title+' | '+r[4]}
@@ -59,6 +59,8 @@ function pageMeta(){
  if(s==='stories'&&t!==undefined&&stories[i]){title=stories[i][0];desc=title+' · '+stories[i][2]}
  if(s==='books'&&t!==undefined&&readings[i]){title=readings[i][0];desc=title+' · '+readings[i][1]}
  if(s==='search')title='جست‌وجو'
+ const meta=meta424(atlasRoute.hash.slice(1),title,desc)
+ title=meta[0];desc=meta[1]
  document.title=title==='اطلس سرزمین میانه'||s==='home'?'اطلس سرزمین میانه':title+' | اطلس سرزمین میانه'
  document.querySelector('meta[name=description]').content=desc.slice(0,165)
  for(const [field,val] of [['title',document.title],['description',desc.slice(0,165)]]){

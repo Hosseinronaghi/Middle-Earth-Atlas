@@ -53,7 +53,7 @@ function intent420(raw,q,rows,push){
 }
 function related420(){
  if(protect())return
- const sub=location.hash.split('/')[1],i=Number(sub)
+ const sub=atlasRoute.hash.split('/')[1],i=Number(sub)
  const root=main.querySelector('.center,.war415')
  if(!root)return
  const links=new Map()
@@ -148,7 +148,7 @@ function apply423(key){
 function waiting420(routeKey){
  const pageKey=routeKey
  if(routeKey==='item'){
-  const id=location.hash.split('/')[1]
+  const id=atlasRoute.hash.split('/')[1]
   if(!tales413['l'+id])return false
   routeKey='life'+Math.floor(+id/100)
   apply423(routeKey)
@@ -161,7 +161,7 @@ function waiting420(routeKey){
  script.src=window.modules420[routeKey]
  script.onload=script.onerror=()=>{
   pending420.delete(routeKey)
-  if(location.hash.slice(1).split('/')[0]!==pageKey)return
+  if(atlasRoute.hash.slice(1).split('/')[0]!==pageKey)return
   if(window.ready420[routeKey])route()
   else{
    main.textContent='بارگذاری کامل نشد. '

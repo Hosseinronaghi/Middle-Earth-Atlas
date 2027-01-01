@@ -4,13 +4,13 @@ Object.assign(also46,{161:'مابلونگ|مابلونگ دوریات|Mablung of
 let nextPair49
 function compareGo49(ids,j){
  const hash='#compare/'+ids.join(',')
- if(hash===location.hash)return
+ if(hash===atlasRoute.hash)return
  nextPair49=ids.length>2?{hash,j}:null
- location.hash=hash
+ atlasRoute.hash=hash
 }
 function consumePair49(){
  const target=nextPair49;nextPair49=null
- return target?.hash===location.hash?target.j:null
+ return target?.hash===atlasRoute.hash?target.j:null
 }
 function copyButtons49(panel,editor,i,texts){
  for(const [index,t]of texts.entries()){
@@ -63,7 +63,7 @@ function finish49(){
   bar.addEventListener('click',()=>{opt.firstChild.textContent='تنظیم مقایسه · '+bar.querySelector('[aria-pressed=true]').textContent})
  }
  if(page!=='item'||protect())return
- const i=+location.hash.split('/')[1],pad=main.querySelector('.card .pad')
+ const i=+atlasRoute.hash.split('/')[1],pad=main.querySelector('.card .pad')
  if(!pad)return
  if(region49[i]){
   const [chart,title,note]=region49[i]

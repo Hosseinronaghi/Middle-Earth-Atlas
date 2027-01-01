@@ -7,7 +7,7 @@ function memo45(link){
   if(e.id==='folderName43'||e.type==='file')continue
   fields[e.id]=e.type==='checkbox'?e.checked:e.value
  }
- const snap={limits:Array.from(main.querySelectorAll(lists420),e=>+e.dataset.limit||16),searchGroup:$('filters')?.dataset.selected||'',fresh:$('fresh416')?.getAttribute('aria-pressed'),full:$('full415')?.getAttribute('aria-pressed'),folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:link?.hash||document.activeElement?.hash,cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
+ const snap={limits:Array.from(main.querySelectorAll(lists420),e=>+e.dataset.limit||16),searchGroup:$('filters')?.dataset.selected||'',fresh:$('fresh416')?.getAttribute('aria-pressed'),full:$('full415')?.getAttribute('aria-pressed'),folds:[...main.querySelectorAll('.body47')].map(o=>o.hidden),focus:atlasRoute.link(link)||atlasRoute.link(document.activeElement),cmp:main.querySelector('.compare46 [aria-pressed=true]')?.value,branch:main.querySelector('#groups43 .active')?.dataset.g,pan:main.querySelector('.matrix')?.parentNode.scrollLeft,expanded:main.querySelector('#groups43')?.classList.contains('all46'),fields,gallery:moreGallery45,y:scrollY,pg:page,cat:group,n:$('results')?.childElementCount||0,nt:$('chron')?.childElementCount||0,open:[...main.querySelectorAll('details')].map(x=>x.open),fx:$('filters')?.scrollLeft||0}
  try{history.replaceState({...history.state,snap},'')}catch{}
 }
 function recover45(s){
@@ -48,11 +48,11 @@ function recover45(s){
  if(page==='kinship')$('relto')?.dispatchEvent(new Event('change'))
  main.querySelectorAll('details').forEach((d,i)=>{if(i<s.open.length)d.open=!!s.open[i]})
  if($('filters'))$('filters').scrollLeft=s.fx
- const hash=location.hash;requestAnimationFrame(()=>{if(location.hash===hash){if(s.focus)Array.from(main.querySelectorAll('a')).find(a=>a.hash===s.focus&&a.getClientRects().length)?.focus({preventScroll:true});scrollTo({top:s.y,behavior:'instant'})}})
+ const hash=atlasRoute.hash;requestAnimationFrame(()=>{if(atlasRoute.hash===hash){if(s.focus)Array.from(main.querySelectorAll('a')).find(a=>atlasRoute.link(a)===s.focus&&a.getClientRects().length)?.focus({preventScroll:true});scrollTo({top:s.y,behavior:'instant'})}})
 }
 function init45(){
  history.scrollRestoration='manual';matchMedia('(min-width:1120px)').addEventListener('change',()=>{closeMenu();navigation45()})
- document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"],[data-action="random43"]'))memo45(e.target.closest('a'))},true)
+ document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"],a[data-route424],[data-action="random43"]'))memo45(e.target.closest('a'))},true)
  document.addEventListener('submit',memo45,true)
  document.addEventListener('click',e=>{
   if(e.target.closest('.matrix select,#groups43,.compare46,#different45,.tabs45'))requestAnimationFrame(memo45)
@@ -74,10 +74,16 @@ function navigation45(){
   const b=e.target.closest('button[aria-controls]')
   if(!b){if(e.target.closest('a'))closeMenu();return}
   const sub=$(b.getAttribute('aria-controls'))
+  closeWide424(b)
   sub.hidden=!sub.hidden;b.setAttribute('aria-expanded',String(!sub.hidden))
+  if(!sub.hidden&&innerWidth<1120){
+   const top=b.parentElement.getBoundingClientRect().top-nav.getBoundingClientRect().top
+   nav.scrollTop+=top-8
+  }
  }
  document.body.classList.toggle('rail45',innerWidth>=1120&&readPref('rail45',true))
  $('menu').onclick=()=>{
+  closeWide424()
   if(innerWidth<1120){nav.classList.toggle('open');$('menu').setAttribute('aria-expanded',nav.classList.contains('open'));if(nav.classList.contains('open'))nav.querySelector('a[aria-current],a')?.focus()}
   else{const opened=document.body.classList.toggle('rail45');savePref('rail45',opened);$('menu').setAttribute('aria-expanded',opened)}
  }
@@ -103,20 +109,21 @@ function front45(){
 const actorMatch45=q=>{const x=clean(q);return x.length<2?[]:Object.keys(actors43).filter(k=>actors43[k].slice(0,2).some(v=>clean(v).includes(x)))}
 function route(){
  watch420?.disconnect();clear419()
- const oldLife=location.hash.match(/^#stories\/l(\d+)$/)
+ const oldLife=atlasRoute.hash.match(/^#stories\/l(\d+)$/)
  if(oldLife&&tales413['l'+oldLife[1]])history.replaceState(history.state,'','#item/'+oldLife[1]+'/life')
- if(location.hash==='#stories/lives')history.replaceState(history.state,'','#people/full')
+ if(atlasRoute.hash==='#stories/lives')history.replaceState(history.state,'','#people/full')
  // Keep links saved with the 4.13 reader usable without adding an extra history entry.
- const oldChapter=location.hash.match(/^#stories\/(cosmos|w(?:4[0-5]|[123][0-9]|[1-9]))$/)
+ const oldChapter=atlasRoute.hash.match(/^#stories\/(cosmos|w(?:4[0-5]|[123][0-9]|[1-9]))$/)
  if(oldChapter)history.replaceState(history.state,'',oldChapter[1]==='cosmos'?'#cosmos':'#cosmos/'+oldChapter[1])
+ atlasRoute.align()
  main.classList.remove('front45','cardpage45')
- if(waiting420(location.hash.slice(1).split('/')[0]))return
+ if(waiting420(atlasRoute.hash.slice(1).split('/')[0]))return
  clearRead414();draw45()
  navigation45()
  if(main.querySelector('[data-action="unlock"]'))return
  for(const x of main.querySelectorAll('input[placeholder],textarea[placeholder]'))if(!x.labels?.length&&!x.hasAttribute('aria-label'))x.setAttribute('aria-label',x.placeholder)
  if(page==='home'&&$('start')){main.classList.add('front45');front45()}
- if(page==='item'&&main.querySelector('.entryTitle'))profile45(+location.hash.split('/')[1])
+ if(page==='item'&&main.querySelector('.entryTitle'))profile45(+atlasRoute.hash.split('/')[1])
  if(page==='compare')compare45()
  if(page==='network')network45()
  if(page==='archive')gallery45()
@@ -135,5 +142,5 @@ function route(){
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۳ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۴ · گاه‌شمار و راهنمای شخصیت‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }

@@ -58,11 +58,11 @@ function guideRings423(sub){
   if(old)old.outerHTML=html
   else box.querySelector('h1')?.nextElementSibling?.insertAdjacentHTML('afterend',html)
  }
- for(const a of box.querySelectorAll('.choices422 a'))if(a.hash===location.hash)a.remove()
+ for(const a of box.querySelectorAll('.choices422 a'))if(a.hash===atlasRoute.hash)a.remove()
  for(const x of box.querySelectorAll('.choices422:empty'))x.remove()
 }
 function finish423(){
- const [,sub,focus]=location.hash.split('/'),id=Number(sub)
+ const [,sub,focus]=atlasRoute.hash.split('/'),id=Number(sub)
  if(page==='rings')guideRings423(sub)
  if(protect())return
  if(page==='people'){

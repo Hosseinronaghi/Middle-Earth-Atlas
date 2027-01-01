@@ -64,7 +64,7 @@ features.tree[3]=sub=>{
   status.hidden=!q
   status.textContent=count?num(count)+' شجره‌نامه':'خاندانی با این نام پیدا نشد.'
  }
- nodes[j].onclick=()=>{if(!location.hash.includes(','))panel.open=false}
+ nodes[j].onclick=()=>{if(!atlasRoute.hash.includes(','))panel.open=false}
 
  const first=document.querySelector('.branch')
  first.insertAdjacentHTML('beforebegin',kinChart(j,i,families[j][1]))

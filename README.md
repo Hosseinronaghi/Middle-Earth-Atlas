@@ -1,6 +1,12 @@
 <div dir="rtl">
 
-# اطلس سرزمین میانه ۴.۲۳
+# اطلس سرزمین میانه
+
+[راهنمای نسخهٔ وب ۴.۲۴](RELEASE-4.24.md) · منوی شخصیت‌شناسی، نشانی‌های مستقیم و معرفی پنج دوران
+
+[بستهٔ کامل وب ۴.۲۴](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.24.0/Durin-4.24-Web.zip) · [آپدیت از ۴.۲۳](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.24.0/Durin-4.24-Update-from-4.23.zip) · [سورس ۴.۲۴](https://github.com/Hosseinronaghi/Middle-Earth-Atlas/archive/refs/tags/v4.24.0.zip)
+
+## انتشار ۴.۲۳
 
 **[اطلس در دورین](https://durin.ir/)** · **[باز کردن اطلس در مرورگر](https://hosseinronaghi.github.io/Middle-Earth-Atlas/)** · [جهان‌شناسی](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#cosmos) · [شخصیت‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#people/full) · [جنگ‌ها](https://hosseinronaghi.github.io/Middle-Earth-Atlas/#wars) · [حلقه‌ها](https://durin.ir/#rings)
 

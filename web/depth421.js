@@ -132,7 +132,7 @@ for(const line of regions421.split('\n')){
 }
 function warMap421(){
  if(protect())return
- const id=location.hash.split('/')[1]
+ const id=atlasRoute.hash.split('/')[1]
  if(page==='item'&&regionWars421[id]){
   const links=wars414.filter(w=>regionWars421[id].includes(w[0])&&!main.querySelector('a[href="#wars/'+w[0]+'"]')).map(w=>a411('wars/'+w[0],w[2]))
   if(links.length)main.querySelector('article.card')?.insertAdjacentHTML('afterend','<section class="sheet"><h2>جنگ‌های مرتبط</h2><div class="flow">'+links.join('')+'</div></section>')

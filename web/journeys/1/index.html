@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain">
+<base href="../../" data-atlas-page="journeys/1"><script>document.querySelector("base").href=(location.protocol==="file:"||navigator.userAgent.includes("AtlasLocal/"))?new URL("index.html",document.baseURI).href:document.baseURI</script><link rel="canonical" href="https://durin.ir/journeys/1/"><meta property="og:url" content="https://durin.ir/journeys/1/"><meta property="og:title" content="بیلبو و دورف‌ها | اطلس سرزمین میانه"><meta property="og:description" content="بیلبو و دورف‌ها در اطلس سرزمین میانه"><meta name="description" content="بیلبو و دورف‌ها در اطلس سرزمین میانه"><link rel="preload" href="regular.woff2" as="font" type="font/woff2" crossorigin><title>بیلبو و دورف‌ها | اطلس سرزمین میانه</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#103e35"><link rel="stylesheet" href="atlas-424-d1a8725b972a2d21.css">
+<script>try{document.documentElement.dataset.theme=localStorage.atlasTheme||''}catch(err){}</script>
+
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body><button class="skip45" onclick="document.getElementById('main').focus()">رفتن به محتوای اصلی</button>
+<header><div class="wrap top">
+<a class="brand" href="#home"><svg viewBox="0 0 42 42" width="38" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="21" cy="21" r="19"/><path d="m4 28 10-11 5 6 7-13 12 18M13 33l8-13 4 6 3-4 5 8M10 12h6m-3-3v6"/></svg>سرزمین میانه</a>
+<nav id="nav" aria-label="بخش‌ها"></nav>
+<div class="tools"><a id="find" href="#search" aria-label="جست‌وجو"></a><a id="saved" href="#saved" aria-label="نشان‌ها"></a><button id="mode"></button><button id="menu" aria-label="فهرست" aria-expanded="false" aria-controls="nav"></button></div>
+</div></header>
+<main tabindex="-1" id="main" class="wrap"><section class="center intro424"><h1>بیلبو و دورف‌ها</h1><p>بیلبو و دورف‌ها در اطلس سرزمین میانه</p><div class="flow"><a href="./">خانه</a></div></section></main>
+<footer class="wrap">اطلس مستقل هواداری · نسخهٔ ۴.۲۴ <span>·</span> <a data-route424="#archive" href="archive/">عکس‌ها و منابع</a> <span>·</span> <a data-route424="#downloads" href="downloads/">دریافت اطلس</a> <span>·</span> <a data-route424="#road" href="road/">دربارهٔ اطلس</a> <span>·</span> <a data-route424="#settings" href="settings/">تنظیمات</a></footer><noscript><p class="wrap">برای استفاده از اطلس جاوااسکریپت را فعال کنید. <a href="https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.20.0/Middle-Earth-Atlas-4.20-Full.apk">اندروید کامل</a> · <a href="https://github.com/Hosseinronaghi/Middle-Earth-Atlas/releases/download/v4.20.0/Middle-Earth-Atlas-4.20-Web.zip">زیپ کامل وب</a></p></noscript>
+<dialog id="box"><div id="inside"></div></dialog>
+<script>window.ready420={};window.modules420={"life6": "atlas-424-6a1b6247631dad6a.js", "life1": "atlas-424-9f0521330854968e.js", "life0": "atlas-424-fd59c382ef3730df.js", "life7": "atlas-424-26e7f3a956b322f0.js", "life2": "atlas-424-b76d80219204a5fa.js", "life9": "atlas-424-6641852ad312fe7e.js", "life3": "atlas-424-c576620576010c50.js", "life8": "atlas-424-085a45572ef0382c.js", "life10": "atlas-424-90151ea3e51cd0cf.js", "atlas": "atlas-424-667b4d22c517ffd1.js", "cinema": "atlas-424-feeea5025281d8b2.js"};
+(function(){
+ const get=id=>document.getElementById(id)
+ const home=document.querySelector('base').dataset.atlasPage==='home'&&(!location.hash||location.hash==='#home')&&!!get('quickStart420')
+ const local=location.protocol==='file:'||navigator.userAgent.includes('AtlasLocal/')
+ if(local)for(const a of document.querySelectorAll('a[data-route424]'))a.setAttribute('href',a.dataset.route424)
+ let worker
+ const fail=()=>{
+  if(get('retry420'))return
+  const b=document.createElement('button');b.id='retry420';b.className='pill';b.textContent='بارگذاری کامل نشد. تلاش دوباره';b.onclick=()=>location.reload();get('main').prepend(b)
+ }
+ if(home){
+  const field=get('q'),box=get('instant')
+  get('quickStart420').hidden=false
+  window.quick420={input:field,stop:()=>worker&&worker.terminate()}
+  get('main').classList.add('front45')
+  field.oninput=()=>{
+   box.textContent=''
+   if(local||!field.value.trim())return
+   if(!worker)try{
+    worker=new Worker('atlas-424-c3c5a33b65f42122.js')
+    worker.onmessage=({data:[q,results]})=>{
+     if(!field.isConnected||q!==field.value)return
+     box.textContent=''
+     for(const [,id,name]of results){
+      const a=document.createElement('a');a.textContent=name;a.href=Number.isInteger(id)?'#item/'+id:'#'+id;a.className='hit419';box.appendChild(a)
+     }
+    }
+   }catch(err){return}
+   worker.postMessage(field.value)
+  }
+  get('start').onsubmit=e=>{e.preventDefault();location.hash='search/'+encodeURIComponent(field.value.trim())}
+ }
+ window.addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'&&e.target.defer)fail()},true)
+ if(local){
+  const list=Object.values(window.modules420)
+  document.write(list.map(f=>'<script defer src="'+f+'"><\/script>').join(''))
+  return
+ }
+ if(!home)return
+ const tools=document.querySelector('header .tools')
+ for(const [id,icon,label]of [['menu','☰','فهرست'],['find','⌕','جست‌وجو'],['saved','☆','نشان‌ها'],['mode','☾','رنگ صفحه']]){
+  get(id).textContent=icon;get(id).setAttribute('aria-label',label)
+ }
+ const press=e=>{
+  const id=(e.target.closest('button')||{}).id
+  if(!window.quick420||!['menu','mode'].includes(id))return
+  window.quick420.pressed=id
+ }
+ tools.addEventListener('click',press)
+})()
+</script><script defer src="atlas-424-2d643048c3ad6a0e.js"></script><script defer src="atlas-424-6aebdb81d8622677.js"></script><script defer src="atlas-424-04dff0415f63b10a.js"></script><script defer src="atlas-424-67f36b7140b40d60.js"></script><script defer src="atlas-424-783e2767d7bee1a8.js"></script><script defer src="atlas-424-609d0c8312bbacdb.js"></script>
+</body></html>

@@ -1,0 +1,54 @@
+name: Publish Durin 4.24 web
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-4.24.yml', 'dist/v4.24.0/SHA256SUMS']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-424-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Build full and incremental archives from the checked-out source
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 release-tools/web424.py /tmp/durin424
+          cp dist/v4.24.0/SHA256SUMS /tmp/durin424/
+          (cd /tmp/durin424 && sha256sum -c SHA256SUMS)
+      - name: Publish the verified web release with GitHub source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v4.24.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" /tmp/durin424/*.zip /tmp/durin424/SHA256SUMS \
+              --target "$GITHUB_SHA" --draft --notes-file RELEASE-4.24.md \
+              --title 'اطلس سرزمین میانه ۴.۲۴ وب • شخصیت‌شناسی و نقشهٔ راه دوران'
+          fi
+          gh release download "$tag" --dir /tmp/download424
+          (cd /tmp/download424 && cmp SHA256SUMS /tmp/durin424/SHA256SUMS && sha256sum -c SHA256SUMS)
+          if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true ]; then
+            test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+            gh release edit "$tag" --draft=false --latest
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+  pages:
+    needs: publish
+    permissions:
+      contents: write
+      pages: write
+    uses: ./.github/workflows/pages.yml

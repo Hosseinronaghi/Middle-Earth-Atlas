@@ -76,7 +76,7 @@ if(!localApp&&typeof navigator.serviceWorker!=='undefined'){
 }
 document.addEventListener('keydown',e=>{
  if(box.open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('textarea,input,select,[contenteditable]'))return
- if(e.key==='/'){e.preventDefault();const q=$('q')||$('when')||$('actorQuery');if(q)q.focus();else location.hash='search'}
+ if(e.key==='/'){e.preventDefault();const q=$('q')||$('when')||$('actorQuery');if(q)q.focus();else atlasRoute.hash='search'}
  if(e.key==='Escape')closeMenu()
  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)||page==='atlas'||innerWidth<800||e.target.closest('input,select,video'))return
  const all=[...document.querySelectorAll('a[href],button:not(:disabled),summary,input:not([hidden]),select')].filter(a=>a.offsetWidth&&a.offsetHeight&&getComputedStyle(a).visibility!=='hidden'&&!a.closest('dialog:not([open])'))

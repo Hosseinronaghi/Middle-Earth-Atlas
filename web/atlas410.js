@@ -13,7 +13,7 @@ let period410=null
 function restorePeriod410(a,who){
  const x=period410;period410=null
  const fields=['when','eventKind','precision48','work48','ep48']
- if(x&&x.hash===location.hash){
+ if(x&&x.hash===atlasRoute.hash){
   for(const id of fields){
    const e=$(id)
    if(!e||x[id]===undefined)continue
@@ -25,8 +25,8 @@ function restorePeriod410(a,who){
  }
  for(const el of main.querySelectorAll('.picks a[href^="#time"],a.chip[href^="#time"]')){
   el.addEventListener('click',ev=>{
-   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||el.hash===location.hash)return
-   period410={hash:el.hash,a}
+   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||atlasRoute.link(el)===atlasRoute.hash)return
+   period410={hash:atlasRoute.link(el),a}
    for(const id of fields)if($(id))period410[id]=$(id).value
   })
  }
@@ -48,7 +48,7 @@ function finish410(){
   }
  }
  if(page==='item'&&!protect()){
-  const i=+location.hash.split('/')[1]
+  const i=+atlasRoute.hash.split('/')[1]
   if(!bios[i])return
   const counts=[0,Object.keys(kin42[i]||{}).length,roles43(i).length,refs42[i]?.length||0]
   main.querySelectorAll('.part45 h2:first-child>.fold47').forEach((b,j)=>{

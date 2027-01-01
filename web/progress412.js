@@ -67,8 +67,8 @@ function mark412(key,v,refresh){
  const prev=Object.fromEntries(Object.keys(patch).map(k=>[k,shelf411[k]??null]))
  if(!update412(patch))return
  refresh()
- const hash=location.hash
- warn412('وضعیت تماشا ذخیره شد.',()=>{if(update412(prev)&&location.hash===hash)refresh()})
+ const hash=atlasRoute.hash
+ warn412('وضعیت تماشا ذخیره شد.',()=>{if(update412(prev)&&atlasRoute.hash===hash)refresh()})
 }
 function statusSeries412(){
  const s=[0,1,2].map(status411)

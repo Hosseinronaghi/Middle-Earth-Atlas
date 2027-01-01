@@ -40,6 +40,6 @@ function routesUI(m,t,k,trip,jump,svg,chart){
  if(travelling!==t||k===trip.steps.length-1)travelling=-1
  const el=document.querySelector('.steps')
  el.insertAdjacentHTML('afterend','<div class="playRow"><button class="pill" id="play"></button><progress max="'+trip.steps.length+'" value="'+(k+1)+'"></progress></div><p class="muted">'+tripParty[t]+'</p>')
- function play(){clearTimeout(playTimer);$('play').textContent=travelling===t?'مکث':'پخش مسیر';if(travelling===t)playTimer=setTimeout(()=>{if($('play'))location.hash=jump((k+1)%trip.steps.length)},3100)}
+ function play(){clearTimeout(playTimer);$('play').textContent=travelling===t?'مکث':'پخش مسیر';if(travelling===t)playTimer=setTimeout(()=>{if($('play'))atlasRoute.hash=jump((k+1)%trip.steps.length)},3100)}
  $('play').onclick=()=>{travelling=travelling===t?-1:t;play()};play()
 }

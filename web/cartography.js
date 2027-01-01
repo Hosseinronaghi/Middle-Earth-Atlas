@@ -52,7 +52,7 @@ function mapControls(m,chart,vp,svg,scale){
  bar.innerHTML='<input type="search" id="geo" aria-label="یافتن روی نقشه" placeholder="یافتن مکان…"><button class="pill" id="lang">'+(mapEn?'فا':'EN')+'</button><button class="pill" id="mapShade">رنگ</button><button id="expand" class="pill">تمام‌نما</button>'
  vp.before(bar);let popup=document.createElement('div');popup.className='geolist';bar.after(popup)
  $('geo').oninput=e=>{let q=clean(e.target.value);popup.innerHTML=!q?'':charts.flatMap((c,j)=>c.points.filter(([i])=>clean(data[i][1]+data[i][2]+(aliases[i]||"")+geoName(i,j)).includes(q)).map(([i])=>'<a class="chip" href="#atlas/'+j+',-1,0,'+i+'">'+data[i][1]+' · '+c.title+'</a>')).slice(0,8).join('')}
- $('lang').onclick=()=>{mapEn=!mapEn;atlas(location.hash.split('/')[1])}
+ $('lang').onclick=()=>{mapEn=!mapEn;atlas(atlasRoute.hash.split('/')[1])}
  vp.dataset.paper=mapPaper
  $('expand').textContent=main.classList.contains('fullmap')?'بازگشت':'تمام‌نما'
  if(main.classList.contains('fullmap'))main.scrollTop=0
