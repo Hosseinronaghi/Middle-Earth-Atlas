@@ -67,7 +67,7 @@ const screenText42=(i,j)=>screens42[i]?.[j]||(typeof cast43!=='undefined'&&roles
 const refButtons42=i=>(refs42[i]||[]).map(c=>'<a class="source42" href="#refs/'+c+'"><small>'+sources42[c][0]+'</small><b>'+sources42[c][1]+'</b></a>').join('')
 function refBlock42(i){
  if(!refs42[i])return ''
- return '<div class="refblock42"><div class="line"><h3>برای مطالعه در کتاب</h3><a class="link" href="#refs">همهٔ فصل‌ها</a></div><div class="refgrid42">'+refButtons42(i)+'</div><small>این بخش‌ها برای دنبال کردن داستان، تبار یا زمینهٔ تاریخی مدخل انتخاب شده‌اند. نام برخی شخصیت‌ها فقط در جدول‌ها و یادداشت‌ها می‌آید.</small></div>'
+ return '<div class="refblock42"><div class="line"><h3>برای مطالعه در کتاب</h3><a class="link" href="#refs">همهٔ فصل‌ها</a></div><div class="refgrid42">'+refButtons42(i)+'</div></div>'
 }
 const listLinks42=ls=>[...(ls||[])].map(linkId).join(' ')
 const labelled42=ls=>(ls||[]).map(([i,t])=>'<span>'+t+' '+linkId(i)+'</span>').join(' ')
@@ -81,7 +81,7 @@ function relative42(i){
  return s.filter(x=>x[1]).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')
 }
 function media42(i){
- return '<section class="sheet media42"><h2>کتاب و اقتباس‌ها</h2><div class="panel42"><h3>کتاب</h3><p>'+(isScreen42(i)?'همتای نام‌داری در متن اصلی ندارد.':([...new Set(refs42[i].map(c=>sources42[c][0]))].join('، ')+(bios[i]?' · زندگی‌نامه بر پایهٔ روایت‌های مکتوب':'')))+'</p></div>'+[0,1].map((j)=>'<div class="panel42"><h3>'+(j?'سریال حلقه‌های قدرت':'فیلم‌های هابیت و ارباب حلقه‌ها')+'</h3><p class="'+(screens42[i]?.[j]?'':'muted')+'">'+screenText42(i,j)+'</p></div>').join('')+'<small>دامنهٔ بررسی شامل شش فیلم پیتر جکسون و نسخه‌های بلند آن‌ها و سه فصل نخست سریال است. ثبت نشدن نقش، حضور گذرا یا اشاره به نام را رد نمی‌کند.</small>'+'</section>'
+ return '<section class="sheet media42"><h2>کتاب و اقتباس‌ها</h2><div class="panel42"><h3>کتاب</h3><p>'+(isScreen42(i)?'همتای نام‌داری در متن اصلی ندارد.':([...new Set(refs42[i].map(c=>sources42[c][0]))].join('، ')+(bios[i]?' · زندگی‌نامه بر پایهٔ روایت‌های مکتوب':'')))+'</p></div>'+[0,1].filter(j=>!screenText42(i,j).includes('ثبت نشده')).map((j)=>'<div class="panel42"><h3>'+(j?'سریال حلقه‌های قدرت':'فیلم‌های هابیت و ارباب حلقه‌ها')+'</h3><p class="'+(screens42[i]?.[j]?'':'muted')+'">'+screenText42(i,j)+'</p></div>').join('')+'</section>'
 }
 function momentsBlock42(i){
  const times=moments42[i]||[]

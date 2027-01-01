@@ -48,7 +48,8 @@ function card(i,full=false){
  return '<article class="card">'+(byId(i).length?photoButtons(i,full):seal(i))+'<div class="pad">'+saveButton("i"+i)+(full?'<h1 class="entryTitle">'+n+'</h1>':'<h3><a href="'+anchor(i)+'">'+n+'</a></h3>')+'<small dir="ltr">'+en+'</small>'+(full?'':hint46(i))+hidden('<p>'+p+'</p>')+(full?'<div class="tag">'+tags.replace(/،\s*/g,'، ')+'</div>':'<a class="link" href="'+anchor(i)+'">مشاهده ←</a>')+'</div></article>'
 }
 const matches=q=>{
- if(!q)return quick.map((x,i)=>i)
+ if(!q)return data.map((x,i)=>i)
+ ensureText421()
  q=clean(q);const groups=[[],[],[],[],[],[]]
  for(let i=0;i<quick.length;i++){
   const alt=names46[i]||[];if(!quick[i].includes(q)&&!alt.some(n=>n.includes(q)))continue
@@ -96,12 +97,13 @@ for(const [fa,en] of [...Object.values(actors43),...talents412.map(([en,fa])=>[f
 function results(q,pg,work){
  if(pg==='search')q=performerTerms413.get(q)||q
  let out=[],leading410=0
+ if(pg==='archive')ensureMedia421()
  if(pg==='archive')return (archiveList=(group===atlasMark||group.startsWith('برداشت از')?atlasKeys:keys).filter(k=>chooseCategory(k,group)&&(!$('origin')?.value||photos[k][4]===$('origin').value)&&(!work||photos[k][0]===work)&&mediaTerms[k].includes(q))).map(k=>()=>review(k))
  if(!['stories','quotes'].includes(pg))for(let i of matches(q)){
   let [t,n,en,w]=data[i]
   if(pg==='people'&&group!=='روابط'){
    if(!ids43.includes(i)||!accepts43(i))continue
-   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!updated420.has(i))continue
+   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!newLives421.has(i))continue
    if($('full415')?.getAttribute('aria-pressed')==='true'&&!tales413['l'+i])continue
    if(work&&!roles43(i).some(r=>works[group43(r[1])]===work))continue
    if(group==='مشترک‌ها'&&new Set(roles43(i).map(r=>group43(r[1]))).size<2)continue

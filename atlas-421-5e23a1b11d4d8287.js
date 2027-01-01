@@ -500,10 +500,7 @@ aliases[927]+=' ریش درختی فانگورن'
 ;let quick,mediaTerms,lastRead=readPref('recent',[])
 const validKey=k=>typeof k==='string'&&(/^[iq]\d+$/.test(k)?!!(k[0]==='q'?quotes:data)[k.slice(1)]:/^p[\w-]+$/.test(k)&&Object.hasOwn(photos,k.slice(1)))
 function buildIndexes(){indexNames46()
- quick=data.map((d,i)=>clean([...d,accounts46[i]||'',aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||'',...(places415[i]||[]).slice(0,2)].join(' ')))
- mediaTerms=Object.fromEntries(keys.map(k=>[k,clean([name(k),...(catalogInfo[k]||[]).map(n=>data[n][2]),photos[k][0],photos[k][3],photos[k][4],...(credits43[k]||[]).map(([i,r])=>[actors43[r[0]]?.[0],actors43[r[0]]?.[1],work43(r[1]),r[3]||''].join(' ')),k,artist[k]||''].join(' '))]))
  prepareFaces()
- for(const k of keys)mediaTerms[k]+=' '+[...(catalogInfo[k]||[]),...(credits43[k]||[]).map(r=>r[0])].map(i=>(names46[i]||[]).join(' ')).join(' ')
  for(let [i,arr] of Object.entries(photoIndex)){
   const single=arr.find(k=>catalogInfo[k].length===1&&verified[k]!=='نمای چند سوژه')
   if(!byId(i).length&&single&&['شخصیت','مکان'].includes(data[i][0]))profileImages[i]=[single]
@@ -569,6 +566,16 @@ function pageMeta(){
   e.content=val
  }
 }
+function ensureText421(){if(quick)return
+ quick=data.map((d,i)=>clean([...d,accounts46[i]||'',aliases[i]||'',essays[i]||'',notes42[i]||'',...(screens42[i]||[]),format42(i),roots43[i]||'',fate43[i]?.join(' ')||'',facts43[i]?.[3]||'',battles[i]?.[2]||'',...(places415[i]||[]).slice(0,2)].join(' ')))
+}
+function ensureMedia421(){if(mediaTerms)return
+ mediaTerms=Object.fromEntries(keys.map(k=>[k,clean([name(k),...(catalogInfo[k]||[]).map(n=>data[n][2]),photos[k][0],photos[k][3],photos[k][4],...(credits43[k]||[]).map(([i,r])=>[actors43[r[0]]?.[0],actors43[r[0]]?.[1],work43(r[1]),r[3]||''].join(' ')),k,artist[k]||''].join(' '))]))
+ for(const k of atlasKeys){const i=atlasFaces[k]
+  mediaTerms[k]+=' '+clean([artFolder(i),bookOf(i),aliases[i]||'',bios[i]?.[0]||'',atlasMark].join(' '))
+ }
+ for(const k of keys)mediaTerms[k]+=' '+[...(catalogInfo[k]||[]),...(credits43[k]||[]).map(r=>r[0])].map(i=>(names46[i]||[]).join(' ')).join(' ')
+}
 
 ;// Atlas 4.1.0. Every picture has a stable key. Existing bookmarks remain valid.
 const atlasFaces = {}, atlasKeys = [], atlasMark='تصویرسازی اطلس', portraitSource='اطلس ۴.۱ · هوش مصنوعی'
@@ -609,7 +616,6 @@ function prepareFaces(){
  for(const k of atlasKeys){
   const i=atlasFaces[k],gallery=photoIndex[i]||[]
   photoIndex[i]=[...new Set([k,...(i===269?['zb42_0']:[]),...gallery])]
-  mediaTerms[k]+=' '+clean([artFolder(i),bookOf(i),aliases[i]||'',bios[i]?.[0]||'',atlasMark].join(' '))
  }
 }
 const chooseCategory=(k,group)=>{
@@ -738,7 +744,7 @@ const screenText42=(i,j)=>screens42[i]?.[j]||(typeof cast43!=='undefined'&&roles
 const refButtons42=i=>(refs42[i]||[]).map(c=>'<a class="source42" href="#refs/'+c+'"><small>'+sources42[c][0]+'</small><b>'+sources42[c][1]+'</b></a>').join('')
 function refBlock42(i){
  if(!refs42[i])return ''
- return '<div class="refblock42"><div class="line"><h3>برای مطالعه در کتاب</h3><a class="link" href="#refs">همهٔ فصل‌ها</a></div><div class="refgrid42">'+refButtons42(i)+'</div><small>این بخش‌ها برای دنبال کردن داستان، تبار یا زمینهٔ تاریخی مدخل انتخاب شده‌اند. نام برخی شخصیت‌ها فقط در جدول‌ها و یادداشت‌ها می‌آید.</small></div>'
+ return '<div class="refblock42"><div class="line"><h3>برای مطالعه در کتاب</h3><a class="link" href="#refs">همهٔ فصل‌ها</a></div><div class="refgrid42">'+refButtons42(i)+'</div></div>'
 }
 const listLinks42=ls=>[...(ls||[])].map(linkId).join(' ')
 const labelled42=ls=>(ls||[]).map(([i,t])=>'<span>'+t+' '+linkId(i)+'</span>').join(' ')
@@ -752,7 +758,7 @@ function relative42(i){
  return s.filter(x=>x[1]).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')
 }
 function media42(i){
- return '<section class="sheet media42"><h2>کتاب و اقتباس‌ها</h2><div class="panel42"><h3>کتاب</h3><p>'+(isScreen42(i)?'همتای نام‌داری در متن اصلی ندارد.':([...new Set(refs42[i].map(c=>sources42[c][0]))].join('، ')+(bios[i]?' · زندگی‌نامه بر پایهٔ روایت‌های مکتوب':'')))+'</p></div>'+[0,1].map((j)=>'<div class="panel42"><h3>'+(j?'سریال حلقه‌های قدرت':'فیلم‌های هابیت و ارباب حلقه‌ها')+'</h3><p class="'+(screens42[i]?.[j]?'':'muted')+'">'+screenText42(i,j)+'</p></div>').join('')+'<small>دامنهٔ بررسی شامل شش فیلم پیتر جکسون و نسخه‌های بلند آن‌ها و سه فصل نخست سریال است. ثبت نشدن نقش، حضور گذرا یا اشاره به نام را رد نمی‌کند.</small>'+'</section>'
+ return '<section class="sheet media42"><h2>کتاب و اقتباس‌ها</h2><div class="panel42"><h3>کتاب</h3><p>'+(isScreen42(i)?'همتای نام‌داری در متن اصلی ندارد.':([...new Set(refs42[i].map(c=>sources42[c][0]))].join('، ')+(bios[i]?' · زندگی‌نامه بر پایهٔ روایت‌های مکتوب':'')))+'</p></div>'+[0,1].filter(j=>!screenText42(i,j).includes('ثبت نشده')).map((j)=>'<div class="panel42"><h3>'+(j?'سریال حلقه‌های قدرت':'فیلم‌های هابیت و ارباب حلقه‌ها')+'</h3><p class="'+(screens42[i]?.[j]?'':'muted')+'">'+screenText42(i,j)+'</p></div>').join('')+'</section>'
 }
 function momentsBlock42(i){
  const times=moments42[i]||[]
@@ -8460,7 +8466,7 @@ function landExtra44(i){
  const related=[...new Set([...(views43[i]||[]).map(x=>x[0]),...(photoIndex[i]||[]).filter(k=>/نمای فیلم|نمای سریال/.test(photos[k][3]))])]
  const art=photoIndex[i]?.filter(isView)||[]
  const gallery=art.length&&related.length?'<section class="sheet"><h2>کتاب و تصویر متحرک</h2><div class="duet43">'+frame43(i,art.at(-1),'تصویرسازی تفسیری اطلس')+frame43(i,related[0],views43[i]?.[0]?.[1]||esc(photos[related[0]][0]))+'</div></section>':''
- return '<section class="sheet">'+(z?'<h3>تغییرات منطقهٔ '+z.title+'</h3><p class="muted">این رویدادها تاریخ پهنهٔ پیرامون‌اند. مرزهای نقشه شماتیک هستند.</p><ol class="era43"><li>'+z.a+'</li><li>'+z.b+'</li></ol><div class="flow">'+z.ids.map(linkId).join(' ')+'</div>'+(i!==z.home?'<p class="muted">پهنهٔ مرتبط &nbsp; '+linkId(z.home)+'</p>':''):'')+life44(i)+(steps.length?'<h3>در مسیر سفر</h3>'+steps.map(([j,k,n])=>'<p><a class="link" href="#atlas/'+trips[j].map+','+j+','+k+'">'+trips[j].name+' · ایستگاه '+num(k+1)+'</a> &nbsp; '+esc(n)+'</p>').join(''):'')+'</section>'+gallery
+ return '<section class="sheet">'+(z?'<h3>تغییرات منطقهٔ '+z.title+'</h3><ol class="era43"><li>'+z.a+'</li><li>'+z.b+'</li></ol><div class="flow">'+z.ids.map(linkId).join(' ')+'</div>'+(i!==z.home?'<p class="muted">پهنهٔ مرتبط &nbsp; '+linkId(z.home)+'</p>':''):'')+life44(i)+(steps.length?'<h3>در مسیر سفر</h3>'+steps.map(([j,k,n])=>'<p><a class="link" href="#atlas/'+trips[j].map+','+j+','+k+'">'+trips[j].name+' · ایستگاه '+num(k+1)+'</a> &nbsp; '+esc(n)+'</p>').join(''):'')+'</section>'+gallery
 }
 function home44(){
  const html='<section class="explore44"><div><small>اطلس ۴.۱۲ &nbsp; · &nbsp; '+num(ids43.length)+' شخصیت &nbsp; · &nbsp; '+num(placeIds44.length)+' مکان</small><h2>در گذر دوران‌ها</h2><p>یک سال را انتخاب کن و ببین چه کسانی در داستان حضور داشتند.</p><div class="flow">'+[['1,532','تولد الروند'],['2,3319','سقوط نومه‌نور'],['3,3019','جنگ حلقه']].map(([s,t])=>'<a href="#time/'+s.split(',')[0]+'" class="eraLink44" data-year="'+s+'">'+t+'</a>').join('')+'</div></div><a href="#time" aria-label="کاوش در گاه‌شمار">'+img('view44_451')+'</a></section>'
@@ -8688,12 +8694,12 @@ function route(){
  if(page==='kinship')kin45()
  if(page==='actors')actor45()
  if(page==='places'||page==='item')land45()
- main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();recover45(history.state?.snap);finish420()
+ main.dataset.page=page;finish46();finish47();finish48();finish49();finish410();finish411();finish412();AtlasReader413.finish();finish414();finish416();finish417();finish418();finish419();prepare421();recover45(history.state?.snap);finish420();finish421()
 }
 function about45(){
  const h=main.querySelector('h1');if(!h)return
  h.textContent='دربارهٔ اطلس'
- h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۰ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
+ h.insertAdjacentHTML('afterend','<section class="sheet"><h2>نسخهٔ ۴.۲۱ · جهان‌شناسی، سرگذشت‌ها و جنگ‌ها</h2><p>اطلس فارسی و مستقل سرزمین میانه برای مرور کتاب‌ها و اقتباس‌ها. نام‌ها و تصاویر به صاحبان آثار تعلق دارند. پرتره‌های اختصاصی اطلس با هوش مصنوعی ساخته شده‌اند.</p><p>'+num(data.length)+' مدخل · '+num(keys.length)+' تصویر · '+num(charts.length)+' نقشه · '+num(trips.length)+' مسیر</p><a href="#settings" class="link">راهنمای نصب و پشتیبان ←</a></section>')
 }
 
 ;'use strict'

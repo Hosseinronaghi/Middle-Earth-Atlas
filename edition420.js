@@ -127,11 +127,13 @@ function finish420(){
  // Preserve a word being typed while the full index starts up.
  const early=window.quick420
  if(early){
-  delete window.quick420
+  if(early.focused&&page==='home')$('q')?.focus({preventScroll:true})
+  early.stop?.();delete window.quick420
+  if(early.pressed)requestAnimationFrame(()=>$(early.pressed)?.click())
   if(page==='home'&&$('q')&&early.input.value){
    $('q').value=early.input.value
    $('q').dispatchEvent(new Event('input'))
-   if(early.focused)$('q').focus({preventScroll:true})
+   
   }
  }
 }

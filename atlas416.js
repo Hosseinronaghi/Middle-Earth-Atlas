@@ -271,7 +271,7 @@ function finish416(){
  }
  if(page==='people'&&$('full415')){
   const link=$('full415')
-  link.insertAdjacentHTML('afterend','<button type="button" id="fresh416" class="chip" aria-pressed="false">بازنویسی‌های این نسخه · ۷۷</button>')
+  link.insertAdjacentHTML('afterend','<button type="button" id="fresh416" class="chip" aria-pressed="false">سرگذشت‌های تازه · ۱۰۰</button>')
   const fresh=$('fresh416')
   fresh.onclick=()=>{fresh.setAttribute('aria-pressed',fresh.getAttribute('aria-pressed')==='true'?'false':'true');link.setAttribute('aria-pressed','false');show()}
   link.addEventListener('click',()=>{fresh.setAttribute('aria-pressed','false')},true)

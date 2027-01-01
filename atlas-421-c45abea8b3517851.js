@@ -454,9 +454,10 @@ const groups418=[
  ['جهان‌شناسی','cosmos',['cosmos/questions']],
  ['دانشنامه','world',['books','refs','quotes','archive']],
  ['سینما','cinema',['actors','artists']],
+ ['حلقه‌ها','rings',['rings/one','rings/three','rings/seven','rings/nine','rings/other']],
  ['کتابخانهٔ من','saved',['downloads','settings','road']]
 ]
-const names418={people:'همهٔ شخصیت‌ها',places:'مکان‌ها',time:'گاه‌شمار و رویدادها',world:'نژادها، اشیا و سلاح‌ها',cosmos:'فصل‌های جهان‌شناسی','cosmos/questions':'پرسش‌ها و پاسخ‌ها',cinema:'فیلم‌ها و سریال‌ها',saved:'نشان‌ها، یادداشت‌ها و تاریخچه',journeys:'همهٔ مسیرها',wars:'جنگ‌ها و نبردها'}
+const names418={'rings/one':'یگانه','rings/three':'سه حلقهٔ الف‌ها','rings/seven':'هفت حلقهٔ دورف‌ها','rings/nine':'نه حلقهٔ انسان‌ها','rings/other':'دیگر انگشترها',people:'همهٔ شخصیت‌ها',places:'مکان‌ها',time:'گاه‌شمار و رویدادها',world:'نژادها، اشیا و سلاح‌ها',cosmos:'فصل‌های جهان‌شناسی','cosmos/questions':'پرسش‌ها و پاسخ‌ها',cinema:'فیلم‌ها و سریال‌ها',saved:'نشان‌ها، یادداشت‌ها و تاریخچه',journeys:'همهٔ مسیرها',wars:'جنگ‌ها و نبردها'}
 function nav418(expanded=false){
  const active=location.hash.slice(1).split('/')[0]
  const link=(key,name)=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+ico(key.split('/')[0],19)+esc(name||names418[key]||sections[key][0])+'</a>'
@@ -483,7 +484,7 @@ function home418(){
  const paths=main.querySelector('.journeys')
  if(paths)paths.before(node418('h2','سفرها و نقشه‌ها'))
  const shortcuts=node418('div','','short418')
- shortcuts.innerHTML='<a href="#wars">جنگ‌ها و نبردها</a><a href="#journeys">همهٔ مسیرها</a><a href="#saved">کتابخانهٔ من</a>'
+ shortcuts.innerHTML='<a href="#rings">حلقه‌ها</a><a href="#wars">جنگ‌ها و نبردها</a><a href="#journeys">همهٔ مسیرها</a><a href="#saved">کتابخانهٔ من</a>'
  primary.after(shortcuts)
 }
 function node418(tag,text='',cls=''){
@@ -1160,6 +1161,7 @@ function find419(raw,instant=false){
   ranked.push({...r,score})
  }
  intent420(raw,q,rows,push)
+ intent421(raw,q,rows,push,safe)
  const direct=(i,bonus=0)=>push(rows[i],500-bonus)
  const world=i=>push(rows.find(r=>r.url==='cosmos/w'+i),515)
  if(q.includes('حلقه')&&q.includes('تام'))world(21)
@@ -1470,7 +1472,7 @@ function storyList419(){
   const [type,key]=path.split('/')
   return a411(path,type==='item'?data[key][1]:type==='cosmos'?tales413[key].name:type==='journeys'?'سفر '+tours411[key].name:wars414.find(w=>w[0]===key)[2])
  }
- main.innerHTML='<div class="center tales419"><h1>داستان سرزمین میانه</h1><p>از آغاز آردا تا سفر فرودو، به ترتیب زمان</p><div class="flow">'+a411('time','سال‌ها و رویدادها')+a411('people/full','۱۵۰ سرگذشت')+a411('cinema','فیلم‌ها و سریال‌ها')+a411('stories/screen','خلاصهٔ اقتباس‌ها')+'</div>'+story419.map(([age,title,p,links],i)=>'<details class="sheet" '+(i===0&&!protect()?'open':'')+'><summary><small>'+num(i+1)+' · '+age+'</small><strong>'+title+'</strong></summary><p>'+p+'</p><div class="flow">'+links.map(link).join('')+'</div></details>').join('')+'</div>'
+ main.innerHTML='<div class="center tales419"><h1>داستان سرزمین میانه</h1><p>از آغاز آردا تا سفر فرودو، به ترتیب زمان</p><div class="flow">'+a411('time','سال‌ها و رویدادها')+a411('people/full','۲۵۰ سرگذشت')+a411('cinema','فیلم‌ها و سریال‌ها')+a411('stories/screen','خلاصهٔ اقتباس‌ها')+'</div>'+story419.map(([age,title,p,links],i)=>'<details class="sheet" '+(i===0&&!protect()?'open':'')+'><summary><small>'+num(i+1)+' · '+age+'</small><strong>'+title+'</strong></summary><p>'+p+'</p><div class="flow">'+links.map(link).join('')+'</div></details>').join('')+'</div>'
  document.title='داستان سرزمین میانه | اطلس'
 }
 function path419(t){

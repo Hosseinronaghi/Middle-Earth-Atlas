@@ -83,7 +83,7 @@ function parallel417(e){
  }).join('')+'</details>'
 }
 const repository417='https://github.com/Hosseinronaghi/Middle-Earth-Atlas'
-const embedded417={v:'4.20',date:'2027-01-01',sizes:[283,289]}
+const embedded417={v:'4.21',date:'2027-01-01',sizes:[283,289]}
 let latest417=embedded417,loading417=false
 function linkSet417({v,date,sizes}){
  const tag='v'+v+'.0',url=repository417+'/releases/download/'+tag+'/Middle-Earth-Atlas-'+v

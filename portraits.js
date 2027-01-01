@@ -37,7 +37,6 @@ function prepareFaces(){
  for(const k of atlasKeys){
   const i=atlasFaces[k],gallery=photoIndex[i]||[]
   photoIndex[i]=[...new Set([k,...(i===269?['zb42_0']:[]),...gallery])]
-  mediaTerms[k]+=' '+clean([artFolder(i),bookOf(i),aliases[i]||'',bios[i]?.[0]||'',atlasMark].join(' '))
  }
 }
 const chooseCategory=(k,group)=>{
