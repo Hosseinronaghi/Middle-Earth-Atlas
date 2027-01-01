@@ -48,7 +48,7 @@ function intent421(raw,q,rows,push,safe){
 }
 function prepare421(){
  if(page!=='item'||protect())return
- const id=+location.hash.split('/')[1]
+ const id=+atlasRoute.hash.split('/')[1]
  if(!bios[id])return
  const root=main.querySelector('.center'),pad=root?.querySelector('article.card .pad'),gallery=root?.querySelector('.gallery47'),button=root?.querySelector('.open48')
  if(!pad||!gallery||!button)return
@@ -91,7 +91,7 @@ function prepare421(){
 }
 function finish421(){
  warMap421()
- if(page==="item")ringLink421(+location.hash.split("/")[1])
+ if(page==="item")ringLink421(+atlasRoute.hash.split("/")[1])
  const actions=main.querySelector('.actions421'),jump=main.querySelector('.jump420')
  if(actions&&jump)actions.prepend(jump)
  if(page==='item'){
@@ -120,7 +120,7 @@ const pendingImages421=new Set()
 function recoverImage421(im){
  if(!im.isConnected){pendingImages421.delete(im);return}
  if(!navigator.onLine||!im.dataset.original421)return
- const u=new URL(im.dataset.original421,location.href);u.searchParams.set('refresh',Date.now())
+ const u=new URL(im.dataset.original421,document.baseURI);u.searchParams.set('refresh',Date.now())
  im.src=u.href
 }
 document.addEventListener('error',e=>{

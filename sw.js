@@ -1,5 +1,5 @@
 'use strict'
-importScripts('./assets.js?v=4230')
+importScripts('./assets.js?v=4240')
 const base=self.registration.scope,prefix='middle-earth-'+base+'-'
 const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||f==='img/48r.webp'||f==='thumb/48r.webp')
@@ -20,7 +20,7 @@ async function put(c,f){
    ? new Response(PAGES[f],{headers:{"Content-Type":"text/html;charset=utf-8"}})
    : Object.prototype.hasOwnProperty.call(bundledIcons,f)
    ? new Response(Uint8Array.from(atob(bundledIcons[f]),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png'}})
-   : await fetch(url,{cache:f.startsWith('atlas-423-')?'force-cache':'default',credentials:'same-origin'})
+   : await fetch(url,{cache:f.startsWith('atlas-424-')?'force-cache':'default',credentials:'same-origin'})
  if(!res.ok||res.redirected||res.status!==200)throw Error(f)
  const b=await res.clone().arrayBuffer()
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)
@@ -118,6 +118,14 @@ self.addEventListener('fetch',e=>{
  const r=e.request
  if(r.method!=='GET'||!r.url.startsWith(base))return
  const path=pathOf(r.url)
+ // Serve the same versioned shell offline without precaching thousands of copies.
+ const dir=path.replace(/index[.]html$/,'')
+ if(r.mode==='navigate'&&dir&&ROUTES424.includes(dir)){
+  const shell=PAGES['index.html'].replace('<base href="./"', '<base href="'+'../'.repeat(dir.split('/').length-1)+'"')
+   .replace('data-atlas-page="home"','data-atlas-page="nested"')
+  e.respondWith(new Response(shell,{headers:{'Content-Type':'text/html;charset=utf-8'}}))
+  return
+ }
  const f=r.mode==='navigate'?(!path?'index.html':path==='review'?'review.html':path):path
  if(!inventory.has(f))return
  e.respondWith((async()=>{

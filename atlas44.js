@@ -249,6 +249,7 @@ function timeline44(sub=''){
  let max=6
  const tab=(label,j)=>'<a class="chip '+(a===j?'active':'')+'" href="#time'+(who>=0?'/i'+who+(j===-1?'':','+j):j===-1?'':'/'+j)+'">'+label+'</a>'
  main.innerHTML='<div class="center"><div class="line"><h1>گاه‌شمار آردا</h1><a class="link" href="#time">از آغاز</a></div><div class="flow picks">'+tab('همه',-1)+timeNames44.map(tab).join('')+'</div>'+(who>=0?'<p>رویدادهای مرتبط با '+linkId(who)+' <a class="chip" href="#time'+(a<0?'':'/'+a)+'">حذف این فیلتر ×</a></p>':'')+'<div class="mapTools second"><input type="search" id="when" placeholder="سال، مکان یا شخصیت"><select id="eventKind" aria-label="نوع رویداد"><option value="">همهٔ رویدادها</option><option>سفر</option>'+[...new Set(times44.map(e=>e.cat))].map(t=>'<option>'+t+'</option>').join('')+'</select></div><div id="watch44"></div><p id="totalTime"></p><div class="timeline" id="chron"></div><button class="pill" id="more44">موارد بیشتر</button></div>'
+ if(focus<0&&who<0&&a>=0&&a<5)eraIntro424(a)
  const pass48=focus>=0?()=>true:calendarTools48(a)
  const render=()=>{
   const q=clean(asFa($('when').value.trim())),t=$('eventKind').value,y=Number(asDigits(q))

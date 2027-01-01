@@ -157,8 +157,8 @@ function init416(){
  const hide=()=>{clearTimeout(timer);preview.hidden=true}
  const reveal=e=>{
   if(protect()||box.open||!matchMedia('(hover:hover)').matches)return
-  const a=e.target.closest('a[href^="#item/"]')
-  const id=a&&/^#item\/(\d+)$/.exec(a.hash)?.[1],d=data[id]
+  const a=e.target.closest('a[href^="#item/"],a[data-route424^="#item/"]')
+  const id=a&&/^#item\/(\d+)$/.exec(atlasRoute.link(a))?.[1],d=data[id]
   if(!d||!['شخصیت','مکان'].includes(d[0])||a.closest('.card .pad,.dock45,.term418,dialog'))return
   hide()
   timer=setTimeout(()=>{
@@ -188,7 +188,7 @@ function navigation416(){
   toc.scrollIntoView({block:'start'})
  }
  bar.prepend(b)
- const sub=location.hash.split('/')[1]
+ const sub=atlasRoute.hash.split('/')[1]
  if(page==='cosmos'&&chapters416[sub?.slice(1)]){
   const glossary=[
    ['ائا','جهانِ آفریده‌شده که زمان و آردا را در بر می‌گیرد.','w1'],
@@ -215,7 +215,7 @@ function navigation416(){
  }
 }
 function finish416(){
- const sub=location.hash.split('/')[1]||''
+ const sub=atlasRoute.hash.split('/')[1]||''
  const head=main.querySelector('.entryTitle')
  if(page==='item'&&head){
   const pad=head.parentElement,tab=main.querySelector('.tabs45')

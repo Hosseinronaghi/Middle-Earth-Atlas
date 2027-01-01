@@ -127,7 +127,7 @@ const atlasLinks422={
 }
 function finish422(){
  if(protect())return
- const [,sub]=location.hash.split('/'),id=Number(sub)
+ const [,sub]=atlasRoute.hash.split('/'),id=Number(sub)
  const box=main.querySelector('.center,.war415,.tr-read,.tr-root')||main
  if(page==='item'){
   const family=main.querySelector('.family422')

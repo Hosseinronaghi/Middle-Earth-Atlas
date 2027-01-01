@@ -26,7 +26,7 @@ function compare(sub){
  main.innerHTML='<div class="center"><h1>مقایسهٔ شخصیت‌ها</h1><p class="muted">دو نفر را انتخاب کن. سریال و فیلم‌ها روایت‌های مستقلی دارند.</p><div class="flow picks">'+[0,1,2,3,9].map(i=>'<a class="chip '+(i===a?'active':'')+'" href="#compare/'+i+','+(b===i?a:b)+'">'+data[i][1]+'</a>').join('')+'</div><div class="duo">'+select(a,1)+select(b,2)+'</div><div class="matrix">'+row('پرونده',i=>linkId(i)+'<small dir="ltr">'+data[i][2]+'</small>')+works.slice(0,3).map((w,j)=>row(w+' · '+(j?'دوران سوم':'دوران دوم'),i=>{
  let k=i+['r','h','l'][j],act=cast[i]?.[j];return (photos[k]?'<button onclick="openPic(\''+k+'\','+i+')">'+img(k)+'</button>':'')+(act|| (data[i][3].split('،').includes(w)?'ذکر در اثر':'اطلاعاتی ثبت نشده'))
  })).join('')+row('دوره و روایت',i=>cast[i]?.[3]||data[i][3])+row('نقش و پیوندها',i=>data[i][4])+'</div></div>'
- for(let k of [1,2])$('c'+k).onchange=()=>{let x=+$('c1').value,y=+$('c2').value;if(x===y){x=b;y=a}location.hash='compare/'+x+','+y}
+ for(let k of [1,2])$('c'+k).onchange=()=>{let x=+$('c1').value,y=+$('c2').value;if(x===y){x=b;y=a}atlasRoute.hash='compare/'+x+','+y}
 }
 features.compare=['مقایسه','بازیگران و تفاوت روایت‌ها','M3 5h7v14H3zM14 5h7v14h-7z',compare]
 const families=[

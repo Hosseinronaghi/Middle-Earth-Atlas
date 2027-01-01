@@ -50,7 +50,7 @@ function map411(){
  if(!aside)return
  main.querySelector('.heading')?.after(Object.assign(document.createElement('div'),{className:'flow maplinks411',innerHTML:a411('journeys','همهٔ مسیرها')+(t?a411('journeys/'+t.id,'جزئیات سفر'):'')}))
  if(!t)return
- const k=Number(location.hash.split(',')[2])||0
+ const k=Number(atlasRoute.hash.split(',')[2])||0
  if(t.steps[k])update412({[t.key]:k,['best-'+t.id]:Math.max(k,shelf411['best-'+t.id]||0),'recent-0':t.id})
  const el=aside.querySelector('.focus')
  const summary=main.querySelector('.tour45')
@@ -70,14 +70,14 @@ function map411(){
 function finish411(){
  if(page==='atlas')map411()
  if(page==='item'&&!protect()){
-  const i=+location.hash.split('/')[1],life=main.querySelector('.part45 .body47')
+  const i=+atlasRoute.hash.split('/')[1],life=main.querySelector('.part45 .body47')
   const links=journeyLinks411(tours411.filter(t=>t.party.includes(i)))
   if(life&&links)life.insertAdjacentHTML('beforeend',flow411(links,'سفرهای مرتبط'))
   const roles=main.querySelectorAll('.part45 .body47')[2]
   if(roles)roles.insertAdjacentHTML('afterbegin',flow411(filmLinks411(i),'در سینما و تلویزیون'))
  }
  if(page==='actors'&&main.querySelector('.actor43')){
-  const k=location.hash.split('/')[1]
+  const k=atlasRoute.hash.split('/')[1]
   const orig={"0.10": "https://commons.wikimedia.org/wiki/File:John_Rhys-Davies_NASA_2025.jpg", "spence": "https://commons.wikimedia.org/wiki/File:Bruce_Spence_Photograph.jpg"}
   if(orig[k])main.querySelector('.actor43 small').insertAdjacentHTML('afterend',ext(orig[k],'اصل تصویر و مجوز'))
   main.querySelector('.actor43').insertAdjacentHTML('afterend',flow411(filmLinks411(-1,k),'آثار این هنرمند'))

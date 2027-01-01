@@ -77,7 +77,7 @@ function tree48(){
  const button=document.createElement('button');button.className='link';button.textContent='مرکز روی فرد انتخابی'
  $('fitTree').after(button)
  button.onclick=()=>{
-  const node=nodes.find(n=>n.getAttribute('href')===location.hash)||nodes[0]
+  const node=nodes.find(n=>atlasRoute.link(n)===atlasRoute.hash)||nodes[0]
   if(!node)return
   const b=node.getBoundingClientRect(),r=wrap.getBoundingClientRect()
   wrap.scrollLeft+=b.left+b.width/2-r.left-r.width/2
@@ -188,10 +188,10 @@ function finish48(){
  if(page==='tree')tree48()
  if(page==='home'){
   const j=main.querySelector('.journeys')
-  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۲۳ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
+  if(j)j.insertAdjacentHTML('beforebegin','<section class="new48"><div class="line"><h2>از میان سرگذشت‌ها</h2><a href="#road" class="link">نسخهٔ ۴.۲۴ ←</a></div><div class="short48">'+[[10,'فرودو'],[24,'سم'],[21,'آراگورن'],[11,'لگولاس']].map(([i,t])=>'<a href="#item/'+i+'">'+img('face'+i,t)+'<span>'+t+'</span></a>').join('')+'</div><small>پرتره‌های هنری با هوش مصنوعی</small></section>')
  }
  if(page==='item'&&!protect()){
-  const id=+location.hash.split('/')[1]
+  const id=+atlasRoute.hash.split('/')[1]
   if(data[id]&&!bios[id]&&forItem44.has(id)&&!main.querySelector('a[href="#time/i'+id+'"]'))main.querySelector('.card .pad')?.insertAdjacentHTML('beforeend','<a class="chip" href="#time/i'+id+'">گاه‌شمار این مدخل ←</a>')
  }
  if(page==='time')for(const e of main.querySelectorAll('.calendar48 select'))e.addEventListener('change',()=>memo45())

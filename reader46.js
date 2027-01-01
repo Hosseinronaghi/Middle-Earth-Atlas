@@ -127,8 +127,8 @@ function finish46(){
    panel.append(steps);vp.after(panel)
   }
  }
- if(page==='item'&&[576,588,606].includes(+location.hash.split('/')[1])){
-  const i=+location.hash.split('/')[1]
+ if(page==='item'&&[576,588,606].includes(+atlasRoute.hash.split('/')[1])){
+  const i=+atlasRoute.hash.split('/')[1]
   const msg={576:'آردا تمام جهان را در بر می‌گیرد و به یک نقطه روی نقشه محدود نیست.',588:'آلمارن جزیره‌ای در دریاچهٔ بزرگ پیش از دگرگونی آردا بود. نقشه‌های دوران بعد جای دقیق آن را نشان نمی‌دهند.',606:'تول این گائورهوت نام مینِس تیریتِ فینرود روی جزیرهٔ تول سیریون پس از تصرف سائورون است. آن را با شهر گوندور اشتباه نگیرید.'}
   main.querySelector('.entryTitle')?.insertAdjacentHTML('afterend','<p class="note45">'+msg[i]+' <a class="link" href="#atlas">مرور نقشه‌ها ←</a></p>')
  }

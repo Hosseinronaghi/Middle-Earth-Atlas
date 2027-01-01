@@ -105,7 +105,7 @@ function bindDesk43(){
 actions.delete43=b=>{if(confirm('پوشه حذف شود؟ نشان‌ها و یادداشت‌ها باقی می‌مانند.')){desk43.folders.splice(+b.dataset.j,1);write43();bookmarks()}}
 function forget43(){desk43.history=[];write43();lastRead=[];savePref('recent',[])}
 actions.clearHistory43=()=>{forget43();bookmarks()}
-actions.random43=()=>location.hash='item/'+ids43[Math.floor(Math.random()*ids43.length)]
+actions.random43=()=>atlasRoute.hash='item/'+ids43[Math.floor(Math.random()*ids43.length)]
 function today43(){
  const d=new Date(),i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%data.length
  return '<section class="today43"><a href="#item/'+i+'"><small>مدخل امروز</small><b>'+data[i][1]+'</b></a><button class="pill" data-action="random43">شخصیت تصادفی</button></section>'

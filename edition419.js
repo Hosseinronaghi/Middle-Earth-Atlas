@@ -598,7 +598,7 @@ document.addEventListener('keydown',e=>{
  }
 })
 function finish419(){
- const sub=location.hash.split('/')[1]
+ const sub=atlasRoute.hash.split('/')[1]
  if(page==='home'){
   instant419()
   main.querySelector('.short418')?.insertAdjacentHTML('afterbegin','<a href="#stories">داستان به ترتیب زمان</a>')

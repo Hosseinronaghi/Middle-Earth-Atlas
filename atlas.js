@@ -116,8 +116,8 @@ function atlas(sub){
  <div class="focus"><a href="#item/${current}">${trip?num(k+1)+' · ':''}${geoName(current,m)} <svg class="go45" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 5 L8 12 L15 19"/></svg></a><p>${trip?stops[k][1]:data[current][4]}</p></div>
  ${trip?'<div class="line steps">'+(k?'<a class="pill" href="'+jump(k-1)+'">قبلی</a>':'<span></span>')+num(k+1)+' از '+num(stops.length)+'<a class="pill" href="'+jump((k+1)%stops.length)+'">'+(k===stops.length-1?'از ابتدا':'بعدی')+'</a></div>':''}
  <div class="waypoints">${(trip?stops:chart.points).map(([id],j)=>'<a class="'+((trip?j===k:id===current)?'here':'')+'" href="'+(trip?jump(j):'#atlas/'+m+',-1,0,'+id)+'"><b>'+num(j+1)+'</b>'+geoName(id,m)+'</a>').join('')}</div></aside></div>`
- $('regionPick').onchange=e=>{location.hash='atlas/'+e.target.value+',-1'}
- $('journey').onchange=e=>{let id=+e.target.value;location.hash='atlas/'+(trips[id]?.map??m)+','+id+',0'}
+ $('regionPick').onchange=e=>{atlasRoute.hash='atlas/'+e.target.value+',-1'}
+ $('journey').onchange=e=>{let id=+e.target.value;atlasRoute.hash='atlas/'+(trips[id]?.map??m)+','+id+',0'}
  let vp=$('viewport'),svg=$('terrain')
  function size(){
   let width=zoom===0?vp.clientWidth:Math.max(vp.clientWidth,(vp.clientWidth>680?vp.clientWidth:Math.min(840,vp.clientWidth*2.05))*zoom)

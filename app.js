@@ -33,7 +33,7 @@ function home(){
  document.querySelector('.journeys').insertAdjacentHTML('afterend','<a class="faceIntro" href="#archive/portraits"><div><small>نگارخانهٔ اطلس</small><strong>چهره‌های اطلس</strong><span>' + num(atlasKeys.length) + ' پرترهٔ ساخته‌شده با هوش مصنوعی ←</span></div><div class="medallions">'+[209,134,233].map(i=>img(portraitKey(i))).join('')+'</div></a>')
  document.querySelector('.faceIntro').insertAdjacentHTML('beforebegin','<a class="views42" href="#archive/views">'+img('land'+land42[1])+'<div><small>مناظر اطلس</small><strong>چشم‌اندازهای سرزمین میانه</strong><span>' + num(keys.filter(isView).length) + ' تصویرسازی با هوش مصنوعی ←</span></div></a>')
  document.querySelector('.views42').insertAdjacentHTML('beforebegin','<a class="release43" href="#actors"><div><small>نسخهٔ ۴.۱۲</small><strong>چهره‌ها و نقش‌ها</strong><span>'+num(Object.keys(actors43).length)+' بازیگر و نقش‌هایشان ←</span></div><div>'+face43("0.12")+face43("6.0")+'</div></a>'+today43())
- home44();resumeBox();$('start').onsubmit=e=>{e.preventDefault();location.hash='search/'+encodeURIComponent($('q').value)}
+ home44();resumeBox();$('start').onsubmit=e=>{e.preventDefault();atlasRoute.hash='search/'+encodeURIComponent($('q').value)}
  let suggest=$('instant');$('start').after(suggest)
  $('q').oninput=()=>{let q=clean($('q').value);suggest.replaceChildren();if(!q)return
  suggest.innerHTML=matches(q).slice(0,4).map(i=>'<a href="'+anchor(i)+'">'+data[i][1]+' · '+data[i][2]+(twins46[i]?' · '+twins46[i]:'')+'</a>').join('')+'<button class="link" id="more">جست‌وجو در همهٔ بخش‌ها ←</button>'
@@ -154,7 +154,7 @@ function detail(i){
  links.delete(i)
  main.innerHTML='<div class="center"><div class="line" style="margin-top:0"><button class="link" onclick="goBack()">بازگشت</button><small>'+data[i][0]+'</small></div>'+card(i,true)+entry43(i)+'<div class="flow picks">'+(data[i][0]==='شخصیت'?'<a class="pill" href="#compare/'+i+','+(i===1?0:1)+'">مقایسه</a>':'')+familyLinks(i)+mapLinks(i)+readingLinks(i)+'</div>'+dossier(i)+loreView(i)+panelPhotos(i)+(links.size?'<div class="line"><h2>پیوندهای مرتبط</h2></div><div class="flow">'+[...links].map(x=>'<a class="chip" href="'+anchor(x)+'">'+data[x][1]+'</a>').join('')+'</div>':'')+(chapters.length?'<div class="line"><h2>در داستان‌ها</h2></div>'+chapters.map(j=>story(j)).join(''):'')+quotes.map((q,j)=>q[1]===i?quote(j):'').join('')+'</div>'
 }
-function goBack(){if(history.state?.inside)history.back();else location.hash='home'}
+function goBack(){if(history.state?.inside)history.back();else atlasRoute.hash='home'}
 function arrange45(){
  for(const dd of main.querySelectorAll('.dossier dd')){
   if(dd.children.length>1&&Array.from(dd.childNodes).every(n=>n.nodeType===3?!n.textContent.trim():n.matches?.('a.chip')))dd.classList.add('lattice45')
@@ -162,8 +162,8 @@ function arrange45(){
 }
 function draw45(){
  main.classList.remove('comparing45')
- closeMenu();if(!/^#atlas(?:\/|$)/.test(location.hash))main.classList.remove("fullmap");if(box.open)box.close()
- let [k,sub]=location.hash.slice(1).split('/');let sameMap=page==='atlas'&&k==='atlas',oldY=scrollY;page=titles.includes(k)||['item','search'].includes(k)?k:'home'
+ closeMenu();if(!/^#atlas(?:\/|$)/.test(atlasRoute.hash))main.classList.remove("fullmap");if(box.open)box.close()
+ let [k,sub]=atlasRoute.hash.slice(1).split('/');let sameMap=page==='atlas'&&k==='atlas',oldY=scrollY;page=titles.includes(k)||['item','search'].includes(k)?k:'home'
  $('nav').innerHTML=['home','people','actors','atlas','compare','network','tree','time','world','places','books','refs','stories','quotes','archive','saved','settings','road'].map(t=>'<a class="'+(page===t?'active':'')+'" href="#'+t+'">'+sections[t][0]+'</a>').join('')
 
  scrollTo(0,0);document.title=(sections[page]?.[0]||'جست‌وجو')+' | اطلس سرزمین میانه'
@@ -188,4 +188,5 @@ function draw45(){
  if(!protect()&&page==='stories'&&sub&&$('s'+sub)){$('s'+sub).open=true;$('s'+sub).scrollIntoView()}
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(el)actions[el.dataset.action]?.(el)})
+atlasRoute=routes424();atlasRoute.start();
 if(window.quick420)window.quick420.focused=document.activeElement===window.quick420.input;reindex();buildIndexes();boot();migrate411();init45();index416();timeIndex416();calendar417();init416();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()

@@ -156,7 +156,7 @@ function lens414(i,ep=false){
 }
 function finish414(){
  finish415()
- const sub=location.hash.split('/')[1]
+ const sub=atlasRoute.hash.split('/')[1]
  if(page==='item'&&!protect()){
   const i=+sub,target=main.querySelector('.card .pad')
   target?.insertAdjacentHTML('beforeend',warLinks414(i===1030?891:i))

@@ -128,19 +128,33 @@ const groups418=[
  ['کتابخانهٔ من','saved',['downloads','settings','road']]
 ]
 const names418={'rings/one':'یگانه','rings/three':'سه حلقهٔ الف‌ها','rings/seven':'هفت حلقهٔ دورف‌ها','rings/nine':'نه حلقهٔ انسان‌ها','rings/other':'دیگر انگشترها',people:'همهٔ شخصیت‌ها',places:'مکان‌ها',time:'گاه‌شمار و رویدادها',world:'نژادها، اشیا و سلاح‌ها',cosmos:'فصل‌های جهان‌شناسی','cosmos/questions':'پرسش‌ها و پاسخ‌ها',cinema:'فیلم‌ها و سریال‌ها',saved:'نشان‌ها، یادداشت‌ها و تاریخچه',journeys:'همهٔ مسیرها',wars:'جنگ‌ها و نبردها'}
+function short424(key,label){
+ return ({ethics:'شخصیت‌شناسی',philosophy:'فلسفه و اندیشه'})[key]||label
+}
 function nav418(expanded=false){
- const active=location.hash.slice(1).split('/')[0]
- const link=(key,name)=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+ico(key.split('/')[0],19)+esc(name||names418[key]||sections[key][0])+'</a>'
+ const current=atlasRoute.hash.slice(1),active=current.split('/')[0]
+ const link=(key,name)=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+ico(key.split('/')[0],19)+esc(name||names418[key]||sections[key][0])+'</a>'
  return groups418.map(([label,key,more])=>{
   const links=more.map(k=>link(k)).join('')
   if(expanded)return '<section class="exploreGroup45"><h2>'+label+'</h2><div>'+link(key)+links+'</div></section>'
-  return '<div class="nav418">'+link(key,label)+'<button type="button" aria-label="زیرمجموعه‌های '+label+'" aria-expanded="'+more.includes(active)+'" aria-controls="sub418-'+key+'">⌄</button><div id="sub418-'+key+'" '+(more.includes(active)?'':'hidden')+'>'+links+'</div></div>'
+  const name=short424(key,label),wide=['ethics','philosophy'].includes(key)
+  const open=more.includes(current)&&(!wide||innerWidth<1120)
+  let panel=links
+  if(wide){
+   const parts=key==='ethics'?[
+    ['انتخاب و رفتار',['good','fallible','grey','evil']],
+    ['تغییر مسیر',['fallen','redeemed']],
+    ['اختیار و شواهد',['bound','free','unknown']]
+   ]:null
+   panel='<div class="head424">'+link(key,key==='ethics'?'همهٔ گرایش‌ها':'همهٔ فصل‌ها')+'</div><div class="columns424">'+(parts?parts.map(([t,ids])=>'<section><h3>'+t+'</h3>'+ids.map(id=>link(key+'/'+id)).join('')+'</section>').join(''):links)+'</div>'
+  }
+  return '<div class="nav418'+(wide?' wide424':'')+(current!==key&&active===key?' current424':'')+'">'+link(key,name)+'<button type="button" aria-label="زیرمجموعه‌های '+name+'" aria-expanded="'+open+'" aria-controls="sub418-'+key+'">⌄</button><div id="sub418-'+key+'" '+(open?'':'hidden')+'>'+panel+'</div></div>'
  }).join('')
 }
 function home418(){
  const primary=main.querySelector('.primary45')
  if(!primary)return
- primary.innerHTML=[...groups418.slice(0,2),groups418[6],['جنگ‌ها','wars'],...groups418.slice(2,6),...groups418.slice(-2)].map(([name,k])=>'<a href="#'+k+'">'+ico(k,22)+name+'</a>').join('')
+ primary.innerHTML=[...groups418.slice(0,2),groups418[6],['جنگ‌ها','wars'],...groups418.slice(2,6),...groups418.slice(-2)].map(([name,k])=>'<a href="#'+k+'">'+ico(k,22)+short424(k,name)+'</a>').join('')
  main.querySelector('.exploreGroup45')?.remove()
  main.querySelector('.new48 .line a')?.remove()
  const dl=main.querySelector('.delivery417')
@@ -198,7 +212,7 @@ function simplify418(root){
  if(heading){
   const nav=root.querySelector('.tr-nav')
   nav.replaceChildren(Object.assign(node418('a','جهان‌شناسی'),{href:'#cosmos'}))
-  nav.append(node418('span','فصل '+num(+location.hash.split('/')[1].slice(1))+' از ۴۵'))
+  nav.append(node418('span','فصل '+num(+atlasRoute.hash.split('/')[1].slice(1))+' از ۴۵'))
   heading.replaceWith(heading.querySelector('h1'))
  }
  const first=$('tr-p0')
@@ -418,7 +432,7 @@ function event418(){
  control.append(node418('summary','جست‌وجو در گاه‌شمار'))
  for(const e of [...root.children])if(!e.contains(head)&&e!==$('chron')&&e!==$('more44'))control.append(e)
  root.append(control)
- const n=+location.hash.split('/')[1].slice(1)
+ const n=+atlasRoute.hash.split('/')[1].slice(1)
  const e=times44[merged47[n]??n]
  const i=e?.ids.find(i=>fields416[i])
  if(i!=null&&entry.querySelector('.battle415')){
@@ -468,7 +482,7 @@ function makeGlossary418(){
 function annotate418(root){
  const seen=new WeakMap()
  const {map,re}=glossary418||(glossary418=makeGlossary418())
- const self=location.hash.split('/').slice(0,2).join('/')
+ const self=atlasRoute.hash.split('/').slice(0,2).join('/')
  for(const p of root.querySelectorAll('p,.facts418 dd')){
   if(p.closest('.tr-source,.tools416,.related,.media42,.story,dialog,.portrayals43,.note46,.fronts415')||p.children.length)continue
   const s=p.textContent
@@ -514,7 +528,7 @@ function preview418(e){
 }
 document.addEventListener('click',preview418)
 function finish418(){
- const sub=location.hash.split('/')[1]
+ const sub=atlasRoute.hash.split('/')[1]
  document.querySelector('dialog.preview418')?.close()
  if(page==='home'){
   home418()

@@ -5,10 +5,10 @@ function finish412(){
  if(page==='home'&&!protect())resume412()
  if(page==='actors'){
   artists412()
-  const a=actors43[location.hash.split('/')[1]]
+  const a=actors43[atlasRoute.hash.split('/')[1]]
   if(a)main.querySelector('.actor43')?.insertAdjacentHTML('afterend',flow411(credits412(a[1]).map(([j])=>a411('cinema/'+films411[j].key,titles412(j))).join(''),'دیگر آثار'))
  }
- if(page==='item'&&!protect()&&+location.hash.split('/')[1]===1030){
+ if(page==='item'&&!protect()&&+atlasRoute.hash.split('/')[1]===1030){
   main.querySelector('.card .pad')?.insertAdjacentHTML('beforeend','<p>'+a411('cinema/rohirrim','جنگ روهیریم · ۲۰۲۴','link')+'<br>صداپیشه · '+personLink412('Gaia Wise')+'</p>')
  }
  const q=$('lookup411')
@@ -25,7 +25,7 @@ function finish412(){
   const cur=main.querySelector('.focus'),vp=$('viewport'),steps=main.querySelector('.steps')
   if(cur&&vp&&steps){
    const top=document.createElement('div');top.className='current412';if(innerWidth<=740&&main.querySelector('.heading'))main.querySelector('.heading').after(top);else vp.before(top);top.append(cur,steps)
-   const r=tours411[$('journey').value],k=+location.hash.split(',')[2]||0
+   const r=tours411[$('journey').value],k=+atlasRoute.hash.split(',')[2]||0
    if(r&&r.stations[k]){
     const best=shelf411['best-'+r.id]
     cur.insertAdjacentHTML('beforeend','<small> '+(best===r.steps.length-1?'✓ به مقصد رسیده‌اید':'بیشترین پیشرفت · '+num((best||0)+1)+' از '+num(r.steps.length))+'</small>')
@@ -34,7 +34,7 @@ function finish412(){
   }
  }
  if(page==='item'&&!protect()){
-  const i=Number(location.hash.split('/')[1]),bodies=main.querySelectorAll('.part45 .body47')
+  const i=Number(atlasRoute.hash.split('/')[1]),bodies=main.querySelectorAll('.part45 .body47')
   if(!bios[i])return
   const roles=otherRoles412(i)
   if(roles)bodies[2]?.insertAdjacentHTML('afterbegin','<section class="sheet"><h3>بازیگران و صداپیشگان دیگر آثار</h3><div class="names411">'+roles+'</div></section>')
@@ -46,11 +46,11 @@ function finish412(){
   }).join('')+'</ol></details>')
  }
  if(page==='refs'){
-  const c=location.hash.split('/')[1]
+  const c=atlasRoute.hash.split('/')[1]
   if(c==='WAR412'||/^TV412[123]$/.test(c||''))main.querySelector('h1')?.insertAdjacentHTML('afterend',c==='WAR412'?a411('cinema/rohirrim',titles412(7)):a411('cinema/s'+c.at(-1),sourceLabel42(c)))
  }
  if(page==='journeys'){
-  const id=location.hash.split('/')[1],r=tours411[id]
+  const id=atlasRoute.hash.split('/')[1],r=tours411[id]
   if(r&&r.stations){
    const list=main.querySelector('.steps411')
    list?.insertAdjacentHTML('afterend',flow411([...(r.episodes||[]).map(n=>a411('cinema/ep'+n,'حلقه‌های قدرت · '+works43[6+episodes47[n-1].s]+' · قسمت '+num(episodes47[n-1].j+1))),...(r.otherFilms||[]).map(j=>a411('cinema/'+films411[j].key,titles412(j)))].join(''),'اقتباس مرتبط'))
