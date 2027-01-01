@@ -31,7 +31,7 @@ const AtlasReader413=(()=>{
  }
  function catalog(w,mask){
   document.title=(w?'جهان‌شناسی':'داستان ۱۵۰ شخصیت')+' | اطلس سرزمین میانه'
-  main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۳۰ فصل':'۱۵۰ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
+  main.innerHTML='<div class="tr-root">'+nav(w)+questionsLink415()+'<div class="tr-intro"><small>کتابخانهٔ اطلس　/　'+(w?'۴۵ فصل':'۱۵۰ شخصیت')+'</small><h1>'+(w?'جهان‌شناسی آردا':'داستان شخصیت‌ها')+'</h1><p>'+(w?'از آفرینش جهان تا پایان جنگ حلقه، بر پایهٔ روایت کتاب‌ها و دست‌نوشته‌های تالکین.':'از سرگذشت هر شخصیت به نقش او در داستان دیگران برسید. متن‌ها پایان داستان را آشکار می‌کنند.')+'</p></div><div class="tr-bar"><input type="search" aria-label="جست‌وجو در متن" id="tr-find" placeholder="'+(w?'جست‌وجو در فصل‌ها':'نام، لقب یا بخشی از روایت')+'">'+(w?'':'<select id="tr-filter" aria-label="گروه داستان‌ها"><option value="6">همهٔ گروه‌ها</option>'+groups.slice(0,5).map((g,j)=>'<option value="'+j+'">'+g+'</option>').join('')+'</select>')+'</div><div class="tr-line"><span id="tr-stat" aria-live="polite"></span><button type="button" id="tr-reset">پاک کردن فیلترها</button></div><div id="tr-list"></div>'+(w&&!mask?tree():'')+'<p class="tr-foot">بازگویی مستقل فارسی بر پایهٔ آثار جی. آر. آر. تالکین و متون تدوین‌شده به کوشش کریستوفر تالکین. عنوان‌های فارسی برای راهنمایی خواننده‌اند. تصویرها از مجموعهٔ تصویرسازی اطلس‌اند.</p></div>'
   const field=document.getElementById('tr-find'),cat=document.getElementById('tr-filter'),reset=document.getElementById('tr-reset')
   field.value=w?wq:state.text;if(cat)cat.value=String(state.cat)
   function draw(){
@@ -89,7 +89,7 @@ const AtlasReader413=(()=>{
  function finish(){
   if(page==='people'||page==='stories'&&!main.querySelector('.tr-root')){
    const h=main.querySelector('h1')
-   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(location.hash==='#people/full')+'">دارای سرگذشت مفصل · ۱۵۰</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
+   h?.insertAdjacentHTML('afterend','<div class="flow picks">'+(page==='people'?'<button type="button" id="full415" class="chip" aria-pressed="'+(location.hash==='#people/full')+'">با سرگذشت چندبخشی · ۱۵۰</button>':'<a class="chip" href="#people">شخصیت‌ها</a>')+'<a class="chip" href="#cosmos">جهان‌شناسی</a><a class="chip" href="#cosmos/questions">رازها و پرسش‌ها</a></div>')
    if(location.hash==='#people/full')show()
   }
   if(page==='atlas'&&innerWidth<=740&&document.getElementById('viewport')&&!main.querySelector('.map413')){
@@ -137,8 +137,8 @@ const AtlasReader413=(()=>{
 })()
 
 if(typeof features!=='undefined'){
- features.cosmos=['جهان‌شناسی','۳۰ فصل از آفرینش تا پایان دوران‌ها','M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2',sub=>{
+ features.cosmos=['جهان‌شناسی','۴۵ فصل از آفرینش تا پایان دوران‌ها','M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2',sub=>{
    if(sub==='questions'){questions415();return}
-   AtlasReader413.route(/^w(?:[1-9]|[12][0-9]|30)$/.test(sub||'')?sub:'cosmos',protect())
+   AtlasReader413.route(worldOrder419.includes(sub)?sub:'cosmos',protect())
  }]
 }

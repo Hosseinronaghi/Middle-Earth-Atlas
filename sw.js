@@ -1,5 +1,5 @@
 'use strict'
-importScripts('./assets.js?v=4190')
+importScripts('./assets.js?v=4200')
 const base=self.registration.scope,prefix='middle-earth-'+base+'-'
 const inventory=new Map(FILES.map((s,i)=>[s,META[i]]))
 const essential=FILES.filter(f=>!f.includes('/')||f==='img/48r.webp'||f==='thumb/48r.webp')
@@ -20,7 +20,7 @@ async function put(c,f){
    ? new Response(PAGES[f],{headers:{"Content-Type":"text/html;charset=utf-8"}})
    : Object.prototype.hasOwnProperty.call(bundledIcons,f)
    ? new Response(Uint8Array.from(atob(bundledIcons[f]),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png'}})
-   : await fetch(url,{cache:f.startsWith('atlas-419-')?'force-cache':'default',credentials:'same-origin'})
+   : await fetch(url,{cache:f.startsWith('atlas-420-')?'force-cache':'default',credentials:'same-origin'})
  if(!res.ok||res.redirected||res.status!==200)throw Error(f)
  const b=await res.clone().arrayBuffer()
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)
@@ -45,6 +45,19 @@ async function fill(list,run={}){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE)
+ // Check against the previous content hashes before reusing local files.
+ for(const k of (await caches.keys()).reverse()){
+  if(!k.startsWith(prefix)||k===CACHE)continue
+  const old=await caches.open(k),meta=await old.match(marker)
+  if(!meta)continue
+  const hashes=await meta.json()
+  for(const f of essential){
+   if(hashes[f]?.[0]!==inventory.get(f)[0])continue
+   const hit=await old.match(locate(f))
+   if(hit)await c.put(locate(f),hit)
+  }
+  break
+ }
  await fill(essential)
  await c.put(marker,new Response(JSON.stringify(Object.fromEntries(inventory))))
  await self.skipWaiting()

@@ -101,7 +101,7 @@ function results(q,pg,work){
   let [t,n,en,w]=data[i]
   if(pg==='people'&&group!=='روابط'){
    if(!ids43.includes(i)||!accepts43(i))continue
-   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!persons417[i])continue
+   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!updated420.has(i))continue
    if($('full415')?.getAttribute('aria-pressed')==='true'&&!tales413['l'+i])continue
    if(work&&!roles43(i).some(r=>works[group43(r[1])]===work))continue
    if(group==='مشترک‌ها'&&new Set(roles43(i).map(r=>group43(r[1]))).size<2)continue
@@ -186,4 +186,4 @@ function draw45(){
  if(!protect()&&page==='stories'&&sub&&$('s'+sub)){$('s'+sub).open=true;$('s'+sub).scrollIntoView()}
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-action]');if(el)actions[el.dataset.action]?.(el)})
-reindex();buildIndexes();boot();migrate411();init45();index416();timeIndex416();calendar417();init416();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()
+if(window.quick420)window.quick420.focused=document.activeElement===window.quick420.input;reindex();buildIndexes();boot();migrate411();init45();index416();timeIndex416();calendar417();init416();window.onhashchange=()=>{history.replaceState({...history.state,inside:true},'');route()};route()

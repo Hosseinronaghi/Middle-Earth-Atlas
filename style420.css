@@ -1,0 +1,39 @@
+#main .later420{display:none!important}
+#main .next420{display:block;min-height:46px;margin:18px auto 26px}
+#main .links420{margin-block:14px;padding:4px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.links420 summary,.jump420{cursor:pointer;min-height:44px;line-height:2;padding:8px 0;color:var(--accent);font-weight:bold}
+.links420 .flow{padding-block-end:14px}
+#main .links420 .chip{flex:1 1 9rem;text-align:center;justify-content:center;min-height:44px}
+#main .tr-part p,#main .tr-qa p,#main .dossier>p{max-width:67ch;line-height:2.08;margin-block:12px}
+#main .tr-part,#main .tr-qa,#main .sheet,.reading418 .part45{overflow-wrap:anywhere;scroll-margin-top:88px}
+#main .bio415,#main .dossier{scroll-margin-top:84px}
+#main .tr-grid,#main .lattice45,#main .fronts415>div,#main .flow,#main .picks,#main .contents418{gap:10px}
+#main .flow>.chip,#main .picks>.chip,#main .lattice45>.chip{margin:0;min-height:42px}
+#main .tr-grid+.sheet,#main .sheet+.sheet,#main .tr-qa+.tr-qa,#main .card+.sheet{margin-block-start:14px}
+#main .contents418 button{min-height:44px}
+#main #filters button[hidden]{display:none}
+#main .facts418 dd,#main .facts418 dt{line-height:1.9}
+#main .found419{margin-top:16px}
+#main .hit419 span{line-height:2}
+.readerToggle420{display:none}
+@media(max-width:800px){
+ .reader419:not(.focus419) .readingBar419:not(.open420){display:none}
+ body.reader419 .dock45{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body.reader419 .dock45 .readerToggle420{display:flex}
+ body.reader419 .dock45 button[aria-expanded=true]{background:var(--soft)}
+ .readingBar419.open420{border-radius:16px 16px 0 0;bottom:calc(65px + env(safe-area-inset-bottom))}
+ .readingBar419.open420{inset-inline:8px;padding:4px;display:flex;align-items:center}
+ .readingBar419.open420 #rail419{flex:1;min-width:0}
+ .readingBar419 #rail419 button,.readingBar419 #rail419 summary{padding-inline:6px;min-height:44px}
+ #rail419 .jump419>div{max-width:calc(100vw - 32px);max-height:55vh}
+ #main .contents418[open]{width:100%}
+ #main .contents418 button{white-space:normal;overflow-wrap:anywhere}
+ #main .readerTools418{row-gap:12px}
+ .reader419 .dock45 button,.reader419 .dock45 a{font-size:clamp(10px,2.85vw,12px);min-width:0}
+ #main .tr-bar{flex-wrap:wrap;gap:10px}
+ #main .tr-bar>*{min-width:0;flex:1 1 12rem}
+ #main .facts418{grid-template-columns:minmax(0,1fr)}
+ #main .reading418 .flow>*{max-width:100%;white-space:normal}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
