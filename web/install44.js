@@ -48,8 +48,26 @@ function offline44(){
 }
 if(!localApp&&typeof navigator.serviceWorker!=='undefined'){
  let controlled=!!navigator.serviceWorker.controller
+ let checked=Date.now()
+ const refresh422=()=>{
+  if(document.hidden||!navigator.onLine||Date.now()-checked<120000)return
+  checked=Date.now()
+  navigator.serviceWorker.getRegistration().then(reg=>reg&&reg.update()).catch(()=>{})
+ }
+ document.addEventListener('visibilitychange',refresh422)
+ window.addEventListener('online',()=>{checked=0;refresh422()})
+ window.addEventListener('focus',refresh422)
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(controlled&&!$('updateBanner44')){
+   if(page==='home'&&!document.hidden&&navigator.onLine&&!document.querySelector('dialog[open],textarea,[contenteditable=true],input:focus')&&!$('q')?.value&&scrollY<30){
+    try{
+     if(!sessionStorage.getItem('autoRefresh422')){
+      sessionStorage.setItem('autoRefresh422','1')
+      location.reload()
+      return
+     }
+    }catch(err){}
+   }
    document.body.insertAdjacentHTML('beforeend','<button id="updateBanner44" class="pill">نسخهٔ تازه آماده است · بازخوانی</button>')
    $('updateBanner44').onclick=()=>location.reload()
   }

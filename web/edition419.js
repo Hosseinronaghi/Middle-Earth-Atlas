@@ -150,6 +150,7 @@ function find419(raw,instant=false){
  }
  intent420(raw,q,rows,push)
  intent421(raw,q,rows,push,safe)
+ intent422(raw,q,rows,push,safe)
  const direct=(i,bonus=0)=>push(rows[i],500-bonus)
  const world=i=>push(rows.find(r=>r.url==='cosmos/w'+i),515)
  if(q.includes('حلقه')&&q.includes('تام'))world(21)
@@ -460,7 +461,7 @@ function storyList419(){
   const [type,key]=path.split('/')
   return a411(path,type==='item'?data[key][1]:type==='cosmos'?tales413[key].name:type==='journeys'?'سفر '+tours411[key].name:wars414.find(w=>w[0]===key)[2])
  }
- main.innerHTML='<div class="center tales419"><h1>داستان سرزمین میانه</h1><p>از آغاز آردا تا سفر فرودو، به ترتیب زمان</p><div class="flow">'+a411('time','سال‌ها و رویدادها')+a411('people/full','۲۵۰ سرگذشت')+a411('cinema','فیلم‌ها و سریال‌ها')+a411('stories/screen','خلاصهٔ اقتباس‌ها')+'</div>'+story419.map(([age,title,p,links],i)=>'<details class="sheet" '+(i===0&&!protect()?'open':'')+'><summary><small>'+num(i+1)+' · '+age+'</small><strong>'+title+'</strong></summary><p>'+p+'</p><div class="flow">'+links.map(link).join('')+'</div></details>').join('')+'</div>'
+ main.innerHTML='<div class="center tales419"><h1>داستان سرزمین میانه</h1><p>از آغاز آردا تا سفر فرودو، به ترتیب زمان</p><div class="flow">'+a411('time','سال‌ها و رویدادها')+a411('people/full','۳۵۰ سرگذشت')+a411('cinema','فیلم‌ها و سریال‌ها')+a411('stories/screen','خلاصهٔ اقتباس‌ها')+'</div>'+story419.map(([age,title,p,links],i)=>'<details class="sheet" '+(i===0&&!protect()?'open':'')+'><summary><small>'+num(i+1)+' · '+age+'</small><strong>'+title+'</strong></summary><p>'+p+'</p><div class="flow">'+links.map(link).join('')+'</div></details>').join('')+'</div>'
  document.title='داستان سرزمین میانه | اطلس'
 }
 function path419(t){

@@ -141,6 +141,7 @@ const pending420=new Set()
 function waiting420(routeKey){
  if(routeKey==='item'&&window.enrich420){
   window.enrich420()
+  editStories422()
   delete window.enrich420
   index419=answers420=undefined
  }

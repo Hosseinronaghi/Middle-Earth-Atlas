@@ -103,7 +103,7 @@ function results(q,pg,work){
   let [t,n,en,w]=data[i]
   if(pg==='people'&&group!=='روابط'){
    if(!ids43.includes(i)||!accepts43(i))continue
-   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!newLives421.has(i))continue
+   if($('fresh416')?.getAttribute('aria-pressed')==='true'&&!newLives422.has(i))continue
    if($('full415')?.getAttribute('aria-pressed')==='true'&&!tales413['l'+i])continue
    if(work&&!roles43(i).some(r=>works[group43(r[1])]===work))continue
    if(group==='مشترک‌ها'&&new Set(roles43(i).map(r=>group43(r[1]))).size<2)continue
